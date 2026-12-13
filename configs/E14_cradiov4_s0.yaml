@@ -1,0 +1,5 @@
+# E4 with the original box head: does its segmentation loss in the 1 h runs (P4) last at 20,000 steps? (D20)
+encoder: cradiov4
+task: joint
+seed: 0
+box_from_mask: false   # original box head, before D20
