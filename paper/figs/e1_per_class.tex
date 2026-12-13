@@ -1,0 +1,14 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=lp, classes, width=.47\textwidth, height=8.2cm, title=Linear probe, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-lp.dat}{name}]
+\lollipop{e1-class-lp}
+\end{axis}
+\begin{axis}[at={($(lp.south east)+(2.1cm,0)$)}, classes, width=.47\textwidth, height=8.2cm, title=Zero-shot, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-zs.dat}{name}, legend pos=south east]
+\lollipop{e1-class-zs}
+\encoderlegend
+\end{axis}
+\end{tikzpicture}
+\caption{IoU per class, frozen features. Sorted by gain, largest at the top. * = thin class.}
+\label{fig:e1_per_class}
+\end{figure*}

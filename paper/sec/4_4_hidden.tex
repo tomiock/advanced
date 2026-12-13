@@ -1,0 +1,45 @@
+\subsection{Hidden Classes}
+\label{sec:hidden}
+\rqbox{3}{Which encoder is better at finding classes that were hidden during training?}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Open vocabulary. Novel classes are hidden during training. \todo{runs E5, E6, E7}}
+\label{tab:ov}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Encoder & Classifier & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{mIoU} & $H_{AP}$ & $H_{mIoU}$\\
+ & & base & novel & base & novel & & \\
+\midrule
+\multirow{2}{*}{SigLIP2}   & query & \res & \res & \res & \res & \res & \res \\
+                           & +pool & \res & \res & \res & \res & \res & \res \\
+\multirow{2}{*}{C-RADIOv4} & query & \res & \res & \res & \res & \res & \res \\
+                           & +pool & \res & \res & \res & \res & \res & \res \\
+\midrule
+SigLIP2 (g-text) & +pool & \res & \res & \res & \res & \res & \res \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen vs.\ fine-tuned encoder. \todo{run E8}}
+\label{tab:ft}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Encoder & Regime & mIoU & AP & AP$_{novel}$ & mIoU$_{novel}$\\
+\midrule
+SigLIP2   & frozen & \res & \res & \res & \res \\
+SigLIP2   & full FT & \res & \res & \res & \res \\
+C-RADIOv4 & frozen & \res & \res & \res & \res \\
+C-RADIOv4 & full FT & \res & \res & \res & \res \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Plan.} We hide four classes during training and test on all 19. We compare two classifiers (\cref{tab:ov}). We also test whether fine-tuning the encoder breaks its link to text (\cref{tab:ft}).
+
+\paragraph{What the frozen features tell us already.} Two of the four hidden classes will be hard. Zero-shot, terrain scores below 1 IoU and train below 5 for both encoders. Validation has only \ds{val/class/train/objects} trains, so the score for train will be noisy.
+
+\todo{Results of E5 to E8.}

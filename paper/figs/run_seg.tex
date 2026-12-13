@@ -1,0 +1,9 @@
+% needs \run and \runname
+\begin{figure*}[t]
+\centering
+\newcommand{\cell}[2]{\includegraphics[width=.243\textwidth]{panels/\run-#2-#1}}
+\panelgrid{.243\textwidth}{0,1,2,3}{}{photo,gt,seg-siglip2,seg-cradiov4}{Image,Ground truth,SigLIP2,C-RADIOv4}{\cell}
+\\[2pt]\parbox{.95\textwidth}{\centering\scriptsize\classlegend}
+\caption{\runname: segmentation. Black = ignored.}
+\label{fig:\run_seg}
+\end{figure*}

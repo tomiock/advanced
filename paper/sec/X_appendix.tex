@@ -1,0 +1,78 @@
+\section{Dataset}
+\label{sec:dataset}
+\begin{table}[t]
+\centering\small
+\caption{Cityscapes in numbers.}
+\label{tab:splits}
+\begin{tabular}{lrr}
+\toprule
+ & Train & Val \\
+\midrule
+Images & \ds{train/images} & \ds{val/images} \\
+Objects & \ds{train/objects} & \ds{val/objects} \\
+Objects per image, mean & \ds{train/objects_per_image} & \ds{val/objects_per_image} \\
+Objects per image, most & \ds{train/most_objects_in_one_image} & \ds{val/most_objects_in_one_image} \\
+Median object height (px) & \ds{train/median_height} & \ds{val/median_height} \\
+Objects below 32 px (\%) & \ds{train/below_patch} & \ds{val/below_patch} \\
+Ignored pixels (\%) & \ds{train/ignored_pixels} & \ds{val/ignored_pixels} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\caption{The 19 Cityscapes classes. \emph{Pixels}: share of all labelled training pixels. \emph{Images}: images that contain the class. \emph{Objects}: separate instances. \emph{Height}: median object height in pixels at full resolution, training set. \emph{$<$ patch}: share of training objects shorter than 32 pixels, the size of one encoder patch. Stuff has no instances. \emph{Hidden}: not shown during training in the open-vocabulary runs (\cref{sec:hidden}).}
+\label{tab:classes}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllcrrrrrrr}
+\toprule
+ & & & & Pixels & \multicolumn{2}{c}{Images} & \multicolumn{2}{c}{Objects} & Height & $<$ patch \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Class & Kind & Group & Hidden & (\%) & train & val & train & val & (px) & (\%) \\
+\midrule
+\rowsfrom{data/class_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\cref{tab:classes} defines the class groups and \cref{tab:splits} compares the two splits. Three facts matter for our results.
+
+\paragraph{Classes are very uneven.} Road covers \ds{train/class/road/pixels}\% of the labelled pixels. Motorcycle covers \ds{train/class/motorcycle/pixels}\%. mIoU counts both the same.
+
+\paragraph{Some classes are rare.} Validation has \ds{val/class/car/objects} cars but only \ds{val/class/train/objects} trains. One wrong train moves the score a lot.
+
+\paragraph{Many objects are small.} About one in five is shorter than one patch. The encoder sees such an object together with its surroundings.
+
+We count an object only if it has its own instance ID. Groups that the annotators did not separate, such as a row of parked bicycles, count as pixels but not as objects.
+
+\section{More on Frozen Features}
+\input{figs/e1_per_class}
+\input{figs/e1_pred_zs}
+\input{figs/e1_who}
+\input{figs/e1_confusion}
+\input{figs/e1_confusion_diff}
+\input{figs/e1_pca}
+\input{figs/e1_text}
+\input{figs/e1_summary}
+\input{figs/e1_image}
+\input{figs/e1_loss}
+\input{figs/e1_energy}
+\cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_pred_zs,fig:e1_who,fig:e1_pca,fig:e1_text} show the same four images in different ways. \cref{fig:e1_summary,fig:e1_image,fig:e1_loss,fig:e1_energy} show the overall scores, the scores per image, the training loss and the feature energy.
+
+\section{Overfit Test}
+\label{sec:overfit}
+We trained the joint model on 16 images and tested on the same 16. This only checks that the code works.
+
+\paragraph{The head can learn both tasks.} After 1{,}500 steps SigLIP2 reaches \num{E0/siglip2/mIoU} mIoU and \num{E0/siglip2/AP} AP. C-RADIOv4 reaches \num{E0/cradiov4/mIoU} and \num{E0/cradiov4/AP}. The gap between encoders means nothing here: evaluating the same weights at a different numerical precision already moves AP by up to 0.8 points.
+
+\paragraph{Boxes learn slower than masks.} At step 500, mIoU is already above 83 but AP is only 11 (\cref{fig:e0_curves}). Person is the hardest class to box (\cref{fig:e0_classes}).
+
+\paragraph{We tried a faster box head and dropped it.} It started each box from the query's own mask. At step 1{,}000 AP rose from 23 to 40 for C-RADIOv4 but fell from 23 to 10 for SigLIP2. A head that helps one encoder and hurts the other would spoil the comparison.
+
+\def\run{e0}\def\runname{Overfit test on 16 images}
+\input{figs/run_curves}
+\input{figs/run_classes}
+\input{figs/run_boxes}
+\input{figs/run_seg}
+\cref{fig:e0_boxes,fig:e0_seg} show four of the 16 images.

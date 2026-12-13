@@ -1,0 +1,14 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8pt, yticklabels at=edge left},
+  matrix, width=.47\textwidth, height=.47\textwidth, colormap name=diverging, point meta min=-40, point meta max=40, xlabel=Predicted class]
+\nextgroupplot[title=Linear probe, ylabel=True class]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=diff] {data/e1-confusion-lp.dat};
+\nextgroupplot[title=Zero-shot, colorbar right, colorbar style={bar scale, ylabel={C-RADIOv4 minus SigLIP2 (points)}}]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=diff] {data/e1-confusion-zs.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Difference between the confusion matrices. On the diagonal, orange means C-RADIOv4 is better. Off the diagonal, blue means SigLIP2 makes the mistake more often. Colors stop at $\pm$40 points.}
+\label{fig:e1_confusion_diff}
+\end{figure*}

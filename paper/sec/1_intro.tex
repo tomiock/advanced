@@ -1,0 +1,7 @@
+\section{Introduction}
+\label{sec:intro}
+Contrastive encoders such as SigLIP~\cite{siglip,siglip2} know what is in an image. They are weaker at saying where it is. Self-supervised encoders such as DINOv3~\cite{dinov3} are strong at dense prediction but do not understand text. Agglomerative encoders~\cite{amradio,radio25,cradiov4} copy several teachers into one model and promise both.
+
+We test that promise on driving scenes. We change only the encoder. The head, the losses, the schedule and the evaluation stay the same.
+
+We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them. This draft has results for the first step. The runs for the second are next.

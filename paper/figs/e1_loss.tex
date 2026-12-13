@@ -1,0 +1,11 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, width=\linewidth, height=3.8cm, xlabel=Epoch, ylabel=Cross-entropy, ymin=0, xmin=1, xmax=20, xtick={1,5,10,15,20}]
+\bothlines[]{e1-loss}{epoch}
+\encoderlegend
+\end{axis}
+\end{tikzpicture}
+\caption{Training loss of the linear probe.}
+\label{fig:e1_loss}
+\end{figure}

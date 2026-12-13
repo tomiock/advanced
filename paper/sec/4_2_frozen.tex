@@ -1,0 +1,48 @@
+\subsection{Frozen Features}
+\label{sec:frozen}
+\rqbox{1}{Which encoder has better frozen features for dense prediction, and on which classes?}
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen features, mIoU (\%). One seed. \cref{tab:classes} defines thin and large.}
+\label{tab:probe}
+\begin{tabular}{llccc}
+\toprule
+Test & Encoder & All & Thin & Large \\
+\midrule
+\multirow{3}{*}{Linear probe} & SigLIP2 & \lp{siglip2}{mIoU} & \lp{siglip2}{mIoU_thin} & \lp{siglip2}{mIoU_large} \\
+ & C-RADIOv4 & \lp{cradiov4}{mIoU} & \lp{cradiov4}{mIoU_thin} & \lp{cradiov4}{mIoU_large} \\
+ & Difference & \lp{gain}{mIoU} & \lp{gain}{mIoU_thin} & \lp{gain}{mIoU_large} \\
+\midrule
+\multirow{3}{*}{Zero-shot} & SigLIP2 & \zs{siglip2}{mIoU} & \zs{siglip2}{mIoU_thin} & \zs{siglip2}{mIoU_large} \\
+ & C-RADIOv4 & \zs{cradiov4}{mIoU} & \zs{cradiov4}{mIoU_thin} & \zs{cradiov4}{mIoU_large} \\
+ & Difference & \zs{gain}{mIoU} & \zs{gain}{mIoU_thin} & \zs{gain}{mIoU_large} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Answer.} C-RADIOv4 has better frozen features for dense prediction on Cityscapes. It wins both tests by a wide margin (\cref{tab:probe}). There is one exception: on very small objects the two encoders are about equal.
+
+\paragraph{Why these tests.} No trained head can hide a weak encoder here. The probe is one linear layer. It shows what the features contain. Zero-shot has no training at all. It shows how well patches match text. Neither test shows what a strong trained head can recover. \cref{sec:joint} tests that.
+
+\paragraph{How large the win is.} The probe gains \lp{gain}{mIoU} points. Zero-shot gains \zs{gain}{mIoU} points and about doubles. With the probe, C-RADIOv4 has higher pixel accuracy on \an{linear_probe/cradiov4_better_on_percent_of_images}\% of the images. With zero-shot it is better on all 500 (\cref{fig:e1_image}). \cref{fig:e1_pred_lp} shows examples.
+
+\input{figs/e1_pred_lp}
+
+\paragraph{Wall, sidewalk and truck gain most.} With the probe, wall gains \lp{gain}{IoU/wall} points, sidewalk \lp{gain}{IoU/sidewalk} and truck \lp{gain}{IoU/truck} (\cref{fig:e1_per_class}). These are not thin classes. We expected thin classes to gain most. They gain \lp{gain}{mIoU_thin} points, less than the average over all classes. Pole stays the hardest class for both encoders.
+
+\paragraph{SigLIP2 mixes up similar surfaces.} Its probe often labels sidewalk as road, and wall as building (\cref{fig:e1_confusion_diff}). C-RADIOv4 makes these mistakes less often.
+
+\paragraph{Zero-shot SigLIP2 sees people everywhere.} It labels \an{zero_shot/siglip2/pixels_predicted_person}\% of all pixels as person (\cref{fig:e1_pred_zs}). The true share is \an{pixels_truly_person}\%. C-RADIOv4 predicts \an{zero_shot/cradiov4/pixels_predicted_person}\%.
+
+\input{figs/e1_border}
+
+\paragraph{Borders are hard for both.} At the border between two classes, probe accuracy is \an{linear_probe/siglip2/border_1px}\% for SigLIP2 and \an{linear_probe/cradiov4/border_1px}\% for C-RADIOv4 (\cref{fig:e1_border}). Each patch covers $32{\times}32$ pixels of the original image, so one patch often holds two classes. Far from borders C-RADIOv4 reaches \an{linear_probe/cradiov4/interior_128px}\%.
+
+\input{figs/e1_size}
+
+\paragraph{Very small objects are a tie.} With the probe, objects under 25 pixels tall score almost the same for both encoders (\cref{fig:e1_size}). In the training set, \ds{train/below_patch}\% of all objects are smaller than one patch. Zero-shot SigLIP2 labels more small-object pixels correctly. Part of this comes from calling so many pixels person. Without persons, SigLIP2 still leads below 50 pixels and C-RADIOv4 leads above. This measure counts hits only. It does not punish false alarms, so it flatters SigLIP2.
+
+\input{figs/e1_similarity}
+
+\paragraph{C-RADIOv4 features are smoother.} We pick one patch on a car and compare it to all other patches (\cref{fig:e1_similarity}). With C-RADIOv4 the car lights up as one clean region. With SigLIP2, scattered patches on the road light up too.

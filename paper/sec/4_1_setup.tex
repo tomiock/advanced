@@ -1,0 +1,19 @@
+\subsection{Setup}
+\label{sec:setup}
+\paragraph{Data.} Cityscapes~\cite{cityscapes} has \ds{train/images} training and \ds{val/images} validation images with 19 classes. All scores are on validation, at full $1024{\times}2048$ label resolution. \cref{tab:classes} lists every class with its groups and counts.
+
+\paragraph{Things and stuff.} \emph{Things} are objects we can count: person, rider, car, truck, bus, train, motorcycle, bicycle. They have masks, boxes and instance IDs. \emph{Stuff} is everything else, such as road, sky and pole. It has only a class per pixel. Traffic lights and signs count as stuff, because Cityscapes does not separate their instances.
+
+\paragraph{Thin and large.} \emph{Thin} classes are pole, traffic light, traffic sign, fence, rider, bicycle and motorcycle. \emph{Large} classes are road, building, sky and vegetation. The other eight classes belong to neither group. This grouping is ours, not part of Cityscapes.
+
+\paragraph{Metrics.} Segmentation: mIoU over all 19 classes, over thin classes and over large classes. Detection: COCO-style box AP on the 8 thing classes.
+
+\paragraph{Linear probe.} One BatchNorm and one linear layer on frozen features. 20 epochs, batch size 16, AdamW, learning rate $10^{-3}$, no augmentation.
+
+\paragraph{Zero-shot.} No training. Each patch gets the class whose text ``a photo of a \{class\}.'' is most similar.
+
+\paragraph{Joint model.} AdamW, learning rate $10^{-4}$, weight decay 0.05, polynomial decay, batch size 16, 20{,}000 steps (108 epochs). Random scale 1--2$\times$, crop, flip and color jitter. We report the last checkpoint. Mask2Former trains for 90{,}000 steps, so our scores will sit below published ones. Both encoders get the same short schedule.
+
+\paragraph{Hidden classes.} For the open-vocabulary runs, motorcycle, train, traffic light and terrain are hidden during training. Their pixels are ignored, not marked as background. A query that lands mostly on ignored pixels is not punished.
+
+\paragraph{Seeds.} All numbers so far come from one seed. We will add seeds at the end of the project. The results files store the seed.

@@ -1,0 +1,57 @@
+% Shared look of all figures. One color per encoder, everywhere.
+\usetikzlibrary{calc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{siglip}{HTML}{257DE0}
+\definecolor{radio}{HTML}{F47230}
+\definecolor{ink}{HTML}{191919}
+\definecolor{muted}{HTML}{666666}
+\definecolor{grid}{HTML}{E6E6E6}
+\input{data/class_colors}
+\newcommand{\swatch}[1]{{\color{#1}\rule[-.1ex]{.9em}{.9em}}}
+\newcommand{\ticksize}{\fontsize{6.5}{7}\selectfont}
+\pgfplotsset{
+  paper/.style={
+    font=\scriptsize, title style={font=\footnotesize, yshift=-.6ex, text height=1.5ex, text depth=.3ex}, label style={font=\scriptsize, text=muted},
+    tick label style={font=\ticksize, text=muted}, tick style={draw=none}, axis line style={draw=grid},
+    axis x line*=bottom, axis y line*=left, grid=major, major grid style={draw=grid, line width=.4pt},
+    legend style={draw=none, fill=white, fill opacity=.85, text opacity=1, font=\scriptsize, inner sep=0pt, row sep=-1pt}, legend cell align=left,
+    scaled ticks=false, unbounded coords=jump, /pgf/number format/fixed, /pgf/number format/1000 sep={{{,}}}},
+  siglip/.style={color=siglip, line width=1pt}, radio/.style={color=radio, line width=1pt},
+  dots/.style={mark=*, mark size=2pt, mark options={draw=white, line width=.3pt, solid}},
+  % lollipop plot: one row per class, both encoders joined by a line
+  classes/.style={paper, ytick=data, yticklabel style={font=\ticksize, text=ink}, ymajorgrids=false, enlarge y limits={abs=.6},
+    xmin=-3, xmax=103},
+  matrix/.style={paper, axis x line=box, axis y line=box, grid=none, y dir=reverse, enlargelimits=false, width=.5\textwidth, height=.5\textwidth,
+    xmin=-.5, xmax=18.5, ymin=-.5, ymax=18.5, xtick={0,...,18}, ytick={0,...,18},
+    xticklabels from table={data/classes.dat}{name}, yticklabels from table={data/classes.dat}{name},
+    xticklabel style={rotate=90, anchor=east}, tick label style={font=\ticksize, text=ink}},
+  bar scale/.style={width=6pt, y dir=normal, axis x line=box, axis y line=box, grid=none, tick label style={font=\ticksize}, ylabel style={font=\scriptsize, yshift=-2pt}},
+  colormap={blues}{rgb255=(255,255,255) rgb255=(204,227,253) rgb255=(106,171,241) rgb255=(37,125,224) rgb255=(14,61,126)},
+  colormap={diverging}{rgb255=(23,87,172) rgb255=(106,171,241) rgb255=(239,239,239) rgb255=(242,144,106) rgb255=(179,64,15)},
+}
+% \lollipop{file}: the three plots of a "classes" axis
+\newcommand{\lollipop}[1]{%
+  \addplot[draw=black!22, line width=1pt, forget plot, quiver={u=\thisrow{cradiov4}-\thisrow{siglip2}, v=0}] table[x=siglip2, y=y] {data/#1.dat};
+  \addplot[siglip, only marks, dots] table[x=siglip2, y=y] {data/#1.dat};
+  \addplot[radio, only marks, dots] table[x=cradiov4, y=y] {data/#1.dat};}
+\newcommand{\bothlines}[3][dots]{% [style]{file}{x column}
+  \addplot[siglip, #1] table[x=#3, y=siglip2] {data/#2.dat};
+  \addplot[radio, #1] table[x=#3, y=cradiov4] {data/#2.dat};}
+\newcommand{\encoderlegend}{\legend{SigLIP2, C-RADIOv4}}
+
+% \panelgrid{cell width}{rows}{row labels}{columns}{column titles}{macro}: the macro gets {row}{column} and returns the image.
+\newcommand{\panelgrid}[6]{%
+  \begin{tikzpicture}[x=#1, y=.5*#1, every node/.style={inner sep=0pt, outer sep=0pt}]
+    \foreach \r [count=\y from 0] in {#2} {\foreach \c [count=\x from 0] in {#4} {
+      \begin{scope}[shift={(1.015*\x, -1.03*\y)}]
+        \node[anchor=north west] at (0,0) {#6{\r}{\c}};
+      \end{scope}}}
+    \foreach \t [count=\x from 0] in {#5} {\node[anchor=south, font=\footnotesize] at (1.015*\x+.5, .05) {\strut\t};}
+    \foreach \t [count=\y from 0] in {#3} {\node[anchor=south, rotate=90, font=\footnotesize] at (-.02, -1.03*\y-.5) {\strut\t};}
+  \end{tikzpicture}}
+% \bx{thing class}{x0}{y0}{x1}{y1}: a predicted or true box, coordinates relative to the image
+\definecolor{bx0}{HTML}{FF3B5C}\definecolor{bx1}{HTML}{FF9F1C}\definecolor{bx2}{HTML}{2EC4FF}\definecolor{bx3}{HTML}{A0E426}
+\definecolor{bx4}{HTML}{FFE14D}\definecolor{bx5}{HTML}{C77DFF}\definecolor{bx6}{HTML}{00E0B0}\definecolor{bx7}{HTML}{FF8FD0}
+\newcommand{\bx}[5]{\draw[bx#1, line width=.6pt] (#2,-#3) rectangle (#4,-#5);}
+\newcommand{\boxlegend}{\foreach \n [count=\i from 0] in {person,rider,car,truck,bus,train,motorcycle,bicycle} {\mbox{\swatch{bx\i}\,\n}\hspace{.9em}}}

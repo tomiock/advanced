@@ -1,0 +1,3 @@
+\begin{abstract}
+We ask which frozen encoder is the better starting point for driving perception. We compare SigLIP2, which learns from image--text pairs, with C-RADIOv4, which is distilled from SigLIP2, DINOv3 and SAM3. Both have about 400M parameters and see the same input. We test on Cityscapes. C-RADIOv4 has the better frozen features. A linear probe reaches \lp{cradiov4}{mIoU} mIoU on C-RADIOv4 and \lp{siglip2}{mIoU} on SigLIP2. Zero-shot segmentation from text reaches \zs{cradiov4}{mIoU} and \zs{siglip2}{mIoU}. With the probe, C-RADIOv4 is better on all 19 classes. The gain is largest on surfaces and big vehicles, not on thin objects. \todo{Joint training. Open vocabulary.}
+\end{abstract}

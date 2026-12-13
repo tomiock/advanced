@@ -1,0 +1,17 @@
+\begin{figure*}[t]
+\centering
+\input{data/e1-reference}
+\newcommand{\cell}[2]{\includegraphics[width=.31\textwidth]{panels/e1-#2-#1}}
+\begin{tikzpicture}[x=.31\textwidth, y=.155\textwidth, every node/.style={inner sep=0pt}]
+  \foreach \i/\px/\py [count=\y from 0] in \simreference {
+    \begin{scope}[shift={(0,-1.03*\y)}]
+      \node[anchor=north west] at (0,0) {\cell{\i}{photo}};
+      \node[anchor=north west] at (1.015,0) {\cell{\i}{sim-siglip2}};
+      \node[anchor=north west] at (2.03,0) {\cell{\i}{sim-cradiov4}};
+      \foreach \o in {0,1.015,2.03} {\draw[magenta, line width=.9pt] (\o+\px,-\py) circle[radius=3pt];}
+    \end{scope}}
+  \foreach \t [count=\x from 0] in {Image,SigLIP2,C-RADIOv4} {\node[anchor=south, font=\footnotesize] at (1.015*\x+.5,.05) {\strut\t};}
+\end{tikzpicture}
+\caption{Similarity of every patch to the circled patch. Darker = more similar. Each map has its own scale.}
+\label{fig:e1_similarity}
+\end{figure*}

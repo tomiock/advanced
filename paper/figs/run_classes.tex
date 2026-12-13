@@ -1,0 +1,15 @@
+% needs \run and \runname
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=iou, classes, width=.47\textwidth, height=7.4cm, title=Segmentation, xlabel={IoU (\%)}, yticklabels from table={data/\run-class-iou.dat}{name}]
+\lollipop{\run-class-iou}
+\end{axis}
+\begin{axis}[at={($(iou.south east)+(2.1cm,0)$)}, classes, width=.47\textwidth, height=7.4cm, title=Detection, xlabel={Box AP (\%)}, yticklabels from table={data/\run-class-ap.dat}{name}, legend pos=south east]
+\lollipop{\run-class-ap}
+\encoderlegend
+\end{axis}
+\end{tikzpicture}
+\caption{\runname: scores per class. Sorted by gain, largest at the top. * = thin class.}
+\label{fig:\run_classes}
+\end{figure*}

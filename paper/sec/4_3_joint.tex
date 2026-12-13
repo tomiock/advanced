@@ -1,0 +1,28 @@
+\subsection{Joint Training}
+\label{sec:joint}
+\rqbox{2}{Does training segmentation and detection together help or hurt, and does the encoder change the answer?}
+\begin{table}[t]
+\centering\small
+\caption{Closed vocabulary, frozen encoders. \todo{runs E2, E3, E4}}
+\label{tab:closed}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Encoder & Training & mIoU & mIoU$_{thin}$ & AP & AP$_S$ & $\Delta_{MT}$ \\
+\midrule
+\multirow{3}{*}{SigLIP2}   & seg only & \num{E2/siglip2/mIoU} & \num{E2/siglip2/mIoU_thin} & -- & -- & -- \\
+ & det only & -- & -- & \num{E3/siglip2/AP} & \num{E3/siglip2/AP_S} & -- \\
+ & joint & \num{E4/siglip2/mIoU} & \num{E4/siglip2/mIoU_thin} & \num{E4/siglip2/AP} & \num{E4/siglip2/AP_S} & \num{delta/siglip2} \\
+\midrule
+\multirow{3}{*}{C-RADIOv4} & seg only & \num{E2/cradiov4/mIoU} & \num{E2/cradiov4/mIoU_thin} & -- & -- & -- \\
+ & det only & -- & -- & \num{E3/cradiov4/AP} & \num{E3/cradiov4/AP_S} & -- \\
+ & joint & \num{E4/cradiov4/mIoU} & \num{E4/cradiov4/mIoU_thin} & \num{E4/cradiov4/AP} & \num{E4/cradiov4/AP_S} & \num{delta/cradiov4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Plan.} For each encoder we train segmentation only, detection only, and both together. The head and schedule stay the same. \cref{tab:closed} will show the scores. A positive $\Delta_{MT}$ means that joint training helps. We also measure whether the mask, box and class losses pull the shared layers in the same direction.
+
+\paragraph{Check before the runs.} The head can learn both tasks. We trained it on 16 images and tested on the same 16. Both encoders pass (\cref{sec:overfit}).
+
+\todo{Results of E2, E3 and E4.}

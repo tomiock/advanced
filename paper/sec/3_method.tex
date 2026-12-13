@@ -1,0 +1,30 @@
+\section{Method}
+\paragraph{Encoders.} SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both use patch size 16 and a $512{\times}1024$ input. Both give $32{\times}64$ tokens with 1{,}152 channels. Both stay frozen.
+
+\paragraph{Adapter.} A simple feature pyramid~\cite{vitdet} turns the stride-16 features into strides 4, 8, 16 and 32. A BatchNorm comes first. C-RADIOv4 needs it: one channel holds \an{energy_top1/cradiov4}\% of its feature energy (\cref{fig:e1_energy}). SigLIP2 gets the same BatchNorm.
+
+\paragraph{Head.} Mask2Former~\cite{mask2former} with 100 queries. Each query predicts a class, a mask and a box. One set of queries serves both tasks. Queries are matched to objects with the cost
+\begin{equation}
+\begin{split}
+\mathcal{C} = {}& \lambda_{cls}\mathcal{C}_{cls} + \lambda_{mask}\mathcal{C}_{bce}+\lambda_{dice}\mathcal{C}_{dice} \\
+& + \lambda_{box}\mathcal{C}_{L1}+\lambda_{giou}\mathcal{C}_{giou}.
+\end{split}
+\end{equation}
+The weights are 2, 5, 5, 5 and 2. Box terms apply only to \emph{things} (\cref{sec:setup}).
+
+\paragraph{Open vocabulary.} Class scores become the cosine similarity between a query and the text embedding $t_c$ of each class~\cite{xdecoder}:
+\begin{equation}
+p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau\right).
+\end{equation}
+A second classifier needs no training~\cite{fcclip}. It averages text-aligned encoder features $F$ inside the predicted mask $M_q$ and compares the average to the text:
+\begin{equation}
+p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right).
+\end{equation}
+
+\paragraph{Text-aligned features.} Patch tokens do not match text directly. For SigLIP2 we run its attention-pooling head on each patch alone. For C-RADIOv4 we run the summary head of its SigLIP2-g adaptor on each patch. We picked these routes on 300 training images. We tried two working routes for C-RADIOv4 and one for SigLIP2. C-RADIOv4 wins with either route.
+
+\paragraph{Multi-task gain.} We train each task alone with the same head and compare:
+\begin{equation}
+\Delta_{MT} = \frac{100}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}.
+\end{equation}
+The segmentation-only model has no box loss. The detection-only model sees things only. It keeps the mask loss, because the decoder needs masks to work. So ``detection only'' means no stuff classes. It does not mean no masks.

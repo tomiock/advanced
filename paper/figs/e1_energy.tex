@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[paper, width=\linewidth, height=3.8cm, xlabel={Number of largest channels (of 1{,}152)}, ylabel={Share of energy (\%)}, ymin=0, ymax=100,
+  xmin=1, xmax=1152, xtick={1,10,100,1000}, xticklabels={1,10,100,{1,000}}, minor tick style={draw=none}, legend pos=south east]
+\bothlines[]{e1-energy}{n}
+\encoderlegend
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Share of feature energy in the largest channels, on four validation images.}
+\label{fig:e1_energy}
+\end{figure}
