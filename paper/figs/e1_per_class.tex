@@ -1,11 +1,11 @@
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=left, classes, width=.46\textwidth, height=9cm, title=Linear probe, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-lp.dat}{name}, legend to name=classlegend]
+\begin{axis}[name=left, classes, width=.46\textwidth, height=7.8cm, title=Linear probe, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-lp.dat}{name}, legend to name=classlegend]
 \encoderlegend[only marks, mark=*, mark size=1.7pt]
 \lollipop{e1-class-lp}
 \end{axis}
-\begin{axis}[at={($(left.south east)+(2.3cm,0)$)}, classes, width=.46\textwidth, height=9cm, title=Zero-shot, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-zs.dat}{name}]
+\begin{axis}[at={($(left.south east)+(2.3cm,0)$)}, classes, width=.46\textwidth, height=7.8cm, title=Zero-shot, xlabel={IoU (\%)}, yticklabels from table={data/e1-class-zs.dat}{name}]
 \lollipop{e1-class-zs}
 \end{axis}
 \end{tikzpicture}\showlegend{classlegend}

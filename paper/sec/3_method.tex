@@ -15,7 +15,7 @@
 \end{equation}
 The weights are 2, 5, 5, 5 and 2. Box terms apply only to \emph{things} (\cref{sec:setup}).
 
-\paragraph{Boxes.} Each box starts as the box around the query's own mask. An MLP predicts a correction:
+\paragraph{Boxes.} Each box starts as the box around the query's own mask. Following residual box refinement~\cite{deformabledetr}, an MLP predicts a correction in logit space:
 \begin{equation}
 b_q = \sigma\!\left(\sigma^{-1}(\mathrm{box}(M_q)) + \mathrm{MLP}(e_q)\right).
 \end{equation}

@@ -4,4 +4,6 @@ Contrastive encoders such as SigLIP~\cite{siglip,siglip2} know what is in an ima
 
 We test that promise on driving scenes. We change only the encoder. The head, the losses, the schedule and the evaluation stay the same.
 
-We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them. This draft has results for the first two steps. The second step uses short training runs and one seed.
+We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them.
+
+So far, C-RADIOv4 leads every frozen-feature and closed-vocabulary test, with the largest gains on surfaces and large vehicles rather than thin objects. Under joint training, the box head decides the outcome: boxes anchored to the query's mask keep segmentation and improve detection, whereas boxes predicted from scratch hurt segmentation for both encoders. This draft covers the first two steps; the second step uses short runs and one seed.
