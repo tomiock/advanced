@@ -44,4 +44,4 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 - Plot style: boxed axes, `gray!20` grid, SigLIP2 = `cvprblue`, C-RADIOv4 = `okorange`, 0.9 pt lines with 1.2 pt dots, one shared legend below the plot, caption opens with the finding in bold. Check that the finding is true for all the data shown.
 - Numbers are never typed by hand: `python scripts/paper_numbers.py` turns `results/` into `paper/numbers.tex`, and the text uses `\num{E4/siglip2/mIoU}`.
 - Closed-vocabulary results come from the 1 h runs P2, P3box and P4box until all of E2–E4 exist, then `paper_numbers.py` switches everything at once (D18). P3 and P4 have the old box head and only serve as a comparison (D20). `scripts/joint_analysis.py` and `scripts/box_groups.py` explain the joint-training result.
-- Writing style: short, direct sentences.
+- Writing style: full academic prose, as in the current text; match the paragraphs around an edit. (The short, direct sentences and many plots were for the first draft.) Few figures in the body, data plots in the appendix. Claim only what `results/` shows, and mark causes we did not test as likely.
