@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+outputs/
+checkpoints/
+wandb/
+slurm-*.out
+*.pth
+*.pt
+*.ckpt
+datasets/
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz
+.DS_Store

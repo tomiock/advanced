@@ -1,0 +1,160 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs,multirow,amsmath,amssymb,graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\res}{\textcolor{gray}{--.-}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Agglomerative or Contrastive? Vision Foundation Encoders as Priors\\
+for Multi-Task Open-Vocabulary Driving Perception}
+\author{Author One \and Author Two\\ \small University Name}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Vision foundation encoders are increasingly used as general-purpose backbones, yet it remains unclear which pretraining paradigm provides the best prior for dense, multi-task perception. We compare SigLIP2, a contrastive vision--language encoder, with C-RADIOv4, an agglomerative encoder distilled from SigLIP2, DINOv3 and SAM3, at matched scale (${\sim}$400M parameters). Both encoders are evaluated under an identical Mask2Former-based head that jointly performs semantic segmentation and object detection, in both closed- and open-vocabulary settings, on Cityscapes. With frozen encoders, C-RADIOv4 \todo{improves mIoU by X and AP by Y}, with the largest gains on thin and small classes. It also exhibits \todo{higher/lower} multi-task gain $\Delta_{MT}$ and stronger region-level text alignment on novel classes. \todo{Full fine-tuning narrows/does not narrow the gap.}
+\end{abstract}
+
+\section{Introduction}
+Foundation encoders such as CLIP/SigLIP~\cite{siglip,siglip2} provide strong global semantics but comparatively weak dense features, while self-supervised models such as DINOv3~\cite{dinov3} excel at dense prediction. Agglomerative models~\cite{amradio,radio25,cradiov4} distill several teachers into a single student, promising both. Their benefit as a \emph{prior} for multi-task, open-vocabulary dense perception in driving scenes, where thin and small objects such as poles, traffic signs and distant pedestrians matter, has not been isolated under a controlled protocol.
+
+\noindent\textbf{Contributions.}
+(i) A controlled comparison of SigLIP2 and C-RADIOv4 at matched scale with an identical multi-task head.
+(ii) An analysis of multi-task transfer ($\Delta_{MT}$) and gradient conflict per encoder.
+(iii) An open-vocabulary evaluation showing \todo{which encoder} provides better region-level text alignment.
+
+\section{Related Work}
+\textbf{Vision foundation encoders.} Contrastive~\cite{siglip,siglip2}, self-supervised~\cite{dinov3}, segmentation~\cite{sam3}, and agglomerative~\cite{amradio,radio25,cradiov4} models.
+\textbf{Universal segmentation and detection.} DETR~\cite{detr}, Mask2Former~\cite{mask2former}, Mask DINO~\cite{maskdino}; plain-ViT adapters~\cite{vitdet,vitadapter}.
+\textbf{Open-vocabulary perception.} OWL-ViT~\cite{owlvit}, OV-DETR~\cite{ovdetr}, X-Decoder~\cite{xdecoder}, FC-CLIP~\cite{fcclip}.
+\textbf{Multi-task learning.} Surveys and metrics~\cite{mtlsurvey}, loss weighting~\cite{kendall}, gradient conflict~\cite{pcgrad}.
+
+\section{Method}
+\subsection{Encoders}
+SigLIP2-SO400M/14~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Inputs are token-matched: $448{\times}896$ for SigLIP2 and $512{\times}1024$ for C-RADIOv4, both yielding $32{\times}64$ tokens. Encoders are frozen unless stated otherwise.
+
+\subsection{Multi-scale adapter}
+Following ViTDet~\cite{vitdet}, a simple feature pyramid maps the last-layer stride-16 features to strides $\{4,8,16,32\}$ (deconvolutions, identity, max-pooling).
+
+\subsection{Multi-task head}
+A Mask2Former~\cite{mask2former} pixel decoder and masked-attention transformer decoder with $N$ queries. Each query predicts a mask, a box (MLP, following~\cite{maskdino}), and an embedding $e_q$. Matching uses the Hungarian algorithm with cost
+\begin{equation}
+\mathcal{C} = \lambda_{cls}\mathcal{C}_{cls} + \lambda_{mask}(\mathcal{C}_{bce}+\mathcal{C}_{dice}) + \lambda_{box}(\mathcal{C}_{L1}+\mathcal{C}_{giou}).
+\end{equation}
+
+\subsection{Open-vocabulary classification}
+The fixed classifier is replaced by text matching~\cite{xdecoder}:
+\begin{equation}
+p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau\right),
+\end{equation}
+where $t_c$ is the frozen text embedding of class $c$. Following FC-CLIP~\cite{fcclip}, a training-free classifier pools the frozen text-aligned backbone features $F$ inside each predicted mask $M_q$:
+\begin{equation}
+p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right),
+\end{equation}
+and the two scores are combined geometrically. For C-RADIOv4, $F$ is the output of its SigLIP2-g adaptor.
+
+\subsection{Multi-task metric}
+\begin{equation}
+\Delta_{MT} = \frac{1}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}\times 100.
+\end{equation}
+
+\section{Experimental Setup}
+\textbf{Dataset.} We use Cityscapes~\cite{cityscapes} (\texttt{gtFine}; 2{,}975 train / 500 val images) and report results on the validation set. Semantic segmentation is evaluated on the 19 standard classes (mIoU); detection on the 8 \emph{thing} classes, with boxes derived from the instance masks (COCO-style AP). For open-vocabulary experiments, \{motorcycle, train, traffic light, terrain\} are held out as novel classes. Their pixels are set to \emph{ignore} during training, and all 19 classes are evaluated at test time.
+\textbf{Training.} \todo{optimizer, schedule, batch size, GPUs}. 3 seeds; mean $\pm$ std reported.
+\textbf{Metrics.} mIoU (overall, thin, large classes), AP, AP$_S$; base/novel and harmonic mean $H$.
+
+\section{Results}
+
+\begin{table}[t]
+\centering\small
+\caption{Closed-vocabulary multi-task results (frozen encoders).}
+\label{tab:closed}
+\begin{tabular}{lccccc}
+\toprule
+Encoder & mIoU & mIoU$_{thin}$ & AP & AP$_S$ & $\Delta_{MT}$ \\
+\midrule
+SigLIP2-SO400M  & \res & \res & \res & \res & \res \\
+C-RADIOv4-SO400M & \res & \res & \res & \res & \res \\
+\midrule
+\textit{DINOv3 ViT-L (ref.)} & \res & \res & \res & \res & \res \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Open-vocabulary multi-task results. Novel classes are unseen during training.}
+\label{tab:ov}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccc}
+\toprule
+Encoder & Classifier & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{mIoU} & $H_{AP}$ & $H_{mIoU}$\\
+ & & base & novel & base & novel & & \\
+\midrule
+\multirow{2}{*}{SigLIP2}   & query & \res & \res & \res & \res & \res & \res \\
+                           & +pool & \res & \res & \res & \res & \res & \res \\
+\multirow{2}{*}{C-RADIOv4} & query & \res & \res & \res & \res & \res & \res \\
+                           & +pool & \res & \res & \res & \res & \res & \res \\
+\midrule
+SigLIP2 (g-text) & +pool & \res & \res & \res & \res & \res & \res \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen vs.\ fully fine-tuned encoders (open-vocabulary multi-task).}
+\label{tab:ft}
+\begin{tabular}{llcccc}
+\toprule
+Encoder & Regime & mIoU & AP & AP$_{novel}$ & mIoU$_{novel}$\\
+\midrule
+SigLIP2   & frozen & \res & \res & \res & \res \\
+SigLIP2   & full FT & \res & \res & \res & \res \\
+C-RADIOv4 & frozen & \res & \res & \res & \res \\
+C-RADIOv4 & full FT & \res & \res & \res & \res \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}
+\todo{Discuss Table~\ref{tab:closed}: overall gap, thin/small classes, $\Delta_{MT}$.}
+
+\subsection{Open-vocabulary}
+\todo{Discuss Table~\ref{tab:ov}: effect of mask pooling, novel-class gap, text-encoder control.}
+
+\subsection{Analysis}
+\textbf{Fine-tuning} (Table~\ref{tab:ft}). \todo{}
+\textbf{Resolution.} \todo{Fig.: mIoU / AP$_S$ vs.\ input size.}
+\textbf{Gradient conflict.} \todo{Fig.: cosine similarity of segmentation and detection gradients.}
+\textbf{Feature visualization.} \todo{Fig.: PCA of patch features.}
+
+\section{Conclusion}
+\todo{Summary of findings; limitations: single dataset, small novel-class set, one model scale.}
+
+\begin{thebibliography}{99}\small
+\bibitem{cradiov4} M.~Ranzinger et al. C-RADIOv4 (Tech Report). arXiv:2601.17237, 2026.
+\bibitem{radio25} G.~Heinrich et al. RADIOv2.5: Improved Baselines for Agglomerative Vision Foundation Models. CVPR, 2025.
+\bibitem{amradio} M.~Ranzinger et al. AM-RADIO: Agglomerative Vision Foundation Model -- Reduce All Domains Into One. CVPR, 2024.
+\bibitem{siglip2} M.~Tschannen et al. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features. arXiv:2502.14786, 2025.
+\bibitem{siglip} X.~Zhai et al. Sigmoid Loss for Language Image Pre-Training. ICCV, 2023.
+\bibitem{dinov3} O.~Sim\'eoni et al. DINOv3. arXiv:2508.10104, 2025.
+\bibitem{sam3} N.~Carion et al. SAM 3: Segment Anything with Concepts. ICLR, 2026.
+\bibitem{vitdet} Y.~Li et al. Exploring Plain Vision Transformer Backbones for Object Detection. ECCV, 2022.
+\bibitem{vitadapter} Z.~Chen et al. Vision Transformer Adapter for Dense Predictions. ICLR, 2023.
+\bibitem{mask2former} B.~Cheng et al. Masked-attention Mask Transformer for Universal Image Segmentation. CVPR, 2022.
+\bibitem{maskdino} F.~Li et al. Mask DINO: Towards a Unified Transformer-based Framework for Object Detection and Segmentation. CVPR, 2023.
+\bibitem{detr} N.~Carion et al. End-to-End Object Detection with Transformers. ECCV, 2020.
+\bibitem{xdecoder} X.~Zou et al. Generalized Decoding for Pixel, Image, and Language. CVPR, 2023.
+\bibitem{fcclip} Q.~Yu et al. Convolutions Die Hard: Open-Vocabulary Segmentation with Single Frozen Convolutional CLIP. NeurIPS, 2023.
+\bibitem{ovdetr} Y.~Zang et al. Open-Vocabulary DETR with Conditional Matching. ECCV, 2022.
+\bibitem{owlvit} M.~Minderer et al. Simple Open-Vocabulary Object Detection with Vision Transformers. ECCV, 2022.
+\bibitem{mtlsurvey} S.~Vandenhende et al. Multi-Task Learning for Dense Prediction Tasks: A Survey. TPAMI, 2021.
+\bibitem{kendall} A.~Kendall et al. Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics. CVPR, 2018.
+\bibitem{pcgrad} T.~Yu et al. Gradient Surgery for Multi-Task Learning. NeurIPS, 2020.
+\bibitem{cityscapes} M.~Cordts et al. The Cityscapes Dataset for Semantic Urban Scene Understanding. CVPR, 2016.
+\end{thebibliography}
+
+\end{document}
