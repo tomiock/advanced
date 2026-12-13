@@ -6,4 +6,4 @@ We test that promise on driving scenes. We change only the encoder. The head, th
 
 We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them.
 
-So far, C-RADIOv4 leads every frozen-feature and closed-vocabulary test, gaining most on surfaces and large vehicles rather than thin objects. Under joint training, the box head decides the outcome: mask-anchored boxes keep segmentation and improve detection, whereas boxes from scratch hurt segmentation. This draft covers the first two steps (short runs, one seed).
+So far, C-RADIOv4 leads in overall mIoU and box AP in every test. The linear probe gains most on surfaces and large vehicles, not thin objects, and ties on very small ones. Under joint training, the box head decides the outcome: mask-anchored boxes keep segmentation and improve detection, whereas boxes from scratch hurt segmentation. This draft covers the first two steps (short runs, one seed).

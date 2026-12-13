@@ -2,7 +2,7 @@
 \cref{fig:architecture} summarizes the architecture; only the frozen vision encoder varies between runs.
 
 \paragraph{Frozen encoders and adapter.}
-We compare SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both take a $512{\times}1024$ input with patch size 16, output $32{\times}64$ tokens of 1{,}152 channels, and remain frozen. A simple feature pyramid~\cite{vitdet} converts these stride-16 tokens into strides 4, 8, 16 and 32 without adding a convolutional spatial branch. A channel-wise BatchNorm precedes the pyramid for both encoders; C-RADIOv4 requires it because a single channel holds \an{energy_top1/cradiov4}\% of its feature energy.
+We compare SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both take a $512{\times}1024$ input with patch size 16, output $32{\times}64$ tokens of 1{,}152 channels, and remain frozen. A simple feature pyramid~\cite{vitdet} converts these stride-16 tokens into strides 4, 8, 16 and 32 without adding a convolutional spatial branch. A channel-wise BatchNorm precedes the pyramid for both encoders; without it, the single C-RADIOv4 channel that holds \an{energy_top1/cradiov4}\% of the feature energy could dominate the first layer.
 
 \paragraph{Unified segmentation and detection head.}
 We use a Mask2Former decoder~\cite{mask2former} with 100 queries, where one shared query set serves both tasks: each query $q$ predicts a class, a mask $M_q$ and a box $b_q$. Queries are matched to targets with the cost
