@@ -16,15 +16,16 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E8 | [ ] | Full fine-tuning (layer-wise LR decay), open-vocab multi-task | regime | 6 (or 2) | Table 3 |
 | E9 | [ ] | Resolution sweep: both encoders at 384×768 and 768×1536 (512×1024 reused from E4) | input size | 4 (1 seed) | Fig. 3 |
 | E10 | [ ] | Adapter ablation: ViT-Adapter instead of simple feature pyramid | adapter | 2 (1 seed) | Table S2 |
-| E14 | [ ] queued | E4 with the original box head, 20,000 steps: does the box head still decide whether joint training hurts segmentation? (D20; E13 is taken on the `paper-refine` branch) | box head | 2 (1 seed) | Box head table |
 | E12 | [ ] | Two extra words on E5/E6 checkpoints: **trash can** (measured) and **Mercedes-Benz logo** (showcase), D17 | words at test time | 0 | Table 2, figure |
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
+| E13 | [ ] | Spatial limits with stride-4 trained head: border-distance & object-height curves on E2/P2 checkpoints, plus pixel-level mask comparison against the stride-32 probe | output stride / head | 0 | Spatial-limits figure |
+| E14 | [ ] queued | E4 with the original box head, 20,000 steps: does the box head still decide whether joint training hurts segmentation? (D20) | box head | 2 (1 seed) | Box head table |
 
 Total ≈ 45 runs; core set (E0–E6) ≈ 25.
 
 ## Priorities
 - **Must (makes the paper):** E0–E6.
-- **Should (makes it convincing):** E7, E9, E8, E12.
+- **Should (makes it convincing):** E7, E9, E8, E12, E13.
 - **Nice:** E10, E11.
 
 ## Order

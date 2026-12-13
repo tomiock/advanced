@@ -1,8 +1,23 @@
 \begin{figure*}[t]
 \centering
-\newcommand{\cell}[2]{\includegraphics[width=.243\textwidth]{panels/e1-#2-#1}}
-\panelgrid{.243\textwidth}{0,100,300,450}{}{photo,gt,lp-siglip2,lp-cradiov4}{Image,Ground truth,SigLIP2,C-RADIOv4}{\cell}
-\\[2pt]\parbox{.95\textwidth}{\centering\scriptsize\classlegend}
-\caption{\textbf{C-RADIOv4 gives cleaner maps.} Linear probe predictions on four fixed validation images. Black = ignored.}
+\begin{tikzpicture}[x=.158\textwidth, y=.079\textwidth, every node/.style={inner sep=0pt, outer sep=0pt}]
+  % Group headers above zero-shot and probe pairs
+  \node[anchor=south, font=\footnotesize\bfseries] at (3.0675, .38) {\strut Zero-shot};
+  \node[anchor=south, font=\footnotesize\bfseries] at (5.1675, .38) {\strut Linear probe};
+  \draw[black!35, line width=.4pt] (2.06, .35) -- (4.075, .35);
+  \draw[black!35, line width=.4pt] (4.16, .35) -- (6.175, .35);
+  % Column titles
+  \foreach \t/\x in {Image/0, Ground truth/1.015, SigLIP2/2.06, C-RADIOv4/3.075, SigLIP2/4.16, C-RADIOv4/5.175} {
+    \node[anchor=south, font=\footnotesize] at (\x+.5, .05) {\strut\t};
+  }
+  % Two validation examples
+  \foreach \r [count=\y from 0] in {0,100} {
+    \foreach \c/\x in {photo/0, gt/1.015, zs-siglip2/2.06, zs-cradiov4/3.075, lp-siglip2/4.16, lp-cradiov4/5.175} {
+      \node[anchor=north west] at (\x, -1.04*\y) {\includegraphics[width=.158\textwidth]{panels/e1-\c-\r}};
+    }
+  }
+\end{tikzpicture}
+\\[3pt]\parbox{.95\textwidth}{\centering\scriptsize\classlegend}
+\caption{\textbf{C-RADIOv4 gives cleaner maps, while zero-shot SigLIP2 sees people everywhere.} Zero-shot and linear-probe predictions on two fixed validation images. Black = ignored; red = person.}
 \label{fig:e1_pred_lp}
 \end{figure*}

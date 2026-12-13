@@ -52,14 +52,14 @@ We count an object only if it has its own instance ID. Groups that the annotator
 \centering\small
 \caption{\textbf{Both models use about the same number of parameters.} Millions of parameters that take part in open-vocabulary inference. The image-to-text mapping is only needed for mask pooling.}
 \label{tab:params}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrl}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrl@{}}
 \toprule
-Part & SigLIP2 & C-RADIOv4 & Runs once per \\
+Part & SigLIP2 & C-RADIOv4 & Runs per \\
 \midrule
 Image encoder & \num{params/siglip2/image} & \num{params/cradiov4/image} & image \\
 Image-to-text mapping & \num{params/siglip2/align} & \num{params/cradiov4/align} & image \\
-Adapter and head (trained) & \num{params/siglip2/trained} & \num{params/cradiov4/trained} & image \\
+Adapter + head (trained) & \num{params/siglip2/trained} & \num{params/cradiov4/trained} & image \\
 \midrule
 Sum per image & \num{params/siglip2/per_image} & \num{params/cradiov4/per_image} &  \\
 \midrule
@@ -73,27 +73,25 @@ Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
 
 \section{More on Frozen Features}
 \input{figs/e1_per_class}
-\input{figs/e1_pred_zs}
+\input{figs/e1_spatial}
+\input{figs/e1_spatial_zs}
 \input{figs/e1_who}
 \input{figs/e1_confusion}
 \input{figs/e1_confusion_diff}
-\input{figs/e1_pca}
-\input{figs/e1_text}
-\input{figs/e1_summary}
+\input{figs/e1_features}
 \input{figs/e1_image}
-\input{figs/e1_loss}
 \input{figs/e1_energy}
-\cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_pred_zs,fig:e1_who,fig:e1_pca,fig:e1_text} show the same four images in different ways. \cref{fig:e1_summary,fig:e1_image,fig:e1_loss,fig:e1_energy} show the overall scores, the scores per image, the training loss and the feature energy.
+\cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_spatial,fig:e1_spatial_zs} show linear-probe and zero-shot accuracy by border distance and object height. \cref{fig:e1_who,fig:e1_features} show per-pixel winner maps, PCA features and patch-to-text similarity. \cref{fig:e1_image,fig:e1_energy} show per-image accuracy and channel feature energy.
 
 \section{Joint Training Runs}
 \label{sec:jointruns}
 \def\run{\jointrun}\def\runname{Joint training}
+\input{figs/joint_change}
 \input{figs/run_curves}
 \input{figs/run_classes}
-\input{figs/run_seg}
-\input{figs/run_boxes}
+\input{figs/run_qual}
 \input{figs/run_conflict}
-\cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_seg,fig:\jointrun_boxes} show four validation images. The masks look clean. Boxes fit single cars well. In crowds, one box often takes in several people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
+\cref{fig:joint_change} compares per-class IoU changes under both box heads. \cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, one box often takes in several people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
 
 \section{Overfit Test}
 \label{sec:overfit}
@@ -101,13 +99,9 @@ We trained the joint model on 16 images and tested on the same 16. This only che
 
 \paragraph{The head can learn both tasks.} After 1{,}500 steps SigLIP2 reaches \num{E0/siglip2/mIoU} mIoU and \num{E0/siglip2/AP} AP. C-RADIOv4 reaches \num{E0/cradiov4/mIoU} and \num{E0/cradiov4/AP}. The gap between encoders means nothing here: evaluating the same weights at a different numerical precision already moves AP by up to 0.8 points.
 
-\paragraph{Boxes learn slower than masks.} At step 500, mIoU is already above 83 but AP is only 11 (\cref{fig:e0_curves}). Person is the hardest class to box (\cref{fig:e0_classes}).
+\paragraph{Boxes learn slower than masks.} At step 500, mIoU is already above 83 but AP is only 11 (\cref{fig:e0_curves}). Person is the hardest class to box.
 
 \paragraph{This test used the first box head.} It predicts boxes from scratch. On these 16 images, boxes from the mask helped C-RADIOv4 (AP 23 to 40 at step 1{,}000) and hurt SigLIP2 (23 to 10). On the full training set they help both (\cref{sec:joint}). So 16 images were too few to choose a head.
 
 \def\run{e0}\def\runname{Overfit test on 16 images}
 \input{figs/run_curves}
-\input{figs/run_classes}
-\input{figs/run_boxes}
-\input{figs/run_seg}
-\cref{fig:e0_boxes,fig:e0_seg} show four of the 16 images.
