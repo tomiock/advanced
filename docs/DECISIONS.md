@@ -91,3 +91,17 @@ Why things are the way they are. Add an entry before changing any protocol rule.
 - **Provenance:** `results/<run>.json` stores the config, seed, git commit and package versions; `outputs/<run>/code.tgz` stores the exact code.
 - **Box head kept as in D6/D11.** In E0 boxes learn slowly (AP 11 / 23 / 59 at steps 500 / 1,000 / 1,500 on 16 memorised images). Tried: start each box from the query's own mask. At step 1,000 AP went from 23.0 to 39.8 for C-RADIOv4 but from 22.8 to 9.5 for SigLIP2. Rejected, because it helps one encoder and hurts the other. Judged on 16 **train** images, so val was not used.
 - **Gradient conflict (E4):** every 100 steps, cosine between the gradients of the class, mask and box losses on the adapter and pixel decoder.
+
+## D16 — Boxes that start from the query's own mask (2026-12-13, pilot running, not adopted)
+- The 1 h pilots reach only 6–9 box AP. Fixing one error at a time on 300 **train** images (joint pilots, SigLIP2 / C-RADIOv4): as trained 7.9 / 10.3; duplicates removed 8.5 / 11.0; near-exact box positions 30.5 / 32.9; boxes taken from the predicted masks + NMS 13.0 / 16.4. So imprecise boxes cost the most, not duplicates.
+- Pilot `P3box`: `box_from_mask: true`, box = box around the query's own mask + predicted correction. Same idea as the variant rejected in D15, but that test used 16 memorised images; this one uses the full training set.
+- Rule, fixed before the result: adopt only if **both** encoders clearly beat P3 (6.0 / 8.3 AP on val; below 1 AP counts as noise). This uses val scores, so the paper must say so (rule 6).
+
+## D17 — Hidden classes and two extra words (2026-12-13)
+- **Split kept:** motorcycle, train, traffic light, terrain. It was written down at the start of the project, before any score, but without a reason. What speaks for it: two thing and two stuff classes; each has a similar class that stays visible (bicycle, bus, traffic sign, vegetation); together only about 1.7% of the labelled training pixels.
+- **Weak points, to state in the paper:** val has only 23 trains, so half of novel AP is noisy. Terrain is an unusual word for grass and soil (zero-shot IoU below 1 for both encoders). We keep it because it tests exactly that, and dropping it after seeing its score would be choosing by result.
+- No standard base/novel split of Cityscapes found. GOSS (arXiv:2203.12116) hides car, truck and bus; optional second split.
+- **Extra words (E12):** used only at test time. Both lie in regions that are already ignored in training, so no training change. Never *labelled* in training; not "never seen", because the encoders probably met them in pretraining.
+  - **Trash can, measured:** varies in place, size and look. Cityscapes outlines many of them as `static` or `dynamic`; a person sorts the outlines without seeing predictions.
+  - **Mercedes-Benz logo, showcase only:** the hood star is part of `ego vehicle` and sits in two fixed positions in all of val, so it is one object seen 500 times.
+- Check on 150 **train** images with frozen features (`scripts/star_check.py`): the best patch for "Mercedes-Benz logo" lies on the star in 8% (SigLIP2) and 99% (C-RADIOv4) of images. But the spot also attracts other words for C-RADIOv4 (banana 35%, BMW logo 80%), so the star needs control words. On the star itself, "Mercedes-Benz logo" is the best of 8 phrases for both encoders.

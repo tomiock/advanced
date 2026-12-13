@@ -21,3 +21,8 @@ paper/*.fdb_latexmk
 paper/*.bbl
 paper/*.blg
 paper/*.brf
+
+# 1-hour pilots: review only, not for the paper
+paper/pilots.pdf
+paper/data/p[234]-*
+paper/panels/p[234]-*

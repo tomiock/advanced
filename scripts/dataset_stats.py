@@ -11,6 +11,7 @@ from statistics import median
 import numpy as np
 from PIL import Image
 
+from src.analysis.export import DATA, panel
 from src.cityscapes import CLASSES, LARGE, NOVEL, THIN, THINGS, TRAIN_ID, files
 
 PATCH = 32  # one 16×16 patch covers 32×32 px of the original image
@@ -49,7 +50,23 @@ def stats(split):
             "below_patch": small(every), "ignored_pixels": 100 * float(pixels[:, 255].sum() / pixels.sum()), "class": classes}
 
 
+def architecture_example(image=0, color=(0, 158, 115)):
+    """Largest car of one val image for the architecture figure: mask panel, box, and the attended cells of a 16×8 grid."""
+    ids = np.array(Image.open(files("val")[image][1])).astype(np.int32)
+    keys, counts = np.unique(ids[(ids >= 26000) & (ids < 27000)], return_counts=True)
+    mask = ids == keys[counts.argmax()]
+    rgb = np.where(mask[..., None], color, 238)
+    panel("arch-mask", rgb)
+    y, x = np.nonzero(mask)
+    h, w = mask.shape
+    cover = mask.reshape(8, h // 8, 16, w // 16).mean((1, 3))
+    cells = ",".join(f"{r}/{c}" for r, c in zip(*np.nonzero(cover > 0.4)))
+    box = (x.min() / w, y.min() / h, (x.max() + 1) / w, (y.max() + 1) / h)
+    (DATA / "arch.tex").write_text("\\def\\archcells{%s}%%\n\\def\\archbox{\\ARbox{%.4f}{%.4f}{%.4f}{%.4f}}%%\n" % (cells, *box))
+
+
 if __name__ == "__main__":
+    architecture_example()
     out = {s: stats(s) for s in ("train", "val")}
     # Published for gtFine train + val: 2,975 + 500 images. Pixel shares must add up, instances must match their classes.
     for s in out.values():
@@ -65,6 +82,5 @@ if __name__ == "__main__":
         cells = [c, "thing" if c in THINGS else "stuff", group, r"\checkmark" if c in NOVEL else "", share, num(t["images"]), num(v["images"])]
         cells += [num(t["objects"]), num(v["objects"]), num(t["median_height"]), f"{t['below_patch']:.0f}"] if c in THINGS else ["--"] * 4
         rows.append(" & ".join(cells) + r" \\" + (r" \midrule" if c == "sky" else ""))
-    Path("paper/data").mkdir(exist_ok=True)
-    Path("paper/data/class_rows.tex").write_text("\n".join(rows) + "\n")
+    (DATA / "class_rows.tex").write_text("\n".join(rows) + "\n")
     print("\n".join(rows)); print({s: {k: v for k, v in o.items() if k != "class"} for s, o in out.items()})

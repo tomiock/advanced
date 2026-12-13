@@ -1,0 +1,7 @@
+# P3 with boxes that start from the query's own mask. Compare with P3. Not for the paper.
+encoder: siglip2
+task: det
+seed: 0
+steps: 2400
+eval_every: 600
+box_from_mask: true

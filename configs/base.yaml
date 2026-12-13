@@ -8,6 +8,7 @@ augment: true
 overfit_images: null   # train and evaluate on the first N train images (E0)
 
 num_queries: 100
+box_from_mask: false   # true: box = box around the query's own mask + predicted correction (tested in P3box)
 steps: 20000           # optimizer steps, 108 epochs; fits one 8 h slot on an L40S (D15)
 lr: 0.0001
 weight_decay: 0.05

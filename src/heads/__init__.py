@@ -31,20 +31,49 @@ class TextClassifier(nn.Module):
         return logits
 
 
-class QueryDecoder(MultiScaleMaskedTransformerDecoder):
-    """Official decoder + a box MLP per query (sigmoid cx, cy, w, h), at every layer."""
+def mask_boxes(logits, trim=0.01):
+    """Box (cx, cy, w, h in [0, 1]) around each predicted mask. B×Q×H×W -> B×Q×4.
 
-    def __init__(self, num_classes, num_queries=100, dim=256, layers=9, classifier=None):
+    Cuts 1% of the mask's mass on each side, so that one stray pixel does not blow up the box. Queries with an
+    empty mask get a centered half-size box: a whole-image box would saturate the sigmoid and stop learning.
+    """
+    p = logits.float().sigmoid()
+    p = p * (p > 0.5)
+    area = p.sum((2, 3))
+    low, high = [], []
+    for other, n in ((2, p.shape[3]), (3, p.shape[2])):  # x: sum over rows, y: sum over columns
+        mass = (p.sum(other) / area.clamp(min=1e-6)[..., None]).cumsum(-1)
+        low.append((mass > trim).float().argmax(-1) / n)  # first pixel past the cut
+        high.append(((mass >= 1 - trim).float().argmax(-1) + 1) / n)
+    low, high = torch.stack(low, -1), torch.stack(high, -1)
+    return torch.where(area[..., None] > 0, torch.cat([(low + high) / 2, high - low], -1), 0.5)
+
+
+class QueryDecoder(MultiScaleMaskedTransformerDecoder):
+    """Official decoder + a box MLP per query (sigmoid cx, cy, w, h), at every layer.
+
+    box_from_mask: the MLP predicts a correction to the box around the query's own mask.
+    """
+
+    def __init__(self, num_classes, num_queries=100, dim=256, layers=9, classifier=None, box_from_mask=False):
         super().__init__(dim, num_classes=num_classes, hidden_dim=dim, num_queries=num_queries, nheads=8,
                          dim_feedforward=2048, dec_layers=layers, pre_norm=False, mask_dim=dim,
                          enforce_input_project=False)
         if classifier is not None:
             self.class_embed = classifier
         self.box_embed = MLP(dim, dim, 4, 3)
+        self.box_from_mask = box_from_mask
+        if box_from_mask:  # start exactly at the mask's box
+            nn.init.zeros_(self.box_embed.layers[-1].weight)
+            nn.init.zeros_(self.box_embed.layers[-1].bias)
 
     def forward_prediction_heads(self, output, mask_features, attn_mask_target_size):
-        self._boxes.append(self.box_embed(self.decoder_norm(output).transpose(0, 1)).float().sigmoid())
-        return super().forward_prediction_heads(output, mask_features, attn_mask_target_size)
+        classes, masks, attn_mask = super().forward_prediction_heads(output, mask_features, attn_mask_target_size)
+        boxes = self.box_embed(self.decoder_norm(output).transpose(0, 1)).float()
+        if self.box_from_mask:
+            boxes = boxes + torch.logit(mask_boxes(masks.detach()), eps=0.005)
+        self._boxes.append(boxes.sigmoid())
+        return classes, masks, attn_mask
 
     def forward(self, x, mask_features):
         self._boxes = []
@@ -58,13 +87,13 @@ class QueryDecoder(MultiScaleMaskedTransformerDecoder):
 class Head(nn.Module):
     """Pyramid features -> {"pred_logits", "pred_masks", "pred_boxes", "aux_outputs"}. Masks are stride 4."""
 
-    def __init__(self, input_shape, num_classes, num_queries=100, classifier=None):
+    def __init__(self, input_shape, num_classes, num_queries=100, classifier=None, box_from_mask=False):
         super().__init__()
         self.pixel_decoder = MSDeformAttnPixelDecoder(
             input_shape, transformer_dropout=0.0, transformer_nheads=8, transformer_dim_feedforward=1024,
             transformer_enc_layers=6, conv_dim=256, mask_dim=256, norm="GN",
             transformer_in_features=["res3", "res4", "res5"], common_stride=4)
-        self.decoder = QueryDecoder(num_classes, num_queries, classifier=classifier)
+        self.decoder = QueryDecoder(num_classes, num_queries, classifier=classifier, box_from_mask=box_from_mask)
 
     def compilable(self):
         """Parts without data-dependent shapes or custom CUDA ops (deformable attention is one)."""
@@ -74,3 +103,12 @@ class Head(nn.Module):
     def forward(self, features):
         mask_features, _, multi_scale = self.pixel_decoder.forward_features(features)
         return self.decoder(multi_scale, mask_features)
+
+
+if __name__ == "__main__":
+    m = torch.full((1, 2, 128, 256), -10.0)
+    m[0, 0, 20:60, 100:180] = 10  # a filled rectangle with a stray pixel, and an empty mask
+    m[0, 0, 0, 0] = 10
+    want = torch.tensor([[140 / 256, 40 / 128, 80 / 256, 40 / 128], [0.5] * 4])
+    assert torch.allclose(mask_boxes(m)[0], want, atol=1 / 128), mask_boxes(m)
+    print("ok")

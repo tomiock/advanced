@@ -132,7 +132,7 @@ if __name__ == "__main__":
     table("e1-energy", n=k, **{e: 100 * stat[e]["energy"][k - 1] for e in ENCODERS})
 
     # image panels
-    both = np.array([[230, 230, 230], [37, 125, 224], [244, 114, 48], [60, 60, 60], [255, 255, 255]], np.uint8)
+    both = np.array([[230, 230, 230], [54, 125, 189], [230, 159, 0], [60, 60, 60], [255, 255, 255]], np.uint8)
     pca = {e: pca_rgb(torch.stack([stat[e]["features"][i] for i in SHOWN]).cuda()) for e in ENCODERS}
     reference = []
     for n, i in enumerate(SHOWN):

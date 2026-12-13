@@ -16,19 +16,20 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E8 | [ ] | Full fine-tuning (layer-wise LR decay), open-vocab multi-task | regime | 6 (or 2) | Table 3 |
 | E9 | [ ] | Resolution sweep: both encoders at 384×768 and 768×1536 (512×1024 reused from E4) | input size | 4 (1 seed) | Fig. 3 |
 | E10 | [ ] | Adapter ablation: ViT-Adapter instead of simple feature pyramid | adapter | 2 (1 seed) | Table S2 |
+| E12 | [ ] | Two extra words on E5/E6 checkpoints: **trash can** (measured) and **Mercedes-Benz logo** (showcase), D17 | words at test time | 0 | Table 2, figure |
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
 
 Total ≈ 45 runs; core set (E0–E6) ≈ 25.
 
 ## Priorities
 - **Must (makes the paper):** E0–E6.
-- **Should (makes it convincing):** E7, E9, E8.
+- **Should (makes it convincing):** E7, E9, E8, E12.
 - **Nice:** E10, E11.
 
 ## Order
 1. E0 → E1 (cheap; if C-RADIOv4 doesn't clearly win the linear probe, rethink before spending compute).
 2. E2, E3, E4 in parallel.
-3. E5 → E6.
+3. E5 → E6 → E12 (E12 needs the trash can labels, about 1 h by hand, any time before E6 is done).
 4. E7, E9, then E8 if budget allows.
 
 ## Metrics
@@ -39,4 +40,11 @@ Total ≈ 45 runs; core set (E0–E6) ≈ 25.
 - Gradient conflict: cosine similarity of seg and det gradients on shared trainable parameters (adapter / pixel decoder), logged during E4.
 
 ## Open-vocab split
-Novel = {motorcycle, train, traffic light, terrain}. Optionally repeat with 2 more random splits and average.
+Novel = {motorcycle, train, traffic light, terrain}. Fixed before any score existed; reasons and weak points in D17. Report every novel class separately. Optionally repeat with the GOSS split {car, truck, bus} (2 runs).
+
+## E12: extra words (D17)
+- [ ] Decide what counts as a trash can (proposal: street bins and wheelie bins; recycling containers = unsure).
+- [ ] Click-to-label page, local to the server: shows each val `static`/`dynamic` outline ≥ 64 px high (about 2,340), answer *trash can / not / unsure*. No model predictions shown.
+- [ ] Label val by hand (about 1 h).
+- [ ] Star masks from the `ego vehicle` label (no labeling).
+- [ ] Evaluate both words on the E5/E6 checkpoints, with control words for the star. The 19-class scores stay separate.
