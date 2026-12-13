@@ -90,7 +90,7 @@
 \node[anchor=west, inner sep=0, font=\tiny\itshape] at (26.6,2.6) {``a photo of a car.''};
 \draw[flow, okpurple] (45.4,2.6) -- (48.4,2.6);
 \node[block=okpurple, minimum width=47mm, minimum height=6.2mm] at (72.2,2.5) {Text encoder {\tiny (frozen)}\\[-1.5pt]
-  {\tiny \textcolor{cvprblue}{\textbf{SigLIP2}}: its own \quad \textcolor{okorange!80!black}{\textbf{C-RADIOv4}}: from SigLIP2-g}};
+  {\tiny \textcolor{cvprblue}{\textbf{SigLIP2}}: its own \quad \textcolor{okorange!80!black}{\textbf{C-RADIOv4}}: from provided adaptor}};
 \draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (95.9,2.5) -- node[lab, above=.1mm, pos=.5] {class texts $t_c$} (137.6,2.5) -- (137.6,11.2);
 % mask pooling of the frozen text-aligned features
 \draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (56,11.2) -- (56,8.2) -- node[lab, above=.1mm, pos=.5] {text-aligned features (C-RADIOv4: \texttt{siglip2-g} adaptor)} (106.5,8.2);

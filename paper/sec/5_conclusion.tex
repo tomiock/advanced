@@ -1,4 +1,6 @@
 \section{Conclusion}
-C-RADIOv4 has better frozen features than SigLIP2 for dense prediction on Cityscapes (RQ1). It wins with a linear probe and with text alone. The gain is largest on surfaces and big vehicles, not on thin objects. Very small objects and class borders stay hard for both. \todo{RQ2 and RQ3.}
+C-RADIOv4 has better frozen features than SigLIP2 for dense prediction on Cityscapes (RQ1). It wins with a linear probe and with text alone. The gain is largest on surfaces and big vehicles, not on thin objects. Very small objects and class borders stay hard for both. 
 
-\paragraph{Limits.} One dataset. One model size. One seed so far. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.
+Training both tasks together hurts segmentation and does not hurt detection (RQ2). Both encoders lose about \num{joint/loss} mIoU, mostly because they confuse rare vehicles. On the other classes C-RADIOv4 loses less. It stays ahead on both tasks. \todo{RQ3.}
+
+\paragraph{Limits.} One dataset. One model size. One seed so far. Short training runs, so box AP is low. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.

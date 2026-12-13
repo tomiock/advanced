@@ -22,7 +22,8 @@ paper/*.bbl
 paper/*.blg
 paper/*.brf
 
-# 1-hour pilots: review only, not for the paper
+# Separate review of the 1-hour runs. The joint ones (p4) are in the paper (D18).
 paper/pilots.pdf
-paper/data/p[234]-*
-paper/panels/p[234]-*
+paper/data/p[23]-*
+paper/data/p4-summary.tex
+paper/panels/p[23]-*

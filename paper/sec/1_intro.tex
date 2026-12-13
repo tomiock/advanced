@@ -4,4 +4,4 @@ Contrastive encoders such as SigLIP~\cite{siglip,siglip2} know what is in an ima
 
 We test that promise on driving scenes. We change only the encoder. The head, the losses, the schedule and the evaluation stay the same.
 
-We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them. This draft has results for the first step. The runs for the second are next.
+We go in three steps. First we read the frozen features directly, with a linear layer and with text. Then we train a head for segmentation and detection, each task alone and both together. Last we hide some classes during training and test whether the model still finds them. This draft has results for the first two steps. The second step uses short training runs and one seed.

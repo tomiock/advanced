@@ -46,6 +46,31 @@ Class & Kind & Group & Hidden & (\%) & train & val & train & val & (px) & (\%) \
 
 We count an object only if it has its own instance ID. Groups that the annotators did not separate, such as a row of parked bicycles, count as pixels but not as objects.
 
+\section{Model Size}
+\label{sec:size}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Both models use about the same number of parameters.} Millions of parameters that take part in open-vocabulary inference. The image-to-text mapping is only needed for mask pooling.}
+\label{tab:params}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrl}
+\toprule
+Part & SigLIP2 & C-RADIOv4 & Runs once per \\
+\midrule
+Image encoder & \num{params/siglip2/image} & \num{params/cradiov4/image} & image \\
+Image-to-text mapping & \num{params/siglip2/align} & \num{params/cradiov4/align} & image \\
+Adapter and head (trained) & \num{params/siglip2/trained} & \num{params/cradiov4/trained} & image \\
+\midrule
+Sum per image & \num{params/siglip2/per_image} & \num{params/cradiov4/per_image} &  \\
+\midrule
+Text encoder & \num{params/siglip2/text} & \num{params/cradiov4/text} & class list \\
+\midrule
+Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+\cref{tab:params} counts the parameters that influence the output. The image-to-text mapping is the attention-pooling head for SigLIP2 and the summary head of the \texttt{siglip2-g} adaptor for C-RADIOv4. The text encoder is larger than the image encoder, but it adds no cost per image: we encode the class names once and keep the result. \num{params/siglip2/vocabulary} million of its parameters are a vocabulary table that is only looked up.
+
 \section{More on Frozen Features}
 \input{figs/e1_per_class}
 \input{figs/e1_pred_zs}
@@ -59,6 +84,16 @@ We count an object only if it has its own instance ID. Groups that the annotator
 \input{figs/e1_loss}
 \input{figs/e1_energy}
 \cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_pred_zs,fig:e1_who,fig:e1_pca,fig:e1_text} show the same four images in different ways. \cref{fig:e1_summary,fig:e1_image,fig:e1_loss,fig:e1_energy} show the overall scores, the scores per image, the training loss and the feature energy.
+
+\section{Joint Training Runs}
+\label{sec:jointruns}
+\def\run{\jointrun}\def\runname{Joint training}
+\input{figs/run_curves}
+\input{figs/run_classes}
+\input{figs/run_seg}
+\input{figs/run_boxes}
+\input{figs/run_conflict}
+\cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_seg,fig:\jointrun_boxes} show four validation images. The masks look clean. The boxes are loose, and some objects get several. \cref{fig:\jointrun_conflict} shows the gradient cosines.
 
 \section{Overfit Test}
 \label{sec:overfit}

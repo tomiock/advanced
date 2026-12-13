@@ -12,8 +12,8 @@
 
 \paragraph{Zero-shot.} No training. Each patch gets the class whose text ``a photo of a \{class\}.'' is most similar.
 
-\paragraph{Joint model.} AdamW, learning rate $10^{-4}$, weight decay 0.05, polynomial decay, batch size 16, 20{,}000 steps (108 epochs). Random scale 1--2$\times$, crop, flip and color jitter. We report the last checkpoint. Mask2Former trains for 90{,}000 steps, so our scores will sit below published ones. Both encoders get the same short schedule.
+\paragraph{Joint model.} AdamW, learning rate $10^{-4}$, weight decay 0.05, polynomial decay, batch size 16, \num{schedule/steps} steps (\num{schedule/epochs} epochs). Random scale 1--2$\times$, crop, flip and color jitter. We report the last checkpoint. This is a short schedule: Mask2Former trains for 90{,}000 steps. Our scores sit below published ones, and box AP most of all. Both encoders get the same schedule.
 
-\paragraph{Hidden classes.} For the open-vocabulary runs, motorcycle, train, traffic light and terrain are hidden during training. Their pixels are ignored, not marked as background. A query that lands mostly on ignored pixels is not punished. We fixed these four classes before we had any score. Two are things and two are stuff. Each has a similar class that stays visible: bicycle, bus, traffic sign and vegetation.
+\paragraph{Open vocabulary.} For the open-vocabulary runs, motorcycle, train, traffic light and terrain are hidden during training. Their pixels are ignored, not marked as background. A query that lands mostly on ignored pixels is not punished. We fixed these four classes before we had any score. Two are things and two are stuff. Each has a similar class that stays visible: bicycle, bus, traffic sign and vegetation.
 
 \paragraph{Seeds.} All numbers so far come from one seed. We will add seeds at the end of the project. The results files store the seed.
