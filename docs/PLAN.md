@@ -1,20 +1,20 @@
 # Experiment plan
 
-Encoders: **SigLIP2-SO400M/14** vs **C-RADIOv4-SO400M/16**. Dataset: **Cityscapes** (gtFine, 2,975 train / 500 val).
-Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen encoder, token-matched resolution, same schedule, 3 seeds.
+Encoders: **SigLIP2-SO400M/16** vs **C-RADIOv4-SO400M/16**. Dataset: **Cityscapes** (gtFine, 2,975 train / 500 val).
+Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen encoder, 512×1024 input for both encoders, same schedule, 3 seeds.
 
 | ID | Status | Experiment | What varies | Runs | Feeds |
 |---|---|---|---|---|---|
 | E0 | [ ] | Pipeline sanity: overfit a small subset; check losses, matching, eval | — | 1–2 | internal |
 | E1 | [ ] | Training-free probing: linear seg probe, PCA maps, zero-shot text–patch seg | encoder | 2 + probes | Fig. 1, Table S1 |
 | E2 | [ ] | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
-| E3 | [ ] | Closed-vocab **detection only** | encoder | 6 | Δ_MT reference |
+| E3 | [ ] | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
 | E4 | [ ] | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
 | E5 | [ ] | Open-vocab multi-task, query-embedding classifier, train on base classes | encoder | 6 | Table 2 |
 | E6 | [ ] | + FC-CLIP mask pooling (training-free, evaluate E5 checkpoints) | classifier | 0 | Table 2 |
 | E7 | [ ] | Text-encoder control: SigLIP2-SO400M + SigLIP2-g text + learned projection | text tower | 3 | Table 2 |
 | E8 | [ ] | Full fine-tuning (layer-wise LR decay), open-vocab multi-task | regime | 6 (or 2) | Table 3 |
-| E9 | [ ] | Resolution sweep: C-RADIOv4 at 384×768 / 512×1024 / 768×1536 (+ token-matched SigLIP2) | input size | 4 (1 seed) | Fig. 3 |
+| E9 | [ ] | Resolution sweep: both encoders at 384×768 and 768×1536 (512×1024 reused from E4) | input size | 4 (1 seed) | Fig. 3 |
 | E10 | [ ] | Adapter ablation: ViT-Adapter instead of simple feature pyramid | adapter | 2 (1 seed) | Table S2 |
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
 

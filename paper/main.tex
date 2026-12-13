@@ -33,7 +33,7 @@ Foundation encoders such as CLIP/SigLIP~\cite{siglip,siglip2} provide strong glo
 
 \section{Method}
 \subsection{Encoders}
-SigLIP2-SO400M/14~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Inputs are token-matched: $448{\times}896$ for SigLIP2 and $512{\times}1024$ for C-RADIOv4, both yielding $32{\times}64$ tokens. Encoders are frozen unless stated otherwise.
+SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both use patch size 16 and the same $512{\times}1024$ input, yielding $32{\times}64$ tokens. Encoders are frozen unless stated otherwise.
 
 \subsection{Multi-scale adapter}
 Following ViTDet~\cite{vitdet}, a simple feature pyramid maps the last-layer stride-16 features to strides $\{4,8,16,32\}$ (deconvolutions, identity, max-pooling).
@@ -53,15 +53,16 @@ where $t_c$ is the frozen text embedding of class $c$. Following FC-CLIP~\cite{f
 \begin{equation}
 p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right),
 \end{equation}
-and the two scores are combined geometrically. For C-RADIOv4, $F$ is the output of its SigLIP2-g adaptor.
+and the two scores are combined geometrically. Patch tokens of either encoder are not directly comparable to text. For SigLIP2, $F$ is obtained by applying its attention-pooling head to each patch token separately; for C-RADIOv4, by applying the summary head of its SigLIP2-g adaptor to each patch token.
 
 \subsection{Multi-task metric}
+Single-task references use the same head and schedule. The segmentation-only model drops the box loss. The detection-only model is trained on \emph{thing} instances only; it keeps their mask loss, because masked attention relies on predicted masks, so it is free of \emph{stuff} supervision rather than of masks.
 \begin{equation}
 \Delta_{MT} = \frac{1}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}\times 100.
 \end{equation}
 
 \section{Experimental Setup}
-\textbf{Dataset.} We use Cityscapes~\cite{cityscapes} (\texttt{gtFine}; 2{,}975 train / 500 val images) and report results on the validation set. Semantic segmentation is evaluated on the 19 standard classes (mIoU); detection on the 8 \emph{thing} classes, with boxes derived from the instance masks (COCO-style AP). For open-vocabulary experiments, \{motorcycle, train, traffic light, terrain\} are held out as novel classes. Their pixels are set to \emph{ignore} during training, and all 19 classes are evaluated at test time.
+\textbf{Dataset.} We use Cityscapes~\cite{cityscapes} (\texttt{gtFine}; 2{,}975 train / 500 val images) and report results on the validation set. Semantic segmentation is evaluated on the 19 standard classes (mIoU); detection on the 8 \emph{thing} classes, with boxes derived from the instance masks (COCO-style AP). For open-vocabulary experiments, \{motorcycle, train, traffic light, terrain\} are held out as novel classes. Their pixels are set to \emph{ignore} during training, and all 19 classes are evaluated at test time. Unmatched queries whose predicted mask lies mostly ($\geq 50\%$) on ignored pixels are excluded from the no-object classification loss, so that the model is not trained to suppress novel objects; this applies to all experiments and both encoders.
 \textbf{Training.} \todo{optimizer, schedule, batch size, GPUs}. 3 seeds; mean $\pm$ std reported.
 \textbf{Metrics.} mIoU (overall, thin, large classes), AP, AP$_S$; base/novel and harmonic mean $H$.
 

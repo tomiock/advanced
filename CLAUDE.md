@@ -9,7 +9,7 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 ## Protocol rules (never break these; if one must change, record it in docs/DECISIONS.md first)
 1. **Only the encoder varies.** Adapter, pixel decoder, query decoder, losses, schedule, augmentations and evaluation are identical for both encoders.
 2. **Encoders are frozen** unless the experiment ID explicitly says fine-tuning (E8) or LoRA.
-3. **Token-matched inputs:** SigLIP2-SO400M/14 at 448×896, C-RADIOv4-SO400M/16 at 512×1024 → both 32×64 = 2,048 tokens. Matched-pixel (both 512×1024) is an ablation only.
+3. **Identical inputs:** both encoders are patch 16 and take 512×1024 → 32×64 = 2,048 tokens, so pixels and tokens both match (D10). Other sizes only in E9.
 4. **Open-vocab:** novel-class pixels/instances are set to **ignore** (not background) during training. All 19 classes are evaluated at test time.
 5. **3 seeds** for every main-table number; report mean ± std. Ablations may use 1 seed and must say so.
 6. Report on Cityscapes **val** (500 images). Never tune on val numbers that go in the paper without saying so.
@@ -19,14 +19,22 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 - Base on the official Mask2Former repo (detectron2). It already supports Cityscapes semantic, instance and panoptic data.
 - New code goes in `src/`: encoder wrappers (`encoders/`), simple feature pyramid (`adapters/`), box head + text classifier (`heads/`), mask-pooling classifier (`heads/`), Δ_MT and gradient-conflict analysis (`analysis/`).
 - Encoder wrappers expose the same interface: `forward(images) -> {"res5": B×C×H/16×W/16}` plus, for open-vocab, `text_aligned_features(images)` and `encode_text(list[str])`.
-- C-RADIOv4: load via torch.hub / HuggingFace `nvidia/C-RADIOv4-SO400M`. Use the `siglip2-g` adaptor for text-aligned spatial features and text encoding.
-- SigLIP2: HuggingFace `google/siglip2-so400m-patch14-*`. Native text tower for the main setting; SigLIP2-g text tower + learned projection for the E7 control.
+- C-RADIOv4: load via torch.hub (`NVlabs/RADIO`, version `c-radio_v4-so400m`). The HuggingFace `AutoModel` version ships without adaptors, so it cannot do open-vocab. For text-aligned features apply the `siglip2-g` adaptor's **summary head to each patch**; its spatial output is not text-aligned (D13).
+- SigLIP2: HuggingFace `google/siglip2-so400m-patch16-512`. Native text tower for the main setting; SigLIP2-g text tower + learned projection for the E7 control.
+- For the training setup we use `pytorch lightning`.
 
-## Cluster (FILL IN)
-- Scheduler: SLURM, partition `TODO`, account `TODO`
-- GPUs: `TODO` (type × count per node)
-- Env: `conda activate TODO`
-- Data: Cityscapes at `TODO/cityscapes` (`DETECTRON2_DATASETS` must point to its parent)
+## Machine
+- Single node `cudahpc51`, direct access, **no SLURM**. Launch runs directly with `CUDA_VISIBLE_DEVICES=...` and log to `outputs/`.
+- GPUs we use (indices with `CUDA_DEVICE_ORDER=PCI_BUS_ID`, already set in the shell):
+  - `2,3`: RTX PRO 6000 Blackwell Max-Q, 96 GB each
+  - `4,5,6,7`: L40S, 48 GB each
+- GPUs `0,1` (also Blackwell) are used by other people: never launch there. The node is shared, so check `nvidia-smi` before every launch.
+- Prioritize using the Blackwell cards. We keep GBS equal by using GA, the MBS size needs to fit in the L40S 48GB cards.
+- Do not mix GPU types within one run. Keep batch size and effective LR identical for both encoders whatever the GPU type.
+- Env: `conda activate /data/151-2/users/tockier/envs/advanced` (torch 2.11 + cu130). Mask2Former's MSDeformAttn op must be compiled with a toolkit matching torch's CUDA: set `CUDA_HOME=/usr/local/cuda-13.0` for cu130 builds; the default `/usr/bin/nvcc` is 12.0 and too old.
+- Data: Cityscapes at `/data/151-2/users/tockier/advanced/data/cityscapes` (outside the git repo), containing `leftImg8bit/` and `gtFine/`. Set `DETECTRON2_DATASETS=/data/151-2/users/tockier/advanced/data`.
+- Weights: `/data/151-1` (default `HF_HOME`, conda envs) is full, so `source scripts/env.sh` before running anything: it points `HF_HOME`, `TORCH_HOME` and `DETECTRON2_DATASETS` at `/data/151-2/users/tockier/advanced/data`.
+- Disk `/data/151-2` is nearly full (349 GB free on 2026-12-13): keep only the last and best checkpoint per run, and do not save frozen encoder weights in them.
 - Logging: `TODO` (wandb project?)
 
 ## Paper

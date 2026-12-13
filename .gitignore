@@ -5,7 +5,6 @@ __pycache__/
 outputs/
 checkpoints/
 wandb/
-slurm-*.out
 *.pth
 *.pt
 *.ckpt
