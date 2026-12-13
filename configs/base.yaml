@@ -1,0 +1,25 @@
+# Shared by every Mask2Former run (E0-E9). A run config only states what differs, so both encoders
+# are guaranteed the same recipe. Values follow Mask2Former's Cityscapes config unless noted.
+task: joint            # joint | seg (E2) | det (E3)
+open_vocab: false      # true: text classifier, novel classes ignored in training (E5)
+prompt: "a photo of a {}."
+image_size: [512, 1024]
+augment: true
+overfit_images: null   # train and evaluate on the first N train images (E0)
+
+num_queries: 100
+steps: 20000           # optimizer steps, 108 epochs; fits one 8 h slot on an L40S (D15)
+lr: 0.0001
+weight_decay: 0.05
+grad_clip: 0.01
+
+# Global batch = micro_batch * accumulate = 16. Keep micro_batch fixed as well: the mask loss is
+# normalized by the number of objects in a micro-batch, so 2x8 and 4x4 are not equivalent.
+micro_batch: 8
+accumulate: 2
+
+eval_every: 2500       # optimizer steps
+workers: 16
+log_conflict_every: 100  # optimizer steps between gradient-conflict measurements (joint runs only); multiple of 20
+compile: true          # torch.compile on encoder, adapter and decoder layers
+seed: 0

@@ -30,6 +30,9 @@ class Encoder(nn.Module):
         self.requires_grad_(False)
         self.eval()
 
+    def train(self, mode=True):
+        return super().train(False)  # stays in eval mode inside a model that is training
+
     def text_aligned_features(self, images):
         return self.align(self(images)["res5"])
 

@@ -7,7 +7,7 @@ source /data/151-1/users/tockier/conda_install/etc/profile.d/conda.sh
 conda create -y -p $ENV python=3.12 pip
 source "$(dirname "$0")/env.sh"
 python -m pip install --no-cache-dir torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu130
-python -m pip install --no-cache-dir transformers==5.27.1 timm==1.0.32 einops scipy pycocotools cityscapesscripts wandb \
+python -m pip install --no-cache-dir transformers==5.27.1 timm==1.0.32 einops scipy pycocotools cityscapesscripts wandb lightning==2.6.6 torchmetrics==1.9.0 \
     matplotlib scikit-learn sentencepiece protobuf open_clip_torch ninja "setuptools<81" wheel shapely h5py opencv-python-headless
 mkdir -p $ROOT/third_party && cd $ROOT/third_party
 git clone https://github.com/facebookresearch/detectron2 && git -C detectron2 checkout 120de07ce38535a4ad7de8b0d88112a6d4f693c5

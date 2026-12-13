@@ -34,8 +34,12 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 - Env: `conda activate /data/151-2/users/tockier/envs/advanced` (torch 2.11 + cu130). Mask2Former's MSDeformAttn op must be compiled with a toolkit matching torch's CUDA: set `CUDA_HOME=/usr/local/cuda-13.0` for cu130 builds; the default `/usr/bin/nvcc` is 12.0 and too old.
 - Data: Cityscapes at `/data/151-2/users/tockier/advanced/data/cityscapes` (outside the git repo), containing `leftImg8bit/` and `gtFine/`. Set `DETECTRON2_DATASETS=/data/151-2/users/tockier/advanced/data`.
 - Weights: `/data/151-1` (default `HF_HOME`, conda envs) is full, so `source scripts/env.sh` before running anything: it points `HF_HOME`, `TORCH_HOME` and `DETECTRON2_DATASETS` at `/data/151-2/users/tockier/advanced/data`.
-- Disk `/data/151-2` is nearly full (349 GB free on 2026-12-13): keep only the last and best checkpoint per run, and do not save frozen encoder weights in them.
+- Disk `/data/151-2` is nearly full (349 GB free on 2026-12-13): keep only the last checkpoint per run (it is the one we report, D14), and do not save frozen encoder weights in them.
 - Logging: `TODO` (wandb project?)
 
 ## Paper
-LaTeX skeleton in `paper/main.tex`. Results tables use `\res` placeholders; fill them from `results/` and never by hand-copying unrounded numbers.
+- `paper/main.tex` on the official CVPR 2027 template, sections in `paper/sec/`. Build: `cd paper && latexmk -pdf main.tex`.
+- Section 4 is "Experiments": 4.1 setup, then one subsection per research question, opened by `\rqbox{n}{question}` and followed by the results that answer it: RQ1 frozen features (E1), RQ2 joint training (E2–E4), RQ3 hidden classes (E5–E8). Do not mention RQs before that.
+- **Every figure is drawn by LaTeX**, one file per figure in `paper/figs/`, shared look in `paper/figstyle.tex`. Python only exports data (`paper/data/`) and bare image panels (`paper/panels/`): `scripts/e1_figures.py`, `scripts/run_figures.py E4`, `scripts/dataset_stats.py`. No matplotlib.
+- Numbers are never typed by hand: `python scripts/paper_numbers.py` turns `results/` into `paper/numbers.tex`, and the text uses `\num{E4/siglip2/mIoU}`.
+- Writing style: short, direct sentences.

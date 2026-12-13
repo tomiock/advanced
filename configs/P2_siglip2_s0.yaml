@@ -1,0 +1,6 @@
+# Pilot of E2: same recipe, 1 h instead of 8 h. Not for the paper.
+encoder: siglip2
+task: seg
+seed: 0
+steps: 2400
+eval_every: 600

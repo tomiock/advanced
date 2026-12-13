@@ -1,0 +1,6 @@
+# Pilot of E3: same recipe, 1 h instead of 8 h. Not for the paper.
+encoder: cradiov4
+task: det
+seed: 0
+steps: 2400
+eval_every: 600

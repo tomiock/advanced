@@ -1,12 +1,12 @@
 # Experiment plan
 
 Encoders: **SigLIP2-SO400M/16** vs **C-RADIOv4-SO400M/16**. Dataset: **Cityscapes** (gtFine, 2,975 train / 500 val).
-Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen encoder, 512×1024 input for both encoders, same schedule, 3 seeds.
+Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen encoder, 512×1024 input for both encoders, same 20,000-step schedule (D15), 3 seeds (seed 0 first, seeds 1–2 at the end).
 
 | ID | Status | Experiment | What varies | Runs | Feeds |
 |---|---|---|---|---|---|
-| E0 | [ ] | Pipeline sanity: overfit a small subset; check losses, matching, eval | — | 1–2 | internal |
-| E1 | [ ] | Training-free probing: linear seg probe, PCA maps, zero-shot text–patch seg | encoder | 2 + probes | Fig. 1, Table S1 |
+| E0 | [x] | Pipeline sanity: overfit a small subset; check losses, matching, eval | — | 1–2 | internal |
+| E1 | [x] seed 0 | Training-free probing: linear seg probe, PCA maps, zero-shot text–patch seg | encoder | 2 + probes | Fig. 1, Table S1 |
 | E2 | [ ] | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
 | E3 | [ ] | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
 | E4 | [ ] | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |

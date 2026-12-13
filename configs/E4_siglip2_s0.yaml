@@ -1,0 +1,3 @@
+encoder: siglip2
+task: joint
+seed: 0

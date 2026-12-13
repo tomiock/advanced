@@ -1,7 +1,9 @@
 """E1: linear segmentation probe + zero-shot text-patch segmentation on frozen features.
 
     source scripts/env.sh
-    CUDA_VISIBLE_DEVICES=4 python scripts/e1_probe.py configs/E1_siglip2_s0.yaml
+    CUDA_VISIBLE_DEVICES=2 python scripts/e1_probe.py configs/E1_siglip2_s0.yaml
+
+Writes results/<run>.json (metrics) and checkpoints/<run>.pt (probe weights + confusion matrices, for figures).
 
 Features are extracted once per run and kept on the GPU (~17 GB).
 No augmentation: that is what makes caching possible, and it is the same for both encoders.
@@ -26,12 +28,15 @@ def extract(enc, split, image_size, label_size):
     h, w = image_size
     feats = torch.empty(len(data), enc.dim, h // 16, w // 16, dtype=torch.float16, device="cuda")
     labels, n = [], 0
+    print(f"extracting {split} features ({len(data)} images)", flush=True)
     for x, y in loader:
         f = enc(x.cuda())["res5"]
         feats[n:n + len(f)] = f
         assert feats[n:n + len(f)].isfinite().all(), "features overflow float16"
         labels.append(y.byte())
         n += len(f)
+        if n % 400 == 0:
+            print(f"  {n}/{len(data)}", flush=True)
     return feats, torch.cat(labels)
 
 
@@ -42,7 +47,7 @@ def evaluate(predict, feats, labels):
     for f, y in zip(feats.split(4), labels.split(4)):
         logits = F.interpolate(predict(f.float()), size=y.shape[-2:], mode="bilinear", align_corners=False)
         update_confusion(conf, logits.argmax(1), y.cuda().long())
-    return miou(conf)
+    return miou(conf), conf.cpu()
 
 
 def train_probe(feats, labels, cfg):
@@ -75,9 +80,15 @@ if __name__ == "__main__":
     val, val_labels = extract(enc, "val", size, None)
 
     text = enc.encode_text([cfg["prompt"].format(c) for c in CLASSES])
-    zero_shot = evaluate(lambda f: torch.einsum("bdhw,kd->bkhw", F.normalize(enc.align(f), dim=1), text),
-                         val, val_labels)
-    probe = evaluate(train_probe(train, train_labels, cfg), val, val_labels)
+    zero_shot, zero_shot_conf = evaluate(lambda f: torch.einsum("bdhw,kd->bkhw", F.normalize(enc.align(f), dim=1), text),
+                                         val, val_labels)
+    model = train_probe(train, train_labels, cfg)
+    probe, probe_conf = evaluate(model, val, val_labels)
+
+    Path("checkpoints").mkdir(exist_ok=True)
+    torch.save({"config": cfg, "probe": model.state_dict(),
+                "confusion": {"linear_probe": probe_conf, "zero_shot": zero_shot_conf}},
+               f"checkpoints/{path.stem}.pt")
 
     out = Path("results") / f"{path.stem}.json"
     out.write_text(json.dumps({"config": cfg, "linear_probe": probe, "zero_shot": zero_shot}, indent=1))
