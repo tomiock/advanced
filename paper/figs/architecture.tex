@@ -1,0 +1,114 @@
+% Overview of the model. Units are mm; the figure is 172 mm wide, the CVPR \textwidth.
+% Colors: cvprblue / okorange = the two encoders (frozen), okteal = trained, okpurple = open vocabulary only.
+% data/arch.tex holds the attended cells and the box of the example car (scripts/dataset_stats.py).
+\begin{figure*}[t]
+\centering
+\input{data/arch}
+% \ARgrid{x}{y}{columns}{rows}{pitch}{fill}: lower left corner at (x, y), cells fill 82% of the pitch
+\newcommand{\ARgrid}[6]{\foreach \r in {1,...,#4}{\foreach \c in {1,...,#3}{
+  \fill[#6] ({#1+(\c-1)*#5},{#2+(\r-1)*#5}) rectangle ++({.82*#5},{.82*#5});}}}
+\newcommand{\ARbox}[4]{\draw[okteal, line width=.8pt] ({143+16*#1},{27.6-8*#2}) rectangle ({143+16*#3},{27.6-8*#4});}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  flow/.style={-{Stealth[length=1.3mm,width=1.1mm]}, gray!80, line width=.4pt},
+  key/.style={okteal, line width=.3pt, opacity=.8},
+  open/.style={okpurple, dashed, line width=.5pt},
+  lab/.style={font=\tiny, text=black!70, inner sep=.5pt, align=center},
+  ttl/.style={font=\small\bfseries, anchor=base west, inner sep=0},
+  block/.style={draw=#1, fill=#1!12, line width=.5pt, rounded corners=.6mm, inner sep=0, align=center, font=\scriptsize},
+]
+% ------------------------------------------------------------------ Image
+\node[ttl] at (0,44) {Image};
+\node[anchor=south west, inner sep=0] at (0,21.5) {\includegraphics[width=20mm]{panels/e1-photo-0}};
+\node[lab, anchor=north] at (10,20.8) {512\,$\times$\,1024};
+\draw[gray!80, line width=.4pt] (20.6,26.5) -- (23.4,26.5);
+\draw[flow] (23.4,26.5) |- (26.6,34);
+\draw[flow] (23.4,26.5) |- (26.6,19);
+
+% --------------------------------------------------------- Frozen encoder
+\node[ttl] at (26.6,44) {Frozen encoder};
+\draw[gray!70, dashed, line width=.3pt, rounded corners=.6mm] (25.2,11.2) rectangle (59.8,40.3);
+\node[block=cvprblue, minimum width=17mm, minimum height=7.4mm] at (35.3,34) {\textbf{SigLIP2}\\[-2pt]{\tiny image--text pairs}};
+\node[block=okorange, minimum width=17mm, minimum height=7.4mm] at (35.3,19) {\textbf{C-RADIOv4}\\[-2pt]{\tiny three teachers}};
+\node[lab, font=\scriptsize\itshape] at (35.3,26.5) {or};
+\foreach \y/\col in {31.3/cvprblue, 16.3/okorange} {
+  \draw[flow] (44,\y+2.7) -- (46.9,\y+2.7);
+  \ARgrid{47.4}{\y}{8}{4}{1.35}{\col}}
+\node[lab] at (52.8,26.5) {32\,$\times$\,64 tokens\\[-1pt]1,152 channels};
+\node[lab, anchor=south] at (42.5,11.6) {the only part that changes};
+
+% ---------------------------------------------------------------- Adapter
+\node[ttl, text=okteal] at (64.3,44) {Adapter};
+\draw[gray!80, line width=.4pt] (58.4,34) -- (61.8,34) -- (61.8,19) -- (58.4,19);
+\draw[flow] (61.8,26.5) -- (64.2,26.5);
+\node[block=okteal, minimum width=3.6mm, minimum height=15mm] at (66.2,26.5) {\rotatebox{90}{\tiny BatchNorm}};
+\foreach \y in {37.3,30.3,23.3,16.3} {\draw[key] (68,26.5) -- (71.5,\y);}
+\ARgrid{72}{34.6}{16}{8}{.675}{okteal}
+\ARgrid{72}{27.6}{8}{4}{1.35}{okteal}
+\ARgrid{72}{20.6}{4}{2}{2.7}{okteal}
+\ARgrid{72}{13.6}{2}{1}{5.4}{okteal}
+\foreach \y/\s in {37.3/4,30.3/8,23.3/16,16.3/32} {
+  \draw[flow] (83.4,\y) -- node[lab, above=.2mm, pos=.42] {1/\s} (89.6,\y);}
+
+% ------------------------------------------------------------------- Head
+\node[ttl, text=okteal] at (90,44) {Mask2Former head};
+\node[block=okteal, minimum width=5mm, minimum height=26.6mm] at (92.5,26.8) {\rotatebox{90}{Pixel decoder}};
+%\draw[gray!70, dashed, line width=.3pt, rounded corners=.6mm] (99.6,11) rectangle (126,36.4);
+% queries: one of 100 is followed through the figure
+\foreach \i in {0,...,7} {\fill[gray!35] (102.2+\i*2.9,31) rectangle ++(2.2,2.2);}
+\fill[black] (122.5,31) rectangle ++(2.2,2.2);
+\node[lab, anchor=south] at (112.8,33.6) {100 queries};
+% masked attention: the query reads only the cells inside its own mask
+\foreach \r/\c in \archcells {\draw[key] (123.6,31) -- ({103.2+(\c+.41)*1.2},{16.2+(7-\r+.41)*1.2});}
+\ARgrid{103.2}{16.2}{16}{8}{1.2}{gray!25}
+\foreach \r/\c in \archcells {\fill[okteal] ({103.2+\c*1.2},{16.2+(7-\r)*1.2}) rectangle ++(.984,.984);}
+\node[lab, anchor=north] at (112.8,15.4) {masked attention to 1/8, 1/16, 1/32\\[-1pt]9 layers};
+\draw[flow] (95,21) -- (102.6,21);
+
+% ---------------------------------------------------------------- Outputs
+\node[ttl] at (143,44) {Per query};
+\draw[gray!80, line width=.4pt] (124.7,32.1) -- (130.5,32.1);
+\node[lab, anchor=south] at (128.2,32.3) {$e_q$};
+\draw[flow] (130.5,32.1) |- (133.1,34);
+\draw[flow] (130.5,32.1) |- (133.1,23.6);
+\draw[flow] (130.5,32.1) |- (133.1,14);
+% mask = query times stride-4 features
+\draw[flow] (95,38.8) -- node[lab, pos=.47, above=.2mm] {1/4 mask features} (135.5,38.8) -- (135.5,35.8);
+\node[draw=okteal, fill=okteal!12, circle, line width=.5pt, minimum size=3.2mm, inner sep=0, font=\scriptsize] at (135.5,34) {$\cdot$};
+\node[block=okteal, minimum width=4.6mm, minimum height=3.4mm] at (135.5,23.6) {\tiny MLP};
+\node[block=okteal, minimum width=6.4mm, minimum height=5.2mm] at (136.4,14) {\tiny linear\\[-3.5pt]\tiny\textcolor{okpurple!80!black}{or cos}};
+\draw[flow] (137.3,34) -- (142.4,34);
+\draw[flow] (138,23.6) -- (142.4,23.6);
+\draw[flow] (139.8,14) -- (142.4,14);
+\node[anchor=north west, inner sep=0] at (143,38) {\includegraphics[width=16mm]{panels/arch-mask}};
+\node[anchor=north west, inner sep=0] at (143,27.6) {\includegraphics[width=16mm]{panels/e1-photo-0}};
+\archbox
+\foreach \n/\i/\col in {road/0/gray!20, car/1/okteal!45, train/2/gray!20} {
+  \node[fill=\col, minimum width=5mm, minimum height=3mm, inner sep=0, font=\tiny] at (145.5+\i*5.5,14) {\n};}
+\foreach \y/\n in {34/Mask, 23.6/Box, 14/Class} {\node[anchor=west, inner sep=0, font=\scriptsize] at (161,\y) {\n};}
+
+% -------------------------------------------------- Open vocabulary branch
+\node[ttl, text=okpurple, font=\scriptsize\bfseries] at (26.6,6.6) {Open vocabulary};
+\node[anchor=west, inner sep=0, font=\tiny\itshape] at (26.6,2.6) {``a photo of a car.''};
+\draw[flow, okpurple] (45.4,2.6) -- (48.4,2.6);
+\node[block=okpurple, minimum width=19mm, minimum height=5.4mm] at (58.2,2.6) {Text encoder\\[-2.5pt]{\tiny frozen TODO: add detail about c-radio using the `siglip2-g` adaptor''}};
+\draw[flow, okpurple] (67.9,2.6) -- (71.4,2.6);
+% 19 class texts in the order of the dataset; hollow = hidden during training
+% TODO: remove the "19 class text, 4 hidden during training" and the pink boxes associated with it from the figure
+\foreach \i in {0,...,18} {\fill[okpurple] (72+\i*1.9,1.85) rectangle ++(1.5,1.5);}
+\foreach \i in {6,9,16,17} {\fill[white] (72+\i*1.9+.2,2.05) rectangle ++(1.1,1.1);}
+\node[lab, anchor=north] at (89.8,1.4) {19 class texts $t_c$, 4 hidden during training};
+\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (108.6,2.6) -| (137.6,11.2);
+% mask pooling of the frozen text-aligned features
+\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (56,11.2) -- (56,8.2) -- node[lab, above=.1mm, pos=.45] {text-aligned features} (106.5,8.2);
+\node[block=okpurple, minimum width=19mm, minimum height=3.6mm] at (116.3,8.2) {\tiny pool inside mask};
+\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (125.9,8.2) -| (135.2,11.2);
+
+% ----------------------------------------------------------------- Legend
+\foreach \y/\col/\n in {9.2/okteal/trained, 6/cvprblue/frozen, 2.8/okpurple/open vocabulary only} {
+  \fill[\col] (0,\y-.8) rectangle ++(1.6,1.6);
+  \node[anchor=west, inner sep=0, font=\tiny] at (2.6,\y) {\n};}
+\fill[okorange] (0,5.2) -- ++(1.6,0) -- ++(0,1.6) -- cycle;
+\end{tikzpicture}
+\caption{\textbf{Only the encoder changes.} Both encoders are frozen and feed the same trained adapter and head. Each query reads the image inside its own mask and predicts a mask, a box and a class. The class comes from a linear layer. In the open-vocabulary runs (purple) it comes from comparing the query to text instead, and each encoder brings its own text encoder. A second, training-free score pools the text-aligned features of the frozen encoder inside the mask. The mask and box shown are ground truth.}
+\label{fig:architecture}
+\end{figure*}

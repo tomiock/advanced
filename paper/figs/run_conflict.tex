@@ -1,15 +1,15 @@
-% needs \run and \runname; joint runs only
 \begin{figure*}[t]
 \centering
-\newcommand{\cosine}[1]{\addplot[muted, domain=0:20000, samples=2, forget plot] {0};
-  \addplot[siglip] table[x=step, y=#1] {data/\run-conflict-siglip2.dat}; \addplot[radio] table[x=step, y=#1] {data/\run-conflict-cradiov4.dat};}
+% needs \run and \runname; joint runs only
+\providecommand{\cosine}[1]{\addplot[siglip] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-conflict-siglip2.dat}; \addplot[radio] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-conflict-cradiov4.dat};}
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1, horizontal sep=28pt}, paper, width=.34\textwidth, height=4cm, xlabel=Step, enlarge x limits=false]
-\nextgroupplot[title=Mask loss vs box loss, ylabel=Gradient cosine] \cosine{cosmaskbox} \encoderlegend
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=30pt}, paper, width=.34\textwidth, height=4.6cm, xmin=0, xlabel={Steps (thousands)},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid style={gray, line width=.9pt}}]
+\nextgroupplot[title=Mask loss vs box loss, ylabel=Gradient cosine, legend to name=\run conflictlegend] \encoderlegend[no marks] \cosine{cosmaskbox}
 \nextgroupplot[title=Class loss vs box loss] \cosine{cosclassbox}
 \nextgroupplot[title=Class loss vs mask loss] \cosine{cosclassmask}
 \end{groupplot}
-\end{tikzpicture}
-\caption{\runname: do the losses pull the shared layers in the same direction? Below 0 they pull apart. Running means.}
+\end{tikzpicture}\showlegend{\run conflictlegend}
+\caption{\textbf{\runname.} Do the losses pull the shared layers in the same direction? Below 0 they pull apart. Running means.}
 \label{fig:\run_conflict}
 \end{figure*}

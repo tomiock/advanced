@@ -1,15 +1,15 @@
-% needs \run and \runname
 \begin{figure*}[t]
 \centering
+% needs \run and \runname
 \begin{tikzpicture}
-\begin{axis}[name=iou, classes, width=.47\textwidth, height=7.4cm, title=Segmentation, xlabel={IoU (\%)}, yticklabels from table={data/\run-class-iou.dat}{name}]
+\begin{axis}[name=left, classes, width=.46\textwidth, height=8.4cm, title=Segmentation, xlabel={IoU (\%)}, yticklabels from table={data/\run-class-iou.dat}{name}, legend to name=\run classlegend]
+\encoderlegend[only marks, mark=*, mark size=1.7pt]
 \lollipop{\run-class-iou}
 \end{axis}
-\begin{axis}[at={($(iou.south east)+(2.1cm,0)$)}, classes, width=.47\textwidth, height=7.4cm, title=Detection, xlabel={Box AP (\%)}, yticklabels from table={data/\run-class-ap.dat}{name}, legend pos=south east]
+\begin{axis}[at={($(left.south east)+(2.3cm,0)$)}, classes, width=.46\textwidth, height=8.4cm, title=Detection, xlabel={Box AP (\%)}, yticklabels from table={data/\run-class-ap.dat}{name}]
 \lollipop{\run-class-ap}
-\encoderlegend
 \end{axis}
-\end{tikzpicture}
-\caption{\runname: scores per class. Sorted by gain, largest at the top. * = thin class.}
+\end{tikzpicture}\showlegend{\run classlegend}
+\caption{\textbf{\runname.} Scores per class. Sorted by gain, largest at the top. * = thin class.}
 \label{fig:\run_classes}
 \end{figure*}

@@ -1,19 +1,19 @@
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8pt, yticklabels at=edge left},
-  paper, width=.58\linewidth, height=3.6cm, ybar, /pgf/bar width=8pt, ymin=0, ymax=109, enlarge x limits=.25, xmajorgrids=false,
-  xtick={0,1,2}, xticklabels={All 19, Thin, Large}, nodes near coords, nodes near coords style={font=\ticksize, text=ink},
-  nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}}]
-\nextgroupplot[title=Linear probe, ylabel={mIoU (\%)}, legend pos=north west, legend image code/.code={\fill (0cm,-.07cm) rectangle (.18cm,.09cm);}]
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8pt, yticklabels at=edge left}, paper,
+  width=.6\columnwidth, height=4.6cm, ybar, /pgf/bar width=9pt, ymin=0, ymax=112, ytick={0,20,...,100}, enlarge x limits=.25, xmajorgrids=false,
+  xtick={0,1,2}, xticklabels={All 19, Thin, Large}, nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}},
+  nodes near coords style={font=\scriptsize, text=black}, legend image code/.code={\fill (0cm,-.07cm) rectangle (.18cm,.1cm);}]
+\nextgroupplot[title=Linear probe, ylabel={mIoU (\%)}, legend to name=summarylegend]
 \addplot[fill=siglip, draw=none] table[x=x, y=siglip2] {data/e1-summary-lp.dat};
 \addplot[fill=radio, draw=none] table[x=x, y=cradiov4] {data/e1-summary-lp.dat};
-\nextgroupplot[title=Zero-shot, legend pos=north west, legend image code/.code={\fill (0cm,-.07cm) rectangle (.18cm,.09cm);}]
+\legend{SigLIP2, C-RADIOv4}
+\nextgroupplot[title=Zero-shot]
 \addplot[fill=siglip, draw=none] table[x=x, y=siglip2] {data/e1-summary-zs.dat};
 \addplot[fill=radio, draw=none] table[x=x, y=cradiov4] {data/e1-summary-zs.dat};
-\encoderlegend
 \end{groupplot}
-\end{tikzpicture}
-\caption{\cref{tab:probe} as bars.}
+\end{tikzpicture}\showlegend{summarylegend}
+\caption{\textbf{C-RADIOv4 wins in every class group.} \cref{tab:probe} as bars.}
 \label{fig:e1_summary}
 \end{figure}

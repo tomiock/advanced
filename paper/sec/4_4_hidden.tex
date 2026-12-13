@@ -40,6 +40,8 @@ C-RADIOv4 & full FT & \res & \res & \res & \res \\
 
 \paragraph{Plan.} We hide four classes during training and test on all 19. We compare two classifiers (\cref{tab:ov}). We also test whether fine-tuning the encoder breaks its link to text (\cref{tab:ft}).
 
-\paragraph{What the frozen features tell us already.} Two of the four hidden classes will be hard. Zero-shot, terrain scores below 1 IoU and train below 5 for both encoders. Validation has only \ds{val/class/train/objects} trains, so the score for train will be noisy.
+\paragraph{What the frozen features tell us already.} Two of the four hidden classes will be hard. Zero-shot, terrain scores below 1 IoU and train below 5 for both encoders. Validation has only \ds{val/class/train/objects} trains, so the score for train will be noisy. Terrain is an unusual word for grass and soil. We keep it because it tests how much the choice of word matters.
+
+\paragraph{Two extra words.} We also test two words that have no label in Cityscapes: trash can and Mercedes-Benz logo. The logo is the star on the hood of the recording car. Both lie in regions that are ignored during training. We label the trash cans in the validation set by hand. The star sits in the same place in every image of a city, so it is only a showcase. \todo{run E12}
 
 \todo{Results of E5 to E8.}

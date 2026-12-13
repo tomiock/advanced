@@ -1,11 +1,11 @@
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[paper, width=\linewidth, height=3.8cm, xlabel=Epoch, ylabel=Cross-entropy, ymin=0, xmin=1, xmax=20, xtick={1,5,10,15,20}]
-\bothlines[]{e1-loss}{epoch}
+\begin{axis}[paper, width=.95\columnwidth, height=4.6cm, xlabel=Epoch, ylabel=Cross-entropy, ymin=0, xtick={1,5,10,15,20}, legend to name=losslegend]
 \encoderlegend
+\bothlines{e1-loss}{epoch}
 \end{axis}
-\end{tikzpicture}
-\caption{Training loss of the linear probe.}
+\end{tikzpicture}\showlegend{losslegend}
+\caption{\textbf{The probe fits C-RADIOv4 features better and faster.} Training loss of the linear probe.}
 \label{fig:e1_loss}
 \end{figure}

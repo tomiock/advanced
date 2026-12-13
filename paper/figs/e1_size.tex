@@ -1,18 +1,18 @@
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1, horizontal sep=10pt, yticklabels at=edge left},
-  paper, xticklabel style={font=\tiny}, width=.36\textwidth, height=4.4cm, ymin=0, ymax=100, xtick={0,...,5}, xticklabels={$<$25,25--49,50--99,100--199,200--399,$\geq$400},
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=10pt, yticklabels at=edge left}, paper,
+  width=.36\textwidth, height=4.6cm, ymin=0, ymax=105, ytick={0,20,...,100}, xmin=-.4, xmax=5.4, xtick={.5,1.5,...,4.5}, xticklabels={25,50,100,200,400},
   xlabel={Object height (px)}]
-\nextgroupplot[title=Linear probe, ylabel={Object pixels correct (\%)}, legend pos=south east]
-\bothlines{e1-size-lp}{x}
+\nextgroupplot[title=Linear probe, ylabel={Object pixels correct (\%)}, legend to name=sizelegend]
 \encoderlegend
+\bothlines{e1-size-lp}{x}
 \nextgroupplot[title=Zero-shot]
 \bothlines{e1-size-zs}{x}
 \nextgroupplot[title={Zero-shot, without persons}]
 \bothlines{e1-size-zs-nopersons}{x}
 \end{groupplot}
-\end{tikzpicture}
-\caption{Share of each object's pixels labelled correctly, by object height at full resolution. False alarms are not counted.}
+\end{tikzpicture}\showlegend{sizelegend}
+\caption{\textbf{C-RADIOv4 leads on large objects, not on the smallest ones.} Share of each object's pixels labelled correctly, by object height at full resolution. Each dot covers the range between two ticks. False alarms are not counted.}
 \label{fig:e1_size}
 \end{figure*}
