@@ -3,7 +3,7 @@
 \rqbox{2}{Does training segmentation and detection together help or hurt, and does the encoder change the answer?}
 \begin{table}[t]
 \centering\small
-\caption{\textbf{Joint training costs segmentation and keeps detection.} Closed vocabulary, frozen encoders, \num{schedule/steps} steps, one seed.}
+\caption{\textbf{Joint training keeps segmentation and helps detection.} Closed vocabulary, frozen encoders, \num{schedule/steps} steps, one seed.}
 \label{tab:closed}
 \setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}llccccc@{}}
@@ -21,27 +21,49 @@ Encoder & Training & mIoU & mIoU$_{thin}$ & AP & AP$_S$ & $\Delta_{MT}$ \\
 \end{tabular}
 \end{table}
 
-% Written for the short runs P2-P4. The numbers update by themselves, the sentences do not:
+\begin{table}[t]
+\centering\small
+\caption{\textbf{The box head decides whether joint training hurts.} Both box heads, 2{,}400 steps, one seed. Change: joint minus single task.}
+\label{tab:boxhead}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{mIoU} & \multicolumn{2}{c}{AP} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Encoder & Boxes & joint & change & joint & change & $\Delta_{MT}$ \\
+\midrule
+\multirow{2}{*}{SigLIP2}   & from scratch & \num{old/joint/siglip2/mIoU} & \num{old/change/siglip2/mIoU} & \num{old/joint/siglip2/AP} & \num{old/change/siglip2/AP} & \num{old/delta/siglip2} \\
+ & from mask & \num{new/joint/siglip2/mIoU} & \num{new/change/siglip2/mIoU} & \num{new/joint/siglip2/AP} & \num{new/change/siglip2/AP} & \num{new/delta/siglip2} \\
+\midrule
+\multirow{2}{*}{C-RADIOv4} & from scratch & \num{old/joint/cradiov4/mIoU} & \num{old/change/cradiov4/mIoU} & \num{old/joint/cradiov4/AP} & \num{old/change/cradiov4/AP} & \num{old/delta/cradiov4} \\
+ & from mask & \num{new/joint/cradiov4/mIoU} & \num{new/change/cradiov4/mIoU} & \num{new/joint/cradiov4/AP} & \num{new/change/cradiov4/AP} & \num{new/delta/cradiov4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Written for the short runs P2, P3box, P4box. The numbers update by themselves, the sentences do not:
 % check every paragraph again once the main runs E2-E4 replace them (D18).
 \input{figs/joint_change}
-\paragraph{Answer.} In our short runs, joint training hurts segmentation and does not hurt detection. C-RADIOv4 stays ahead on both tasks, and it loses less on the common classes.
+\paragraph{Answer.} In our short runs, joint training keeps segmentation and helps detection, for both encoders. C-RADIOv4 leads on both tasks and gains more from joint training. The box head matters: with another one, the same test says that joint training hurts.
 
 \paragraph{How we test it.} For each encoder we train segmentation only, detection only, and both together. The head and the schedule stay the same. \cref{tab:closed} shows the scores.
 
 \paragraph{C-RADIOv4 wins every comparison.} It leads by \num{E2/gain/mIoU} mIoU with segmentation only and by \num{E3/gain/AP} AP with detection only. Trained jointly, it leads by \num{E4/gain/mIoU} mIoU and \num{E4/gain/AP} AP.
 
-\paragraph{A trained head closes part of the gap.} With the linear probe, the gap was \num{E1/gain/linear_probe/mIoU} mIoU. With a trained head for segmentation only, it is \num{E2/gain/mIoU}. The head recovers much of what the SigLIP2 features lack, but not all. With segmentation only, both encoders beat their own linear probe.
+\paragraph{A trained head closes part of the gap.} With the linear probe, the gap was \num{E1/gain/linear_probe/mIoU} mIoU. With a trained head for segmentation only, it is \num{E2/gain/mIoU}. The head recovers much of what the SigLIP2 features lack, but not all. Both encoders beat their own linear probe, alone and in joint training.
 
-\paragraph{Joint training costs segmentation.} mIoU changes by \num{joint/siglip2/mIoU} for SigLIP2 and \num{joint/cradiov4/mIoU} for C-RADIOv4. The joint C-RADIOv4 model even falls below its linear probe (\num{E4/cradiov4/mIoU} against \lp{cradiov4}{mIoU}).
+\paragraph{Segmentation keeps its level.} mIoU changes by \num{change/siglip2/mIoU} for SigLIP2 and \num{change/cradiov4/mIoU} for C-RADIOv4. One seed cannot tell such small changes from noise.
 
-\paragraph{The loss comes mostly from rare vehicles.} Train, bus and truck drop most (\cref{fig:joint_change}). The joint models confuse vehicle types: C-RADIOv4 labels \num{E4/analysis/cradiov4/joint/train/bus}\% of the train pixels as bus. With segmentation only, it gets \num{E4/analysis/cradiov4/seg/train/train}\% of them right. Trains appear in only \ds{train/class/train/images} training images.
+\paragraph{Detection gains.} AP changes by \num{change/siglip2/AP} for SigLIP2 and \num{change/cradiov4/AP} for C-RADIOv4. This makes $\Delta_{MT}$ positive for both. AP is still low, so a small gain in points is a large gain in percent. Read $\Delta_{MT}$ with care.
 
-\paragraph{The encoder matters for the common classes.} Without these three vehicles, SigLIP2 falls from \num{E4/analysis/siglip2/common/seg} to \num{E4/analysis/siglip2/common/joint} mIoU. C-RADIOv4 falls from \num{E4/analysis/cradiov4/common/seg} to \num{E4/analysis/cradiov4/common/joint}.
+\paragraph{The box head decides the answer.} We first predicted boxes from scratch, with the same MLP but without the mask. Then joint training changes mIoU by \num{old/change/siglip2/mIoU} for SigLIP2 and \num{old/change/cradiov4/mIoU} for C-RADIOv4 (\cref{tab:boxhead}). Train, bus and truck drop most (\cref{fig:joint_change}): C-RADIOv4 labels \num{old/joint/analysis/cradiov4/joint/train/bus}\% of the train pixels as bus. With boxes from the mask it gets \num{new/joint/analysis/cradiov4/joint/train/train}\% of them right.
 
-\paragraph{Detection does not suffer.} AP changes by \num{joint/siglip2/AP} and \num{joint/cradiov4/AP}. One seed cannot tell such small changes from noise. They still move $\Delta_{MT}$ a lot, because AP is so low. Read $\Delta_{MT}$ with care.
+\paragraph{Why it matters.} From scratch, the box loss dominates the shared layers. Late in training its gradient there is four to five times as large as that of the class loss. With boxes from the mask it is smaller than that of the class loss. This fits the lost names of rare classes, but we did not test the cause directly. Scaling the box loss down on top of that did not help both encoders, so we left it out.
 
-\paragraph{The losses do not fight.} The gradients of the mask, box and class losses on the shared layers are almost unrelated. All mean cosines lie between 0 and 0.04 (\cref{fig:\jointrun_conflict}). So we see no direct conflict that explains the loss in segmentation.
+\paragraph{What the new boxes cost.} With detection only, person AP falls from \num{old/det/siglip2/AP_class/person} to \num{new/det/siglip2/AP_class/person} for SigLIP2 and from \num{old/det/cradiov4/AP_class/person} to \num{new/det/cradiov4/AP_class/person} for C-RADIOv4. In joint training it rises for both. The masks are the likely reason: one mask often covers several people who stand together, with either head. A box from such a mask takes in the whole group. On 298 training images, \num{groups/new/det/siglip2/person/box}\% (SigLIP2) and \num{groups/new/det/cradiov4/person/box}\% (C-RADIOv4) of the person boxes take in two or more people. From scratch it is \num{groups/old/det/siglip2/person/box}\% and \num{groups/old/det/cradiov4/person/box}\%. Joint training lowers this to \num{groups/new/joint/siglip2/person/box}\% and \num{groups/new/joint/cradiov4/person/box}\%.
 
-\paragraph{Boxes are not exact enough.} On validation, AP is below 10 for both encoders. We corrected one kind of error at a time on 298 training images. Correct positions lift AP from \num{E4/analysis/siglip2/box_AP/trained} to \num{E4/analysis/siglip2/box_AP/positions} for SigLIP2 and from \num{E4/analysis/cradiov4/box_AP/trained} to \num{E4/analysis/cradiov4/box_AP/positions} for C-RADIOv4. Removing duplicate boxes gains less than 1 AP. \cref{sec:jointruns} shows curves, classes and examples.
+\paragraph{The losses do not fight.} The gradients of the mask, box and class losses on the shared layers are almost unrelated. All mean cosines lie between $-0.01$ and 0.04 (\cref{fig:\jointrun_conflict}). This holds for both box heads. So the direction of the gradients does not explain why the old head hurts. Their size may.
+
+\paragraph{Boxes are still not exact.} We corrected one kind of error at a time on 298 training images. Correct positions lift AP from \num{E4/analysis/siglip2/box_AP/trained} to \num{E4/analysis/siglip2/box_AP/positions} for SigLIP2 and from \num{E4/analysis/cradiov4/box_AP/trained} to \num{E4/analysis/cradiov4/box_AP/positions} for C-RADIOv4. Removing duplicate boxes gains only about 1 AP. \cref{sec:jointruns} shows curves, classes and examples.
 
 \todo{Longer runs and more seeds.}

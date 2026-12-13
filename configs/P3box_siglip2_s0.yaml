@@ -1,4 +1,4 @@
-# P3 with boxes that start from the query's own mask. Compare with P3. Not for the paper.
+# 1 h run of E3 with the final box head. Used in the paper until the main runs are done (D18, D20).
 encoder: siglip2
 task: det
 seed: 0

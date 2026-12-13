@@ -89,13 +89,14 @@ Why things are the way they are. Add an entry before changing any protocol rule.
 - Mask2Former trains for 90,000 steps on Cityscapes. Our scores will be below published ones; both encoders get the same short schedule.
 - **Seeds:** every experiment runs once with seed 0 first. Seeds 1 and 2 are added at the end of the project (`scripts/new_seed.sh`). Until then every number is marked "one seed" (rule 5 applies to the final paper). The seed fixes initialization, data order and augmentation. Two runs with the same seed still differ slightly (loss 157.35 vs 157.34 after 20 steps), because some GPU operations are not deterministic.
 - **Provenance:** `results/<run>.json` stores the config, seed, git commit and package versions; `outputs/<run>/code.tgz` stores the exact code.
-- **Box head kept as in D6/D11.** In E0 boxes learn slowly (AP 11 / 23 / 59 at steps 500 / 1,000 / 1,500 on 16 memorised images). Tried: start each box from the query's own mask. At step 1,000 AP went from 23.0 to 39.8 for C-RADIOv4 but from 22.8 to 9.5 for SigLIP2. Rejected, because it helps one encoder and hurts the other. Judged on 16 **train** images, so val was not used.
+- **Box head kept as in D6/D11** (replaced by D20). In E0 boxes learn slowly (AP 11 / 23 / 59 at steps 500 / 1,000 / 1,500 on 16 memorised images). Tried: start each box from the query's own mask. At step 1,000 AP went from 23.0 to 39.8 for C-RADIOv4 but from 22.8 to 9.5 for SigLIP2. Rejected, because it helps one encoder and hurts the other. Judged on 16 **train** images, so val was not used.
 - **Gradient conflict (E4):** every 100 steps, cosine between the gradients of the class, mask and box losses on the adapter and pixel decoder.
 
-## D16 — Boxes that start from the query's own mask (2026-12-13, pilot running, not adopted)
+## D16 — Boxes that start from the query's own mask: test and results (2026-12-13, adopted in D20)
 - The 1 h pilots reach only 6–9 box AP. Fixing one error at a time on 300 **train** images (joint pilots, SigLIP2 / C-RADIOv4): as trained 7.9 / 10.3; duplicates removed 8.5 / 11.0; near-exact box positions 30.5 / 32.9; boxes taken from the predicted masks + NMS 13.0 / 16.4. So imprecise boxes cost the most, not duplicates.
 - Pilot `P3box`: `box_from_mask: true`, box = box around the query's own mask + predicted correction. Same idea as the variant rejected in D15, but that test used 16 memorised images; this one uses the full training set.
 - Rule, fixed before the result: adopt only if **both** encoders clearly beat P3 (6.0 / 8.3 AP on val; below 1 AP counts as noise). This uses val scores, so the paper must say so (rule 6).
+- **Result (detection only, val, seed 0):** AP 6.0 to 10.8 for SigLIP2 and 8.3 to 11.7 for C-RADIOv4. Both pass the rule. Not free: AP50 falls from 22.9 to 21.8 for C-RADIOv4, and person AP falls for both (4.7 to 3.4 and 5.7 to 2.5). The gain sits in bus, truck and train. C-RADIOv4's lead shrinks from 2.4 to 0.9 AP. Adopted in D20.
 
 ## D17 — Hidden classes and two extra words (2026-12-13)
 - **Split kept:** motorcycle, train, traffic light, terrain. It was written down at the start of the project, before any score, but without a reason. What speaks for it: two thing and two stuff classes; each has a similar class that stays visible (bicycle, bus, traffic sign, vegetation); together only about 1.7% of the labelled training pixels.
@@ -105,3 +106,34 @@ Why things are the way they are. Add an entry before changing any protocol rule.
   - **Trash can, measured:** varies in place, size and look. Cityscapes outlines many of them as `static` or `dynamic`; a person sorts the outlines without seeing predictions.
   - **Mercedes-Benz logo, showcase only:** the hood star is part of `ego vehicle` and sits in two fixed positions in all of val, so it is one object seen 500 times.
 - Check on 150 **train** images with frozen features (`scripts/star_check.py`): the best patch for "Mercedes-Benz logo" lies on the star in 8% (SigLIP2) and 99% (C-RADIOv4) of images. But the spot also attracts other words for C-RADIOv4 (banana 35%, BMW logo 80%), so the star needs control words. On the star itself, "Mercedes-Benz logo" is the best of 8 phrases for both encoders.
+
+## D18 — The 1 h runs are the paper's closed-vocabulary results for now (2026-12-13)
+- P2, P3box and P4box (2,400 steps, 13 epochs, seed 0) stand in for E2, E3 and E4 in the paper. P3 and P4 have the original box head and stay as a comparison (D20). Section 4.1 states this schedule. The main runs (20,000 steps, D15) come later and replace them.
+- **Never a mix:** `scripts/paper_numbers.py` uses them until all six main runs exist, then switches all numbers, the schedule in the text and the figures at once. Δ_MT from runs with different schedules would be meaningless.
+- When the main runs are done: `python scripts/run_figures.py E4`, `python scripts/joint_analysis.py E2 E4`, `python scripts/paper_numbers.py`, then re-read every sentence of Section 4.3, the abstract and the conclusion. The numbers update by themselves, the claims do not.
+- Result with the original box head (replaced, see D19/D20): joint training costs both encoders about 6.6 mIoU, mostly on train, bus and truck. Detection is unchanged within noise. Without these three classes SigLIP2 loses 2.7 and C-RADIOv4 1.1 mIoU.
+
+## D19 — Less box loss in joint training (2026-12-13, rejected)
+- Problem: joint training costs about 6.6 mIoU (D18). In the last third of the short runs the class loss is about 50% higher than with segmentation only, the mask BCE only 11% (SigLIP2) and 2% (C-RADIOv4). So the models outline well and name badly.
+- Likely cause: mean gradient norm on adapter + pixel decoder, steps 1,600–2,400, class / mask / box: 17 / 38 / 68 (SigLIP2) and 14 / 43 / 75 (C-RADIOv4). The box loss pushes 4–5 times harder than the class loss. Not the cause, as far as we can tell: the box cost in the matching. It changes the matched query for 41% / 36% of the things, but random point sampling alone changes 35%.
+- Test, joint, 2,400 steps, both encoders: `P4box` (mask-started boxes, D16) against `P4boxw` (the same with `box_weight: 0.2`). 0.2 brings the box gradient to the level of the class gradient. It comes from these training gradients, not from trying values on val.
+- Rule, fixed before the result: adopt the weight only if it raises mIoU by more than 1 for **both** encoders and costs neither more than 1 AP. This uses val scores, so the paper must say so (rule 6).
+- **Result: the weight fails the rule.** `P4boxw` against `P4box`: mIoU 69.6 to 70.0 (SigLIP2) and 75.6 to 74.2 (C-RADIOv4); AP 12.7 to 12.8 and 16.2 to 15.2. The setting was removed from the code again; the exact code of these runs is in `outputs/P4boxw_*/code.tgz`.
+- **Mask-started boxes alone remove the problem.** mIoU is back at the level of segmentation only (69.6 against 70.1, 75.6 against 75.6). The box gradient falls from 68 to 4 and from 75 to 5. This fits the explanation above: the old box head had to learn positions from scratch, and that took over the shared layers.
+- **This changes the answer to RQ2.** The loss of 6.6 mIoU in D18 and in Section 4.3 comes from the old box head, not from joint training as such.
+
+## D20 — Boxes that start from the query's own mask (opened and accepted 2026-12-13)
+- **Status: accepted.** `box_from_mask: true` is the default, for both encoders. This changes the box head of D6/D11/D15. Test and numbers: D16.
+- **Condition:** adopt if it improves the overall metric, that is box AP averaged over all 8 thing classes. Not every single class has to improve.
+- **For, detection only (val, seed 0):** AP 6.0 to 10.8 (SigLIP2) and 8.3 to 11.7 (C-RADIOv4).
+- **Against:**
+  - Person AP falls for both (4.7 to 3.4, 5.7 to 2.5), bicycle (4.1 to 2.9, 5.2 to 4.8), rider and AP_S slightly, and car for C-RADIOv4 (18.3 to 17.2). Better on 5 of 8 classes for SigLIP2 and 4 of 8 for C-RADIOv4. With box positions corrected on train images, person AP still falls (29 to 18, 33 to 16), so fewer people are found at all. Cause: see the visual check.
+  - The average counts all classes the same, so 23 trains weigh as much as 3,395 persons. The gain sits in bus, truck and train.
+  - C-RADIOv4's lead shrinks from 2.4 to 0.9 AP, so the choice of box head affects the answer to the main question. The paper must name the head and report both.
+- **Joint pilots (val, seed 0), `P4box` against P4:** AP 6.1 to 12.7 (SigLIP2) and 9.1 to 16.2 (C-RADIOv4); mIoU 63.5 to 69.6 and 69.0 to 75.6. Person AP rises here (4.0 to 5.7, 5.5 to 7.8). Only bicycle AP of C-RADIOv4 falls (6.8 to 6.1). C-RADIOv4 leads by 3.4 AP and 5.9 mIoU. Against their own single-task runs (P2, `P3box`), joint training now keeps segmentation and raises AP.
+- **What follows:** use it for both encoders in every run with boxes (E3, E4, E5, E7, E8), replace P3 and P4 in the paper by the new runs, update Figure 1 and Section 3, and say that it was chosen on val (rule 6). E2 is not affected.
+- **Decision: adopted (2026-12-13).** Review note: "check visual results on images already in the paper". Done on the four validation images of the paper, old and new head side by side:
+  - Better: single and parked cars get one tight box instead of a pile of shifted ones. Segmentation looks the same or slightly cleaner.
+  - Worse: in the crowd (image 2) boxes take in several people, and for C-RADIOv4 a few boxes stretch to stray mask pixels far away.
+  - Measured on 298 **train** images (`scripts/box_groups.py`): with either head about 20% of the person masks cover two or more people. The old head corrected that, the new one copies it. Person boxes with two or more people: 5% to 25% (SigLIP2) and 5% to 34% (C-RADIOv4) in detection only, 6% to 22% and 6% to 18% in joint training. True boxes: 7%.
+  - Still open: whether longer training separates people better. Check this first in the main runs.

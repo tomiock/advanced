@@ -22,8 +22,7 @@ paper/*.bbl
 paper/*.blg
 paper/*.brf
 
-# Separate review of the 1-hour runs. The joint ones (p4) are in the paper (D18).
+# Separate review of the first 1-hour runs. The paper uses p4box (D18, D20).
 paper/pilots.pdf
-paper/data/p[23]-*
-paper/data/p4-summary.tex
-paper/panels/p[23]-*
+paper/data/p[234]-*
+paper/panels/p[234]-*

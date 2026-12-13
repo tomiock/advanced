@@ -7,9 +7,9 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 |---|---|---|---|---|---|
 | E0 | [x] | Pipeline sanity: overfit a small subset; check losses, matching, eval | — | 1–2 | internal |
 | E1 | [x] seed 0 | Training-free probing: linear seg probe, PCA maps, zero-shot text–patch seg | encoder | 2 + probes | Fig. 1, Table S1 |
-| E2 | [ ] | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
-| E3 | [ ] | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
-| E4 | [ ] | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
+| E2 | [ ] short run done (D18) | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
+| E3 | [ ] short run done (D18) | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
+| E4 | [ ] short run done (D18) | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
 | E5 | [ ] | Open-vocab multi-task, query-embedding classifier, train on base classes | encoder | 6 | Table 2 |
 | E6 | [ ] | + FC-CLIP mask pooling (training-free, evaluate E5 checkpoints) | classifier | 0 | Table 2 |
 | E7 | [ ] | Text-encoder control: SigLIP2-SO400M + SigLIP2-g text + learned projection | text tower | 3 | Table 2 |

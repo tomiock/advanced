@@ -1,10 +1,12 @@
-"""Why joint training behaves as it does -> results/<P|E>4_analysis_s0.json and paper/data/joint-change.dat.
+"""Why joint training behaves as it does -> results/<joint>_analysis_s0.json.
 
 1. Confusions on val: what truck, bus and train pixels are labelled as, segmentation only vs joint.
 2. Box errors on every 10th train image: AP after correcting one kind of error at a time.
 3. Mean cosine between the gradients of the losses.
 
-    CUDA_VISIBLE_DEVICES=5 python scripts/joint_analysis.py P      # P = short runs (P2-P4), E = main runs (E2-E4)
+    CUDA_VISIBLE_DEVICES=5 python scripts/joint_analysis.py P2 P4box      # segmentation-only run, joint run
+
+Also writes paper/data/joint-change-{old,new}.dat: change per class with both box heads, always from the short runs.
 """
 import json
 import sys
@@ -84,12 +86,12 @@ def box_errors(model):
 
 
 if __name__ == "__main__":
-    kind, out, change = sys.argv[1], {}, {}
+    single, multi, out = *sys.argv[1:3], {}
+    score = lambda run, e: json.loads(Path(f"results/{run}_{e}_s0.json").read_text())["IoU"]
     for e in ENCODERS:
-        seg, joint = load(f"{kind}2_{e}_s0"), load(f"{kind}4_{e}_s0")
-        log, steps = read(f"outputs/{kind}4_{e}_s0"), joint.cfg["log_conflict_every"]
-        iou = [json.loads(Path(f"results/{kind}{i}_{e}_s0.json").read_text())["IoU"] for i in (2, 4)]
-        change[e] = [iou[1][c] - iou[0][c] for c in CLASSES]
+        seg, joint = load(f"{single}_{e}_s0"), load(f"{multi}_{e}_s0")
+        log, steps = read(f"outputs/{multi}_{e}_s0"), joint.cfg["log_conflict_every"]
+        iou = score(single, e), score(multi, e)
         out[e] = {
             "seg": confusion(seg), "joint": confusion(joint), "box_AP": box_errors(joint),
             # mIoU without the three rare vehicles
@@ -97,7 +99,9 @@ if __name__ == "__main__":
             # The log repeats the last value in between measurements.
             "cosine": {m: np.mean([v for (k, s), v in log.items() if k == f"grad/{m}" and s % steps == 0]) for m in CONFLICT}}
         print(e, json.dumps(out[e], indent=1))
-    Path(f"results/{kind}4_analysis_s0.json").write_text(json.dumps(out, indent=1))
-    order = np.argsort([-(a + b) for a, b in zip(*change.values())])
-    table("joint-change", y=range(19), name=[CLASSES[i] + "*" * (CLASSES[i] in THIN) for i in order],
-          **{e: [change[e][i] for i in order] for e in ENCODERS})
+    Path(f"results/{multi}_analysis_s0.json").write_text(json.dumps(out, indent=1))
+    change = {run: {e: [score(run, e)[c] - score("P2", e)[c] for c in CLASSES] for e in ENCODERS} for run in ("P4", "P4box")}
+    order = np.argsort([-(a + b) for a, b in zip(*change["P4"].values())])  # same order in both plots
+    for name, run in (("old", "P4"), ("new", "P4box")):
+        table(f"joint-change-{name}", y=range(19), name=[CLASSES[i] + "*" * (CLASSES[i] in THIN) for i in order],
+              **{e: [change[run][e][i] for i in order] for e in ENCODERS})

@@ -32,9 +32,9 @@ class JointModel(L.LightningModule):
         if cfg["open_vocab"]:
             text = self.encoder.encode_text([cfg["prompt"].format(c) for c in CLASSES])
             classifier = TextClassifier(256, text, hidden=[CLASSES.index(c) for c in self.novel])
-        self.encoder.text_model = None  # ~0.5B parameters, not needed any more
+        self.encoder.text_model = None  # ~0.7B parameters, not needed any more
         self.head = Head(self.adapter.output_shape, len(CLASSES), cfg["num_queries"], classifier,
-                         cfg.get("box_from_mask", False))  # runs before D16 do not have this key
+                         cfg.get("box_from_mask", False))  # runs before D20 may not have this key
         self.criterion = Criterion(len(CLASSES), boxes=cfg["task"] != "seg")
         self.adapter.to(memory_format=torch.channels_last)
         if cfg["compile"]:

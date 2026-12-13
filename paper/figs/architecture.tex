@@ -76,7 +76,10 @@
 \node[block=okteal, minimum width=4.6mm, minimum height=3.4mm] at (135.5,23.6) {\tiny MLP};
 \node[block=okteal, minimum width=6.4mm, minimum height=5.2mm] at (136.4,14) {\tiny linear\\[-3.5pt]\tiny\textcolor{okpurple!80!black}{or cos}};
 \draw[flow] (137.3,34) -- (142.4,34);
-\draw[flow] (138,23.6) -- (142.4,23.6);
+\draw[gray!80, line width=.4pt] (137.8,23.6) -- (139,23.6);
+\node[draw=okteal, fill=okteal!12, circle, line width=.5pt, minimum size=2.2mm, inner sep=0, font=\tiny] at (140.1,23.6) {$+$};
+\draw[flow] (140.1,34) -- node[lab, left=.2mm, pos=.45] {box of\\[-1pt]mask} (140.1,24.8);
+\draw[flow] (141.2,23.6) -- (142.5,23.6);
 \draw[flow] (139.8,14) -- (142.4,14);
 \node[anchor=north west, inner sep=0] at (143,38) {\includegraphics[width=16mm]{panels/arch-mask}};
 \node[anchor=north west, inner sep=0] at (143,27.6) {\includegraphics[width=16mm]{panels/e1-photo-0}};
@@ -103,6 +106,6 @@
   \node[anchor=west, inner sep=0, font=\tiny] at (2.6,\y) {\n};}
 \fill[okorange] (0,5.2) -- ++(1.6,0) -- ++(0,1.6) -- cycle;
 \end{tikzpicture}
-\caption{\textbf{Only the encoder changes.} Both encoders are frozen and feed the same trained adapter and head. Each query reads the image inside its own mask and predicts a mask, a box and a class. The class comes from a linear layer. In the open-vocabulary runs (purple) it comes from comparing the query to text instead, and each encoder uses the text encoder it is aligned with: SigLIP2 its own, C-RADIOv4 that of SigLIP2-g, through its \texttt{siglip2-g} adaptor. A second, training-free score pools the text-aligned features of the frozen encoder inside the mask. The mask and box shown are ground truth.}
+\caption{\textbf{Only the encoder changes.} Both encoders are frozen and feed the same trained adapter and head. Each query reads the image inside its own mask and predicts a mask, a box and a class. The box is the box around the mask plus a predicted correction. The class comes from a linear layer. In the open-vocabulary runs (purple) it comes from comparing the query to text instead, and each encoder uses the text encoder it is aligned with: SigLIP2 its own, C-RADIOv4 that of SigLIP2-g, through its \texttt{siglip2-g} adaptor. A second, training-free score pools the text-aligned features of the frozen encoder inside the mask. The mask and box shown are ground truth.}
 \label{fig:architecture}
 \end{figure*}

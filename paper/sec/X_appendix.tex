@@ -93,7 +93,7 @@ Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
 \input{figs/run_seg}
 \input{figs/run_boxes}
 \input{figs/run_conflict}
-\cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_seg,fig:\jointrun_boxes} show four validation images. The masks look clean. The boxes are loose, and some objects get several. \cref{fig:\jointrun_conflict} shows the gradient cosines.
+\cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_seg,fig:\jointrun_boxes} show four validation images. The masks look clean. Boxes fit single cars well. In crowds, one box often takes in several people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
 
 \section{Overfit Test}
 \label{sec:overfit}
@@ -103,7 +103,7 @@ We trained the joint model on 16 images and tested on the same 16. This only che
 
 \paragraph{Boxes learn slower than masks.} At step 500, mIoU is already above 83 but AP is only 11 (\cref{fig:e0_curves}). Person is the hardest class to box (\cref{fig:e0_classes}).
 
-\paragraph{We tried a faster box head and dropped it.} It started each box from the query's own mask. At step 1{,}000 AP rose from 23 to 40 for C-RADIOv4 but fell from 23 to 10 for SigLIP2. A head that helps one encoder and hurts the other would spoil the comparison.
+\paragraph{This test used the first box head.} It predicts boxes from scratch. On these 16 images, boxes from the mask helped C-RADIOv4 (AP 23 to 40 at step 1{,}000) and hurt SigLIP2 (23 to 10). On the full training set they help both (\cref{sec:joint}). So 16 images were too few to choose a head.
 
 \def\run{e0}\def\runname{Overfit test on 16 images}
 \input{figs/run_curves}

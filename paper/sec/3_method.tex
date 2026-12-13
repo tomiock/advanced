@@ -15,6 +15,12 @@
 \end{equation}
 The weights are 2, 5, 5, 5 and 2. Box terms apply only to \emph{things} (\cref{sec:setup}).
 
+\paragraph{Boxes.} Each box starts as the box around the query's own mask. An MLP predicts a correction:
+\begin{equation}
+b_q = \sigma\!\left(\sigma^{-1}(\mathrm{box}(M_q)) + \mathrm{MLP}(e_q)\right).
+\end{equation}
+$\mathrm{box}(M_q)$ leaves out 1\% of the mask on each side, so one stray pixel cannot stretch the box. No gradient flows from the box into the mask. \cref{sec:joint} compares this with predicting boxes from scratch.
+
 \paragraph{Open vocabulary.} Class scores become the cosine similarity between a query and the text embedding $t_c$ of each class~\cite{xdecoder}:
 \begin{equation}
 p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau\right).
