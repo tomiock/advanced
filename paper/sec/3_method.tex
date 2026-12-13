@@ -1,10 +1,9 @@
 \section{Method}
-\input{figs/architecture}
 \cref{fig:architecture} shows the model.
 
 \paragraph{Encoders.} SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both use patch size 16 and a $512{\times}1024$ input. Both give $32{\times}64$ tokens with 1{,}152 channels. Both stay frozen.
 
-\paragraph{Adapter.} A simple feature pyramid~\cite{vitdet} turns the stride-16 features into strides 4, 8, 16 and 32. A BatchNorm comes first. C-RADIOv4 needs it: one channel holds \an{energy_top1/cradiov4}\% of its feature energy (\cref{fig:e1_energy}). SigLIP2 gets the same BatchNorm.
+\paragraph{Adapter.} A simple feature pyramid~\cite{vitdet} turns the stride-16 features into strides 4, 8, 16 and 32. A BatchNorm comes first. C-RADIOv4 needs it: one channel holds \an{energy_top1/cradiov4}\% of its feature energy. SigLIP2 gets the same BatchNorm.
 
 \paragraph{Head.} Mask2Former~\cite{mask2former} with 100 queries. Each query predicts a class, a mask and a box. One set of queries serves both tasks. Queries are matched to objects with the cost
 \begin{equation}
@@ -37,3 +36,5 @@ p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\t
 \Delta_{MT} = \frac{100}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}.
 \end{equation}
 The segmentation-only model has no box loss. The detection-only model sees things only. It keeps the mask loss, because the decoder needs masks to work. So ``detection only'' means no stuff classes. It does not mean no masks.
+
+\input{figs/e1_pred_lp}

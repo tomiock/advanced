@@ -1,21 +1,11 @@
 \subsection{Setup}
 \label{sec:setup}
-\paragraph{Data.} Cityscapes~\cite{cityscapes} has \ds{train/images} training and \ds{val/images} validation images with 19 classes. All scores are on validation, at full $1024{\times}2048$ label resolution. \cref{tab:classes} lists every class with its groups and counts.
 
-\paragraph{Things and stuff.} \emph{Things} are objects we can count: person, rider, car, truck, bus, train, motorcycle, bicycle. They have masks, boxes and instance IDs. \emph{Stuff} is everything else, such as road, sky and pole. It has only a class per pixel. Traffic lights and signs count as stuff, because Cityscapes does not separate their instances.
+\paragraph{Dataset and metrics.}
+We evaluate on Cityscapes~\cite{cityscapes} (\ds{train/images} training and \ds{val/images} validation images, 19 classes: 8 \emph{thing} classes with instance masks and boxes, and 11 \emph{stuff} classes, including traffic lights and signs which have no instance IDs). All metrics are computed on the validation split at full $1024{\times}2048$ label resolution. For segmentation we report mIoU over all 19 classes and over two custom subsets: \emph{thin} classes (pole, traffic light, traffic sign, fence, rider, bicycle, motorcycle) and \emph{large} classes (road, building, sky, vegetation). For detection we report COCO-style box AP on the 8 thing classes.
 
-\paragraph{Thin and large.} \emph{Thin} classes are pole, traffic light, traffic sign, fence, rider, bicycle and motorcycle. \emph{Large} classes are road, building, sky and vegetation. The other eight classes belong to neither group. This grouping is ours, not part of Cityscapes.
+\paragraph{Training and evaluation.}
+The linear probe trains one BatchNorm and one linear layer on frozen features for 20 epochs (batch size 16, AdamW, learning rate $10^{-3}$, no augmentation). Zero-shot segmentation requires no training: each patch takes the class whose prompt ``a photo of a \{class\}.'' has the highest similarity. The Mask2Former head trains with AdamW (learning rate $10^{-4}$, weight decay 0.05, polynomial decay, batch size 16) for \num{schedule/steps} steps (\num{schedule/epochs} epochs) using random 1--2$\times$ scale, crop, flip and color jitter, and we report the final checkpoint. Both encoders share this short schedule (versus 90{,}000 steps in Mask2Former~\cite{mask2former}), so absolute scores---especially box AP---sit below published ones. All results so far use one seed (stored in the result files; additional seeds will be added later). The box head was selected, and a lower box-loss weight rejected, on validation scores (\cref{sec:joint}); because validation is also our evaluation split, absolute scores for the chosen head may be slightly optimistic, though both decisions apply identically to both encoders.
 
-\paragraph{Metrics.} Segmentation: mIoU over all 19 classes, over thin classes and over large classes. Detection: COCO-style box AP on the 8 thing classes.
-
-\paragraph{Linear probe.} One BatchNorm and one linear layer on frozen features. 20 epochs, batch size 16, AdamW, learning rate $10^{-3}$, no augmentation.
-
-\paragraph{Zero-shot.} No training. Each patch gets the class whose text ``a photo of a \{class\}.'' is most similar.
-
-\paragraph{Joint model.} AdamW, learning rate $10^{-4}$, weight decay 0.05, polynomial decay, batch size 16, \num{schedule/steps} steps (\num{schedule/epochs} epochs). Random scale 1--2$\times$, crop, flip and color jitter. We report the last checkpoint. This is a short schedule: Mask2Former trains for 90{,}000 steps. Our scores sit below published ones, and box AP most of all. Both encoders get the same schedule.
-
-\paragraph{Choices made on validation.} We chose the box head on validation scores, with one seed (\cref{sec:joint}). We also tried a lower weight for the box loss there and rejected it. Validation is also our test set, so the scores of the chosen head may be slightly too high. Both choices apply to both encoders.
-
-\paragraph{Open vocabulary.} For the open-vocabulary runs, motorcycle, train, traffic light and terrain are hidden during training. Their pixels are ignored, not marked as background. A query that lands mostly on ignored pixels is not punished. We fixed these four classes before we had any score. Two are things and two are stuff. Each has a similar class that stays visible: bicycle, bus, traffic sign and vegetation.
-
-\paragraph{Seeds.} All numbers so far come from one seed. We will add seeds at the end of the project. The results files store the seed.
+\paragraph{Open-vocabulary protocol.}
+In the open-vocabulary runs, four classes are hidden during training: motorcycle, train, traffic light and terrain. We fixed this split before obtaining any scores; it covers two things and two stuff classes, each with a visually related class kept visible (bicycle, bus, traffic sign and vegetation). Hidden-class pixels are ignored rather than marked as background, and unmatched queries landing mostly on ignored pixels are excluded from the classification loss.

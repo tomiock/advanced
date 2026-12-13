@@ -18,12 +18,13 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E10 | [ ] | Adapter ablation: ViT-Adapter instead of simple feature pyramid | adapter | 2 (1 seed) | Table S2 |
 | E12 | [ ] | Two extra words on E5/E6 checkpoints: **trash can** (measured) and **Mercedes-Benz logo** (showcase), D17 | words at test time | 0 | Table 2, figure |
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
+| E13 | [ ] | Spatial limits with stride-4 trained head: border-distance & object-height curves on E2/P2 checkpoints, plus pixel-level mask comparison against the stride-32 probe | output stride / head | 0 | Spatial-limits figure |
 
 Total ≈ 45 runs; core set (E0–E6) ≈ 25.
 
 ## Priorities
 - **Must (makes the paper):** E0–E6.
-- **Should (makes it convincing):** E7, E9, E8, E12.
+- **Should (makes it convincing):** E7, E9, E8, E12, E13.
 - **Nice:** E10, E11.
 
 ## Order

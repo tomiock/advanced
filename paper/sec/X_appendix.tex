@@ -72,15 +72,16 @@ Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
 \cref{tab:params} counts the parameters that influence the output. The image-to-text mapping is the attention-pooling head for SigLIP2 and the summary head of the \texttt{siglip2-g} adaptor for C-RADIOv4. The text encoder is larger than the image encoder, but it adds no cost per image: we encode the class names once and keep the result. \num{params/siglip2/vocabulary} million of its parameters are a vocabulary table that is only looked up.
 
 \section{More on Frozen Features}
+\input{figs/e1_per_class}
+\input{figs/e1_spatial}
 \input{figs/e1_spatial_zs}
-\input{figs/e1_pred_zs}
 \input{figs/e1_who}
 \input{figs/e1_confusion}
 \input{figs/e1_confusion_diff}
 \input{figs/e1_features}
 \input{figs/e1_image}
 \input{figs/e1_energy}
-\cref{fig:e1_spatial_zs} shows zero-shot accuracy by border distance and object height. \cref{fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_pred_zs,fig:e1_who,fig:e1_features} show qualitative maps, PCA features and patch-to-text similarity. \cref{fig:e1_image,fig:e1_energy} show per-image accuracy and channel feature energy.
+\cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_spatial,fig:e1_spatial_zs} show linear-probe and zero-shot accuracy by border distance and object height. \cref{fig:e1_who,fig:e1_features} show per-pixel winner maps, PCA features and patch-to-text similarity. \cref{fig:e1_image,fig:e1_energy} show per-image accuracy and channel feature energy.
 
 \section{Joint Training Runs}
 \label{sec:jointruns}
