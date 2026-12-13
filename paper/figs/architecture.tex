@@ -52,7 +52,6 @@
 % ------------------------------------------------------------------- Head
 \node[ttl, text=okteal] at (90,44) {Mask2Former head};
 \node[block=okteal, minimum width=5mm, minimum height=26.6mm] at (92.5,26.8) {\rotatebox{90}{Pixel decoder}};
-%\draw[gray!70, dashed, line width=.3pt, rounded corners=.6mm] (99.6,11) rectangle (126,36.4);
 % queries: one of 100 is followed through the figure
 \foreach \i in {0,...,7} {\fill[gray!35] (102.2+\i*2.9,31) rectangle ++(2.2,2.2);}
 \fill[black] (122.5,31) rectangle ++(2.2,2.2);
@@ -90,16 +89,11 @@
 \node[ttl, text=okpurple, font=\scriptsize\bfseries] at (26.6,6.6) {Open vocabulary};
 \node[anchor=west, inner sep=0, font=\tiny\itshape] at (26.6,2.6) {``a photo of a car.''};
 \draw[flow, okpurple] (45.4,2.6) -- (48.4,2.6);
-\node[block=okpurple, minimum width=19mm, minimum height=5.4mm] at (58.2,2.6) {Text encoder\\[-2.5pt]{\tiny frozen TODO: add detail about c-radio using the `siglip2-g` adaptor''}};
-\draw[flow, okpurple] (67.9,2.6) -- (71.4,2.6);
-% 19 class texts in the order of the dataset; hollow = hidden during training
-% TODO: remove the "19 class text, 4 hidden during training" and the pink boxes associated with it from the figure
-\foreach \i in {0,...,18} {\fill[okpurple] (72+\i*1.9,1.85) rectangle ++(1.5,1.5);}
-\foreach \i in {6,9,16,17} {\fill[white] (72+\i*1.9+.2,2.05) rectangle ++(1.1,1.1);}
-\node[lab, anchor=north] at (89.8,1.4) {19 class texts $t_c$, 4 hidden during training};
-\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (108.6,2.6) -| (137.6,11.2);
+\node[block=okpurple, minimum width=47mm, minimum height=6.2mm] at (72.2,2.5) {Text encoder {\tiny (frozen)}\\[-1.5pt]
+  {\tiny \textcolor{cvprblue}{\textbf{SigLIP2}}: its own \quad \textcolor{okorange!80!black}{\textbf{C-RADIOv4}}: from SigLIP2-g}};
+\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (95.9,2.5) -- node[lab, above=.1mm, pos=.5] {class texts $t_c$} (137.6,2.5) -- (137.6,11.2);
 % mask pooling of the frozen text-aligned features
-\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (56,11.2) -- (56,8.2) -- node[lab, above=.1mm, pos=.45] {text-aligned features} (106.5,8.2);
+\draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (56,11.2) -- (56,8.2) -- node[lab, above=.1mm, pos=.5] {text-aligned features (C-RADIOv4: \texttt{siglip2-g} adaptor)} (106.5,8.2);
 \node[block=okpurple, minimum width=19mm, minimum height=3.6mm] at (116.3,8.2) {\tiny pool inside mask};
 \draw[open, -{Stealth[length=1.3mm,width=1.1mm]}] (125.9,8.2) -| (135.2,11.2);
 
@@ -109,6 +103,6 @@
   \node[anchor=west, inner sep=0, font=\tiny] at (2.6,\y) {\n};}
 \fill[okorange] (0,5.2) -- ++(1.6,0) -- ++(0,1.6) -- cycle;
 \end{tikzpicture}
-\caption{\textbf{Only the encoder changes.} Both encoders are frozen and feed the same trained adapter and head. Each query reads the image inside its own mask and predicts a mask, a box and a class. The class comes from a linear layer. In the open-vocabulary runs (purple) it comes from comparing the query to text instead, and each encoder brings its own text encoder. A second, training-free score pools the text-aligned features of the frozen encoder inside the mask. The mask and box shown are ground truth.}
+\caption{\textbf{Only the encoder changes.} Both encoders are frozen and feed the same trained adapter and head. Each query reads the image inside its own mask and predicts a mask, a box and a class. The class comes from a linear layer. In the open-vocabulary runs (purple) it comes from comparing the query to text instead, and each encoder uses the text encoder it is aligned with: SigLIP2 its own, C-RADIOv4 that of SigLIP2-g, through its \texttt{siglip2-g} adaptor. A second, training-free score pools the text-aligned features of the frozen encoder inside the mask. The mask and box shown are ground truth.}
 \label{fig:architecture}
 \end{figure*}
