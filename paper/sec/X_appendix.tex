@@ -86,11 +86,12 @@ Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
 \section{Joint Training Runs}
 \label{sec:jointruns}
 \def\run{\jointrun}\def\runname{Joint training}
+\input{figs/joint_change}
 \input{figs/run_curves}
 \input{figs/run_classes}
 \input{figs/run_qual}
 \input{figs/run_conflict}
-\cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, one box often takes in several people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
+\cref{fig:joint_change} compares per-class IoU changes under both box heads. \cref{fig:\jointrun_curves} shows the losses and scores during training. AP is still rising at the end, so longer training should help. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, one box often takes in several people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
 
 \section{Overfit Test}
 \label{sec:overfit}
