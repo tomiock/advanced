@@ -1,0 +1,30 @@
+% Review of the 1-hour pilots. Not part of the paper. Build: latexmk -pdf pilots.tex
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\input{preamble}
+\usepackage[colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{Pilot review}
+\def\confYear{2026}
+\begin{document}
+\begin{table*}[t]\centering{\large\bfseries Pilot runs: 2{,}400 steps, one seed, not for the paper}\\[10pt]
+\begin{tabular}{llcccc}\toprule
+Run & Encoder & mIoU & mIoU thin & Box AP & Box AP$_{50}$ \\\midrule
+\rowsfrom{data/p4-summary}
+\bottomrule\end{tabular}
+\end{table*}
+\def\run{p4}\def\runname{Joint pilot}
+\input{figs/run_curves}
+\input{figs/run_classes}
+\input{figs/run_seg}
+\input{figs/run_boxes}
+\input{figs/run_conflict}
+\clearpage
+\def\run{p3}\def\runname{Detection-only pilot}
+\input{figs/run_curves}
+\input{figs/run_boxes}
+\clearpage
+\def\run{p2}\def\runname{Segmentation-only pilot}
+\input{figs/run_curves}
+\input{figs/run_seg}
+\clearpage
+\end{document}

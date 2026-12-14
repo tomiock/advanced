@@ -1,0 +1,15 @@
+% needs \run and \runname
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=.3\textwidth, y=.15\textwidth, every node/.style={inner sep=0pt}]
+  \foreach \i in {0,1,2,3} {\foreach \c [count=\x from 0] in {gt,siglip2,cradiov4} {
+    \begin{scope}[shift={(1.015*\x,-1.03*\i)}]
+      \node[anchor=north west] at (0,0) {\includegraphics[width=.3\textwidth]{panels/\run-photo-\i}};
+      \input{data/\run-boxes-\c-\i}
+    \end{scope}}}
+  \foreach \t [count=\x from 0] in {Ground truth,SigLIP2,C-RADIOv4} {\node[anchor=south, font=\small] at (1.015*\x+.5,.05) {\strut\t};}
+\end{tikzpicture}
+\\[2pt]{\scriptsize\boxlegend}
+\caption{\textbf{\runname.} Boxes with score above 0.5.}
+\label{fig:\run_boxes}
+\end{figure*}

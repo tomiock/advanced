@@ -1,0 +1,8 @@
+\section{Conclusion}
+C-RADIOv4 has better frozen features than SigLIP2 for dense prediction on Cityscapes (RQ1). It wins with a linear probe and with text alone. The gain is largest on surfaces and big vehicles, not on thin objects. Very small objects and class borders stay hard for both. 
+
+Training both tasks together costs little for either encoder, and C-RADIOv4 stays ahead on both tasks (RQ2). Starting boxes from the mask gives better detection than predicting them from scratch. Conclusions about joint training depend on the schedule: the gains and losses we saw after 2{,}400 steps had mostly disappeared after 20{,}000. 
+
+C-RADIOv4 is also better at recognizing classes that were hidden during training, but both encoders recover little beyond motorcycle (RQ3). They need mask pooling for this, because the trained classifier prefers related classes that it has seen. Fine-tuning the encoder improves the base classes and weakens the recognition of motorcycle, so a frozen encoder remains the safer choice when new classes matter.
+
+\paragraph{Limits.} One dataset. One model size. One seed so far. A shorter schedule than in published work. The box head was chosen on validation. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.

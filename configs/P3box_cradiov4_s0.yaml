@@ -1,0 +1,7 @@
+# 1 h run of E3 with the final box head. Used in the paper until the main runs are done (D18, D20).
+encoder: cradiov4
+task: det
+seed: 0
+steps: 2400
+eval_every: 600
+box_from_mask: true

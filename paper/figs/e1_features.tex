@@ -1,0 +1,27 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=.225\textwidth, y=.1125\textwidth, every node/.style={inner sep=0pt, outer sep=0pt}]
+  % Top row: original images, each centered over its two-column pair
+  \node[anchor=north] at (1.0075, 1.32) {\includegraphics[width=.225\textwidth]{panels/e1-photo-0}};
+  \node[anchor=north] at (3.1175, 1.32) {\includegraphics[width=.225\textwidth]{panels/e1-photo-100}};
+  \node[anchor=south, rotate=90, font=\small] at (-.04, .82) {\strut Image};
+  % Column titles
+  \foreach \t/\x in {SigLIP2/0, C-RADIOv4/1.015, SigLIP2/2.11, C-RADIOv4/3.125} {
+    \node[anchor=south, font=\small] at (\x+.5, .04) {\strut\t};
+  }
+  % Row 0: PCA
+  \foreach \c/\x in {pca-siglip2-0/0, pca-cradiov4-0/1.015, pca-siglip2-100/2.11, pca-cradiov4-100/3.125} {
+    \node[anchor=north west] at (\x, 0) {\includegraphics[width=.225\textwidth]{panels/e1-\c}};
+  }
+  \node[anchor=south, rotate=90, font=\small] at (-.04, -.5) {\strut PCA};
+  % Rows 1-4: text similarity
+  \foreach \cls/\lbl [count=\y from 1] in {road/``road'', car/``car'', person/``person'', trafficsign/``traffic sign''} {
+    \foreach \c/\x in {siglip2-0/0, cradiov4-0/1.015, siglip2-100/2.11, cradiov4-100/3.125} {
+      \node[anchor=north west] at (\x, -1.03*\y) {\includegraphics[width=.225\textwidth]{panels/e1-text-\c-\cls}};
+    }
+    \node[anchor=south, rotate=90, font=\small] at (-.04, -1.03*\y-.5) {\strut\lbl};
+  }
+\end{tikzpicture}
+\caption{\textbf{C-RADIOv4 features follow the scene and match text cleanly.} Top: two fixed validation images (same as \cref{fig:e1_pred_lp}). PCA: patch features reduced to three colors, fitted per encoder. Bottom four rows: similarity of each patch to a class name (darker = more similar, each map has its own scale).}
+\label{fig:e1_features}
+\end{figure*}

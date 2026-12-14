@@ -1,0 +1,7 @@
+# Overfit 16 training images, scored on the same images.
+encoder: siglip2
+overfit_images: 16
+augment: false
+steps: 1500
+eval_every: 500
+box_from_mask: false   # original box head, before D20

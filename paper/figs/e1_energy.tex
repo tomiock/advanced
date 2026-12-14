@@ -1,0 +1,12 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, xmode=log, width=.95\columnwidth, height=4.6cm, xlabel={Number of largest channels (of 1{,}152)}, ylabel={Share of energy (\%)},
+  ymin=0, ymax=105, ytick={0,20,...,100}, xmin=.85, xmax=1400, xtick={1,10,100,1000}, xticklabels={1,10,100,{1,000}}, xminorticks=false, legend to name=energylegend]
+\encoderlegend[no marks]
+\bothlines[]{e1-energy}{n}
+\end{axis}
+\end{tikzpicture}\showlegend{energylegend}
+\caption{\textbf{One channel holds \an{energy_top1/cradiov4}\% of the energy in C-RADIOv4.} For SigLIP2 it is \an{energy_top1/siglip2}\%. Share of feature energy in the largest channels, on four validation images.}
+\label{fig:e1_energy}
+\end{figure}

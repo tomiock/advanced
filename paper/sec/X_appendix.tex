@@ -1,0 +1,128 @@
+\section{Dataset}
+\label{sec:dataset}
+\begin{table}[t]
+\centering\small
+\caption{Cityscapes in numbers.}
+\label{tab:splits}
+\begin{tabular}{lrr}
+\toprule
+ & Train & Val \\
+\midrule
+Images & \ds{train/images} & \ds{val/images} \\
+Objects & \ds{train/objects} & \ds{val/objects} \\
+Objects per image, mean & \ds{train/objects_per_image} & \ds{val/objects_per_image} \\
+Objects per image, most & \ds{train/most_objects_in_one_image} & \ds{val/most_objects_in_one_image} \\
+Median object height (px) & \ds{train/median_height} & \ds{val/median_height} \\
+Objects below 32 px (\%) & \ds{train/below_patch} & \ds{val/below_patch} \\
+Ignored pixels (\%) & \ds{train/ignored_pixels} & \ds{val/ignored_pixels} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\caption{The 19 Cityscapes classes. \emph{Pixels}: share of all labelled training pixels. \emph{Images}: images that contain the class. \emph{Objects}: separate instances. \emph{Height}: median object height in pixels at full resolution, training set. \emph{$<$ patch}: share of training objects shorter than 32 pixels, the size of one encoder patch. Stuff has no instances. \emph{Hidden}: not shown during training in the open-vocabulary runs (\cref{sec:hidden}).}
+\label{tab:classes}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllcrrrrrrr}
+\toprule
+ & & & & Pixels & \multicolumn{2}{c}{Images} & \multicolumn{2}{c}{Objects} & Height & $<$ patch \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Class & Kind & Group & Hidden & (\%) & train & val & train & val & (px) & (\%) \\
+\midrule
+\rowsfrom{data/class_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\cref{tab:classes} defines the class groups and \cref{tab:splits} compares the two splits. Three facts matter for our results.
+
+\paragraph{Classes are very uneven.} Road covers \ds{train/class/road/pixels}\% of the labelled pixels. Motorcycle covers \ds{train/class/motorcycle/pixels}\%. mIoU counts both the same.
+
+\paragraph{Some classes are rare.} Validation has \ds{val/class/car/objects} cars but only \ds{val/class/train/objects} trains. One wrong train moves the score a lot.
+
+\paragraph{Many objects are small.} About one in five is shorter than one patch. The encoder sees such an object together with its surroundings.
+
+We count an object only if it has its own instance ID. Groups that the annotators did not separate, such as a row of parked bicycles, count as pixels but not as objects.
+
+\section{Model Size}
+\label{sec:size}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Both models use about the same number of parameters.} Millions of parameters that take part in open-vocabulary inference. The image-to-text mapping is only needed for mask pooling.}
+\label{tab:params}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Part & SigLIP2 & C-RADIOv4 & Runs per \\
+\midrule
+Image encoder & \num{params/siglip2/image} & \num{params/cradiov4/image} & image \\
+Image-to-text mapping & \num{params/siglip2/align} & \num{params/cradiov4/align} & image \\
+Adapter + head (trained) & \num{params/siglip2/trained} & \num{params/cradiov4/trained} & image \\
+\midrule
+Sum per image & \num{params/siglip2/per_image} & \num{params/cradiov4/per_image} &  \\
+\midrule
+Text encoder & \num{params/siglip2/text} & \num{params/cradiov4/text} & class list \\
+\midrule
+Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+\cref{tab:params} counts the parameters that influence the output. The image-to-text mapping is the attention-pooling head for SigLIP2 and the summary head of the \texttt{siglip2-g} adaptor for C-RADIOv4. The text encoder is larger than the image encoder, but it adds no cost per image: we encode the class names once and keep the result. \num{params/siglip2/vocabulary} million of its parameters are a vocabulary table that is only looked up.
+
+\section{Training Compute}
+\label{sec:compute}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Full fine-tuning costs about two and a half times as much compute as training with a frozen encoder.} \emph{Images}: training images processed over the whole run. One multiply-add counts as two FLOPs.}
+\label{tab:flops}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{TFLOPs per image} & \multicolumn{2}{c}{PFLOPs per run} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Setup & Images & SigLIP2 & C-RAD. & SigLIP2 & C-RAD. \\
+\midrule
+Linear probe & \ds{train/images} & \num{flops/siglip2/per_image_T/frozen/encoder_forward} & \num{flops/cradiov4/per_image_T/frozen/encoder_forward} & \num{flops/siglip2/run_P/probe_features} & \num{flops/cradiov4/run_P/probe_features} \\
+Frozen encoder & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_image_T/frozen/total} & \num{flops/cradiov4/per_image_T/frozen/total} & \num{flops/siglip2/run_P/frozen} & \num{flops/cradiov4/run_P/frozen} \\
+Full fine-tuning & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_image_T/finetuned/total} & \num{flops/cradiov4/per_image_T/finetuned/total} & \num{flops/siglip2/run_P/finetuned} & \num{flops/cradiov4/run_P/finetuned} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\cref{tab:flops} compares the training compute of the three setups, counted for the forward and backward pass on one batch of training images. The two encoders differ by less than 1\%, so neither of them receives a larger budget. The linear probe is by far the cheapest setup, because the encoder processes every training image only once and the linear layer is then trained on the stored features, which adds less than 0.1 PFLOPs. With a frozen encoder, the adapter and the head are trained on augmented images, so the features cannot be stored and the forward pass of the encoder accounts for most of the cost. Full fine-tuning adds the backward pass through the encoder. The frozen and the fine-tuned runs are therefore matched in training steps but not in compute. The counts leave out validation, the optimizer step, and small operations such as normalization layers and point sampling, and they are measured with the closed-vocabulary classifier.
+
+\section{More on Frozen Features}
+\input{figs/e1_per_class}
+\input{figs/e1_spatial}
+\input{figs/e1_spatial_zs}
+\input{figs/e1_who}
+\input{figs/e1_confusion}
+\input{figs/e1_confusion_diff}
+\input{figs/e1_features}
+\input{figs/e1_image}
+\input{figs/e1_energy}
+\cref{fig:e1_per_class,fig:e1_confusion,fig:e1_confusion_diff} break the scores down by class. \cref{fig:e1_spatial,fig:e1_spatial_zs} show linear-probe and zero-shot accuracy by border distance and object height. \cref{fig:e1_who,fig:e1_features} show per-pixel winner maps, PCA features and patch-to-text similarity. \cref{fig:e1_image,fig:e1_energy} show per-image accuracy and channel feature energy.
+
+\section{Joint Training Runs}
+\label{sec:jointruns}
+\def\run{\jointrun}\def\runname{Joint training}
+\input{figs/joint_change}
+\input{figs/run_curves}
+\input{figs/run_classes}
+\input{figs/run_qual}
+\input{figs/run_conflict}
+\cref{fig:joint_change} shows how joint training with boxes from scratch changes each class, after a short and a long schedule. \cref{fig:\jointrun_curves} shows the losses and scores during training. Both scores level off towards the end, as the learning rate decays to zero. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, most people get their own box, but some boxes still take in two people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
+
+\section{Overfit Test}
+\label{sec:overfit}
+We trained the joint model on 16 images and tested on the same 16. This only checks that the code works.
+
+\paragraph{The head can learn both tasks.} After 1{,}500 steps SigLIP2 reaches \num{E0/siglip2/mIoU} mIoU and \num{E0/siglip2/AP} AP. C-RADIOv4 reaches \num{E0/cradiov4/mIoU} and \num{E0/cradiov4/AP}. The gap between encoders means nothing here: evaluating the same weights at a different numerical precision already moves AP by up to 0.8 points.
+
+\paragraph{Boxes learn slower than masks.} At step 500, mIoU is already above 83 but AP is only 11 (\cref{fig:e0_curves}). Person is the hardest class to box.
+
+\paragraph{This test used the first box head.} It predicts boxes from scratch. On these 16 images, boxes from the mask helped C-RADIOv4 (AP 23 to 40 at step 1{,}000) and hurt SigLIP2 (23 to 10). On the full training set they help both (\cref{sec:joint}). So 16 images were too few to choose a head.
+
+\def\run{e0}\def\runname{Overfit test on 16 images}
+\input{figs/run_curves}

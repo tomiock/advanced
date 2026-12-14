@@ -1,0 +1,7 @@
+# E4 with the encoder trained as well. Closed vocabulary, so it compares directly with E4 (E8).
+encoder: cradiov4
+task: joint
+seed: 0
+finetune: true
+micro_batch: 16        # fills a 96 GB card; same global batch of 16 as the other runs (8 x 2)
+accumulate: 1

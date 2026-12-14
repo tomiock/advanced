@@ -6,7 +6,7 @@ Verify the venue details before final citation (arXiv IDs are the stable handles
 1. Ranzinger et al. **C-RADIOv4 (Tech Report).** 2026. arXiv:2601.17237 — the candidate encoder; teachers SigLIP2-g-384, DINOv3-7B, SAM3. Weights: HF `nvidia/C-RADIOv4-SO400M`, `nvidia/C-RADIOv4-H`; code: github.com/NVlabs/RADIO.
 2. Heinrich et al. **RADIOv2.5: Improved Baselines for Agglomerative Vision Foundation Models.** CVPR 2025. arXiv:2412.07679 — resolution "mode switch" → fix and sweep resolution.
 3. Ranzinger et al. **AM-RADIO: Agglomerative Vision Foundation Model – Reduce All Domains Into One.** CVPR 2024. arXiv:2312.06709 — original agglomerative distillation.
-4. Tschannen et al. **SigLIP 2.** 2025. arXiv:2502.14786 — baseline encoder (SO400M/14) and text tower.
+4. Tschannen et al. **SigLIP 2.** 2025. arXiv:2502.14786 — baseline encoder (SO400M/16) and text tower.
 5. Zhai et al. **Sigmoid Loss for Language Image Pre-Training (SigLIP).** ICCV 2023. arXiv:2303.15343 — attention-pooling head explains weak patch–text alignment.
 6. Siméoni et al. **DINOv3.** 2025. arXiv:2508.10104 — teacher and dense reference.
 7. Carion et al. **SAM 3: Segment Anything with Concepts.** ICLR 2026. arXiv:2511.16719 — teacher; related open-vocab segmentation work.

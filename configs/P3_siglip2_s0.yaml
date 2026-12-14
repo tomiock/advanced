@@ -1,0 +1,7 @@
+# 1 h run of E3 with the original box head. Comparison of box heads in the paper (D20).
+encoder: siglip2
+task: det
+seed: 0
+steps: 2400
+eval_every: 600
+box_from_mask: false   # original box head, before D20

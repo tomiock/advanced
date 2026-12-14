@@ -1,0 +1,19 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=8pt, vertical sep=20pt, xticklabels at=edge bottom, yticklabels at=edge left},
+  matrix, width=.47\textwidth, height=.47\textwidth, colormap name=blues, point meta min=0, point meta max=100]
+\nextgroupplot[title={SigLIP2, linear probe}, ylabel=True class]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=siglip2] {data/e1-confusion-lp.dat};
+\nextgroupplot[title={C-RADIOv4, linear probe}]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=cradiov4] {data/e1-confusion-lp.dat};
+\nextgroupplot[title={SigLIP2, zero-shot}, ylabel=True class, xlabel=Predicted class]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=siglip2] {data/e1-confusion-zs.dat};
+\nextgroupplot[title={C-RADIOv4, zero-shot}, xlabel=Predicted class, colorbar right,
+  colorbar style={bar scale, ylabel={\% of the true class}}]
+\addplot[matrix plot*, mesh/cols=19, point meta=explicit] table[x=pred, y=true, meta=cradiov4] {data/e1-confusion-zs.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{Zero-shot SigLIP2 labels too much as person.} Confusion matrices. Each row sums to 100\%.}
+\label{fig:e1_confusion}
+\end{figure*}

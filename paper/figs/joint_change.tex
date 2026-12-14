@@ -1,0 +1,17 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{change/.style={classes, width=.53\columnwidth, height=8.2cm, xmin=-88, xmax=12, xtick={-80,-40,0}, title style={align=center},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid style={gray, line width=.9pt}}}}
+\begin{axis}[name=left, change, title={2{,}400 steps}, yticklabels from table={data/joint-change-short.dat}{name}, legend to name=changelegend]
+\encoderlegend[only marks, mark=*, mark size=1.7pt]
+\lollipop{joint-change-short}
+\end{axis}
+\begin{axis}[at={($(left.south east)+(8pt,0)$)}, change, title={20{,}000 steps}, yticklabels={}]
+\lollipop{joint-change-long}
+\end{axis}
+\node[font=\small] at ($(left.south east)+(4pt,-.95cm)$) {Change in IoU (points)};
+\end{tikzpicture}\showlegend{changelegend}
+\caption{\textbf{Boxes from scratch cost the rare vehicles early in training, not at the end.} IoU of joint training with boxes from scratch minus IoU of segmentation only, for both schedules. Left of 0, joint training is worse. * = thin class.}
+\label{fig:joint_change}
+\end{figure}

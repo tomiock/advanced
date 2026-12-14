@@ -12,7 +12,7 @@ Controlled comparison of **C-RADIOv4-SO400M** (agglomerative; distilled from Sig
 ```
 configs/   one config per run: <EXP>_<encoder>_s<seed>.yaml
 src/       encoders/, adapters/, heads/, analysis/
-scripts/   SLURM job scripts
+scripts/   launch scripts (direct, no SLURM)
 results/   metrics JSON per run (source of truth for the paper tables)
 paper/     LaTeX
 docs/      plan, decisions, architecture, references

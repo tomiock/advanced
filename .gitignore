@@ -5,7 +5,6 @@ __pycache__/
 outputs/
 checkpoints/
 wandb/
-slurm-*.out
 *.pth
 *.pt
 *.ckpt
@@ -17,3 +16,13 @@ paper/*.out
 paper/*.pdf
 paper/*.synctex.gz
 .DS_Store
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+paper/*.brf
+
+# Separate review of the first 1-hour runs. The paper uses p4box (D18, D20).
+paper/pilots.pdf
+paper/data/p[234]-*
+paper/panels/p[234]-*

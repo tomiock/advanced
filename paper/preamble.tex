@@ -1,0 +1,26 @@
+\usepackage[T1]{fontenc}
+\usepackage{multirow,pgfplots,pgfplotstable,tcolorbox}
+\input{figstyle}
+
+% Every number comes from results/ through scripts/paper_numbers.py. Missing results print as \res.
+\newcommand{\res}{\textcolor{gray}{--.-}}
+\input{numbers}
+\newcommand{\num}[1]{\ifcsname n:#1\endcsname\csname n:#1\endcsname\else\res\fi}
+\newcommand{\lp}[2]{\num{E1/#1/linear_probe/#2}}
+\newcommand{\zs}[2]{\num{E1/#1/zero_shot/#2}}
+\newcommand{\an}[1]{\num{E1/analysis/#1}}
+\newcommand{\ds}[1]{\num{data/#1}}
+
+% \input breaks tables when a rule follows it; the primitive does not
+\makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\renewcommand{\paragraph}[1]{\vspace{.3em}\noindent\textbf{#1}}
+
+% \rqbox{number}{question}
+\newcommand{\rqbox}[2]{%
+  \begin{tcolorbox}[colback=cvprblue!6, colframe=cvprblue!70, boxrule=.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before skip=5pt, after skip=5pt]
+    \textbf{RQ#1.} #2
+  \end{tcolorbox}}
+
+\renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{6}

@@ -1,0 +1,15 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=26pt}, paper, width=.55\columnwidth, height=.55\columnwidth, xlabel={SigLIP2 (\%)}]
+\nextgroupplot[title=Linear probe, ylabel={C-RADIOv4 (\%)}, xmin=65, xmax=100, ymin=65, ymax=100]
+\addplot[only marks, color=gray, opacity=.45, mark=*, mark size=.8pt, mark options={line width=0pt}] table[x=siglip2, y=cradiov4] {data/e1-image-lp.dat};
+\addplot[gray, domain=65:100, samples=2, line width=.9pt] {x};
+\nextgroupplot[title=Zero-shot, xmin=15, xmax=100, ymin=15, ymax=100]
+\addplot[only marks, color=gray, opacity=.45, mark=*, mark size=.8pt, mark options={line width=0pt}] table[x=siglip2, y=cradiov4] {data/e1-image-zs.dat};
+\addplot[gray, domain=15:100, samples=2, line width=.9pt] {x};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{C-RADIOv4 is better on almost every image.} Each dot is one validation image. Axes show pixel accuracy. Above the line, C-RADIOv4 is better.}
+\label{fig:e1_image}
+\end{figure}

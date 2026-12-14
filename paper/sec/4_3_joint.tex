@@ -1,0 +1,60 @@
+\subsection{Multi-Task Joint Training}
+\label{sec:joint}
+\rqbox{2}{Does training segmentation and detection together help or hurt, and does the encoder change the answer?}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Joint training costs little, and C-RADIOv4 leads everywhere.} Closed vocabulary, frozen encoders, \num{schedule/steps} steps, one seed.}
+\label{tab:closed}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Encoder & Training & mIoU & mIoU$_{thin}$ & AP & AP$_S$ & $\Delta_{MT}$ \\
+\midrule
+\multirow{3}{*}{SigLIP2}   & seg only & \num{E2/siglip2/mIoU} & \num{E2/siglip2/mIoU_thin} & -- & -- & -- \\
+ & det only & -- & -- & \num{E3/siglip2/AP} & \num{E3/siglip2/AP_S} & -- \\
+ & joint & \num{E4/siglip2/mIoU} & \num{E4/siglip2/mIoU_thin} & \num{E4/siglip2/AP} & \num{E4/siglip2/AP_S} & \num{delta/siglip2} \\
+\midrule
+\multirow{3}{*}{C-RADIOv4} & seg only & \num{E2/cradiov4/mIoU} & \num{E2/cradiov4/mIoU_thin} & -- & -- & -- \\
+ & det only & -- & -- & \num{E3/cradiov4/AP} & \num{E3/cradiov4/AP_S} & -- \\
+ & joint & \num{E4/cradiov4/mIoU} & \num{E4/cradiov4/mIoU_thin} & \num{E4/cradiov4/AP} & \num{E4/cradiov4/AP_S} & \num{delta/cradiov4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{The cost of boxes from scratch fades with training.} Joint training with both box heads, one seed. Change: mIoU minus that of segmentation only with the same schedule.}
+\label{tab:boxhead}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{2{,}400 steps} & \multicolumn{3}{c}{20{,}000 steps} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Encoder & Boxes & mIoU & change & AP & mIoU & change & AP \\
+\midrule
+\multirow{2}{*}{SigLIP2} & from scratch & \num{old/joint/siglip2/mIoU} & \num{old/change/siglip2/mIoU} & \num{old/joint/siglip2/AP} & \num{E14/siglip2/mIoU} & \num{scratch/change/siglip2/mIoU} & \num{E14/siglip2/AP} \\
+ & from mask & \num{new/joint/siglip2/mIoU} & \num{new/change/siglip2/mIoU} & \num{new/joint/siglip2/AP} & \num{E4/siglip2/mIoU} & \num{change/siglip2/mIoU} & \num{E4/siglip2/AP} \\
+\midrule
+\multirow{2}{*}{C-RADIOv4} & from scratch & \num{old/joint/cradiov4/mIoU} & \num{old/change/cradiov4/mIoU} & \num{old/joint/cradiov4/AP} & \num{E14/cradiov4/mIoU} & \num{scratch/change/cradiov4/mIoU} & \num{E14/cradiov4/AP} \\
+ & from mask & \num{new/joint/cradiov4/mIoU} & \num{new/change/cradiov4/mIoU} & \num{new/joint/cradiov4/AP} & \num{E4/cradiov4/mIoU} & \num{change/cradiov4/mIoU} & \num{E4/cradiov4/AP} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Written for the main runs E2-E4 and E14 (20,000 steps, seed 0). The numbers update by themselves, the sentences do not:
+% check every paragraph again when seeds 1 and 2 are added.
+\paragraph{Answer and encoder comparison.}
+Joint training costs little for either encoder, and C-RADIOv4 wins every single-task and joint comparison (\cref{tab:closed}): it leads by \num{E2/gain/mIoU} mIoU with segmentation only, \num{E3/gain/AP} AP with detection only, and \num{E4/gain/mIoU} mIoU and \num{E4/gain/AP} AP when trained jointly. The trained decoder closes most of the frozen-feature gap---from \num{E1/gain/linear_probe/mIoU} mIoU with the linear probe to \num{E2/gain/mIoU} mIoU with segmentation only---though C-RADIOv4 remains clearly ahead and both encoders beat their own linear probes.
+
+\paragraph{Multi-task effect.}
+Joint training changes segmentation mIoU by \num{change/siglip2/mIoU} for SigLIP2 and \num{change/cradiov4/mIoU} for C-RADIOv4, and detection AP by \num{change/siglip2/AP} and \num{change/cradiov4/AP}. The resulting $\Delta_{MT}$ is \num{delta/siglip2} and \num{delta/cradiov4}. C-RADIOv4 therefore shares one head between both tasks at almost no cost, while SigLIP2 may lose slightly more; with one seed, we cannot tell whether this difference between the encoders is real. The schedule matters for this answer. In runs of 2{,}400 steps, the same comparison gave AP changes of \num{new/change/siglip2/AP} and \num{new/change/cradiov4/AP}, as if joint training improved detection. The long runs show the same early lead: joint training is ahead in AP at the first evaluation, after 2{,}500 steps, but not at the end. Joint training thus seems to speed up early detection learning without improving the final result.
+
+\paragraph{Box head and schedule.}
+The same caution applies to the box head. Replacing mask-started boxes with boxes predicted from scratch (same MLP, without the mask) changes mIoU by \num{old/change/siglip2/mIoU} for SigLIP2 and \num{old/change/cradiov4/mIoU} for C-RADIOv4 after 2{,}400 steps, relative to segmentation only (\cref{tab:boxhead}), with the largest drops on rare vehicles---train, bus and truck (\cref{fig:joint_change}). After 20{,}000 steps, the changes shrink to \num{scratch/change/siglip2/mIoU} and \num{scratch/change/cradiov4/mIoU}: C-RADIOv4 with boxes from scratch labels \num{old/joint/analysis/cradiov4/joint/train/train}\% of train pixels correctly after the short schedule and \num{E14/analysis/cradiov4/joint/train/train}\% after the long one. What remains is a detection advantage for mask-started boxes, which reach \num{E4/siglip2/AP} against \num{E14/siglip2/AP} AP for SigLIP2 and \num{E4/cradiov4/AP} against \num{E14/cradiov4/AP} for C-RADIOv4. The encoder ranking is the same with both heads and both schedules.
+
+Gradients on the shared layers do not fully explain the early loss. Mean pairwise cosines between mask, box and class gradients are close to zero with both heads (\cref{fig:\jointrun_conflict} shows the mask-started runs), so the tasks do not pull against each other. Box gradients are much larger from scratch: late in training, their norm is three to five times that of the class gradients with either schedule, whereas with mask-started boxes it is smaller than that of the class gradients. This imbalance fits the slow learning of rare classes, but it persists in the long runs, where segmentation recovers. It may therefore delay learning rather than limit the final result; we did not test this directly.
+
+\paragraph{Crowds, small objects and remaining box errors.}
+A box that starts from a mask copies the errors of that mask. After 2{,}400 steps of joint training, \num{groups/new/joint/siglip2/person/box}\% (SigLIP2) and \num{groups/new/joint/cradiov4/person/box}\% (C-RADIOv4) of person boxes on 298 training images cover two or more people, because a single mask often covers several adjacent people. After 20{,}000 steps, the shares fall to \num{groups/long/joint/siglip2/person/box}\% and \num{groups/long/joint/cradiov4/person/box}\%, close to the \num{groups/long/joint/siglip2/person/truth}\% of ground-truth boxes that do so, and person AP is higher with mask-started boxes than from scratch (\num{E4/siglip2/AP_class/person} against \num{E14/siglip2/AP_class/person} for SigLIP2, \num{E4/cradiov4/AP_class/person} against \num{E14/cradiov4/AP_class/person} for C-RADIOv4). Small objects are the exception: AP$_S$ is higher from scratch for both encoders (\num{E14/siglip2/AP_S} against \num{E4/siglip2/AP_S}, and \num{E14/cradiov4/AP_S} against \num{E4/cradiov4/AP_S}). Localization remains the larger of the two box errors we tested: on the same 298 training images, replacing every prediction overlapping a same-class object ($\text{IoU} > 0.3$) with its ground-truth box lifts AP from \num{E4/analysis/siglip2/box_AP/trained} to \num{E4/analysis/siglip2/box_AP/positions} (SigLIP2) and from \num{E4/analysis/cradiov4/box_AP/trained} to \num{E4/analysis/cradiov4/box_AP/positions} (C-RADIOv4), whereas removing duplicate boxes does not raise AP. \cref{sec:jointruns} provides training curves, per-class scores and qualitative examples.
+
+\todo{More seeds.}

@@ -1,0 +1,64 @@
+{
+ "siglip2": {
+  "per_image_T": {
+   "frozen": {
+    "encoder_forward": 2.220113240064,
+    "adapter_forward": 0.092710895616,
+    "head_forward": 0.174614757376,
+    "forward": 2.489677997056,
+    "backward": 0.534651305984,
+    "total": 3.02432930304
+   },
+   "finetuned": {
+    "encoder_forward": 2.220113240064,
+    "adapter_forward": 0.092710895616,
+    "head_forward": 0.174614757376,
+    "forward": 2.489677997056,
+    "backward": 5.210360741888,
+    "total": 7.700038738944
+   },
+   "probe_step": 0.000268959744
+  },
+  "images": {
+   "probe": 59200,
+   "joint": 320000
+  },
+  "run_P": {
+   "probe_features": 6.604836889190399,
+   "probe_training": 0.0159224168448,
+   "frozen": 967.7853769728,
+   "finetuned": 2464.0123964620802
+  }
+ },
+ "cradiov4": {
+  "per_image_T": {
+   "frozen": {
+    "encoder_forward": 2.222536955904,
+    "adapter_forward": 0.092710895616,
+    "head_forward": 0.174614757376,
+    "forward": 2.492402768896,
+    "backward": 0.534651305984,
+    "total": 3.02705407488
+   },
+   "finetuned": {
+    "encoder_forward": 2.222536955904,
+    "adapter_forward": 0.092710895616,
+    "head_forward": 0.174614757376,
+    "forward": 2.492402768896,
+    "backward": 5.239574862848,
+    "total": 7.731977631744
+   },
+   "probe_step": 0.000268959744
+  },
+  "images": {
+   "probe": 59200,
+   "joint": 320000
+  },
+  "run_P": {
+   "probe_features": 6.612047443814399,
+   "probe_training": 0.0159224168448,
+   "frozen": 968.6573039616001,
+   "finetuned": 2474.23284215808
+  }
+ }
+}

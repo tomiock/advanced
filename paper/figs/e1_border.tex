@@ -1,0 +1,16 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8pt, yticklabels at=edge left}, paper,
+  width=.6\columnwidth, height=4.6cm, ymin=0, ymax=105, ytick={0,20,...,100}, xmin=-.4, xmax=7.4, xtick={.5,1.5,...,6.5}, xticklabels={2,,8,,32,,128},
+  xlabel={Distance to border (px)}]
+\nextgroupplot[title=Linear probe, ylabel={Pixel accuracy (\%)}, legend to name=borderlegend]
+\encoderlegend
+\bothlines{e1-border-lp}{x}
+\nextgroupplot[title=Zero-shot]
+\bothlines{e1-border-zs}{x}
+\end{groupplot}
+\end{tikzpicture}\showlegend{borderlegend}
+\caption{\textbf{Borders are hard for both encoders.} Pixel accuracy by distance to the nearest class border, at full resolution. Each dot covers the range between two ticks; every tick doubles the distance.}
+\label{fig:e1_border}
+\end{figure}

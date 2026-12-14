@@ -1,0 +1,21 @@
+\begin{figure*}[t]
+\centering
+% needs \run (e0, e4, ...) and \runname
+\providecommand{\curve}[1]{\addplot[siglip] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-train-siglip2.dat}; \addplot[radio] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-train-cradiov4.dat};}
+\providecommand{\score}[1]{\addplot[siglip, dots] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-val-siglip2.dat}; \addplot[radio, dots] table[x expr=\thisrow{step}/1000, y=#1] {data/\run-val-cradiov4.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 2, horizontal sep=30pt, vertical sep=34pt, xlabels at=edge bottom}, paper, width=.27\textwidth, height=4cm,
+  xmin=0, ymin=0, xlabel={Steps (thousands)}]
+\nextgroupplot[title=Class loss, legend to name=\run curvelegend] \encoderlegend \curve{lossce}
+\nextgroupplot[title=Mask BCE loss] \curve{lossmask}
+\nextgroupplot[title=Dice loss] \curve{lossdice}
+\nextgroupplot[title=Box L1 loss] \curve{lossbox}
+\nextgroupplot[title=Box GIoU loss] \curve{lossgiou}
+\nextgroupplot[title=mIoU (\%), ymax=105] \score{mIoU}
+\nextgroupplot[title=Box AP (\%)] \score{AP}
+\nextgroupplot[title=Box AP$_{50}$ (\%)] \score{AP50}
+\end{groupplot}
+\end{tikzpicture}\showlegend{\run curvelegend}
+\caption{\textbf{\runname.} Losses and scores during training. Losses are running means.}
+\label{fig:\run_curves}
+\end{figure*}
