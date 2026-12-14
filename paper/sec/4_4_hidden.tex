@@ -38,7 +38,7 @@ C-RADIOv4 & full FT & \res & \res & \res & \res \\
 \end{tabular}
 \end{table}
 
-\paragraph{Plan.} We hide four classes during training and test on all 19. We compare two classifiers (\cref{tab:ov}). We also test whether fine-tuning the encoder breaks its link to text (\cref{tab:ft}). 
+\paragraph{Plan.} We hide four classes during training and test on all 19. We compare two classifiers (\cref{tab:ov}). We also test whether fine-tuning the encoder breaks its link to text (\cref{tab:ft}). For fine-tuning, we use a layer-wise learning-rate decay of 0.8~\cite{beit,eomt}.
 
 \paragraph{Text encoders.} Both text encoders stay frozen, so the link between image and text is not damaged. SigLIP2 uses its own text encoder. C-RADIOv4 has none. Its \texttt{siglip2-g} adaptor maps image patches into the text space of SigLIP2-g, so we use the text encoder of SigLIP2-g. The two text encoders have \num{params/siglip2/text} and \num{params/cradiov4/text} million parameters. They run once per class list, not once per image (see the appendix for a full parameter breakdown).
 

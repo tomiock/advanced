@@ -71,6 +71,27 @@ Sum & \num{params/siglip2/total} & \num{params/cradiov4/total} &  \\
 \end{table}
 \cref{tab:params} counts the parameters that influence the output. The image-to-text mapping is the attention-pooling head for SigLIP2 and the summary head of the \texttt{siglip2-g} adaptor for C-RADIOv4. The text encoder is larger than the image encoder, but it adds no cost per image: we encode the class names once and keep the result. \num{params/siglip2/vocabulary} million of its parameters are a vocabulary table that is only looked up.
 
+\section{Training Compute}
+\label{sec:compute}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Full fine-tuning costs about two and a half times as much compute as training with a frozen encoder.} \emph{Images}: training images processed over the whole run. One multiply-add counts as two FLOPs.}
+\label{tab:flops}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{TFLOPs per image} & \multicolumn{2}{c}{PFLOPs per run} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Setup & Images & SigLIP2 & C-RAD. & SigLIP2 & C-RAD. \\
+\midrule
+Linear probe & \ds{train/images} & \num{flops/siglip2/per_image_T/frozen/encoder_forward} & \num{flops/cradiov4/per_image_T/frozen/encoder_forward} & \num{flops/siglip2/run_P/probe_features} & \num{flops/cradiov4/run_P/probe_features} \\
+Frozen encoder & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_image_T/frozen/total} & \num{flops/cradiov4/per_image_T/frozen/total} & \num{flops/siglip2/run_P/frozen} & \num{flops/cradiov4/run_P/frozen} \\
+Full fine-tuning & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_image_T/finetuned/total} & \num{flops/cradiov4/per_image_T/finetuned/total} & \num{flops/siglip2/run_P/finetuned} & \num{flops/cradiov4/run_P/finetuned} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\cref{tab:flops} compares the training compute of the three setups, counted for the forward and backward pass on one batch of training images. The two encoders differ by less than 1\%, so neither of them receives a larger budget. The linear probe is by far the cheapest setup, because the encoder processes every training image only once and the linear layer is then trained on the stored features, which adds less than 0.1 PFLOPs. With a frozen encoder, the adapter and the head are trained on augmented images, so the features cannot be stored and the forward pass of the encoder accounts for most of the cost. Full fine-tuning adds the backward pass through the encoder. The frozen and the fine-tuned runs are therefore matched in training steps but not in compute. The counts leave out validation, the optimizer step, and small operations such as normalization layers and point sampling, and they are measured with the closed-vocabulary classifier.
+
 \section{More on Frozen Features}
 \input{figs/e1_per_class}
 \input{figs/e1_spatial}
