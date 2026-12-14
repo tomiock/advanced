@@ -1,6 +1,6 @@
 \section{Conclusion}
 C-RADIOv4 has better frozen features than SigLIP2 for dense prediction on Cityscapes (RQ1). It wins with a linear probe and with text alone. The gain is largest on surfaces and big vehicles, not on thin objects. Very small objects and class borders stay hard for both. 
 
-In short runs, training both tasks together keeps segmentation and improves detection (RQ2). C-RADIOv4 stays ahead on both tasks and gains more. The box head decides this: boxes that start from the mask work, boxes from scratch cost segmentation. \todo{RQ3.}
+Training both tasks together costs little for either encoder, and C-RADIOv4 stays ahead on both tasks (RQ2). Starting boxes from the mask gives better detection than predicting them from scratch. Conclusions about joint training depend on the schedule: the gains and losses we saw after 2{,}400 steps had mostly disappeared after 20{,}000. \todo{RQ3.}
 
-\paragraph{Limits.} One dataset. One model size. One seed so far. Short training runs, so box AP is low. The box head was chosen on validation. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.
+\paragraph{Limits.} One dataset. One model size. One seed so far. A shorter schedule than in published work. The box head was chosen on validation. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.

@@ -6,7 +6,7 @@
 
     CUDA_VISIBLE_DEVICES=5 python scripts/joint_analysis.py P2 P4box      # segmentation-only run, joint run
 
-Also writes paper/data/joint-change-{old,new}.dat: change per class with both box heads, always from the short runs.
+Also writes paper/data/joint-change-{short,long}.dat: change per class with boxes from scratch, after 2,400 and 20,000 steps.
 """
 import json
 import sys
@@ -100,8 +100,8 @@ if __name__ == "__main__":
             "cosine": {m: np.mean([v for (k, s), v in log.items() if k == f"grad/{m}" and s % steps == 0]) for m in CONFLICT}}
         print(e, json.dumps(out[e], indent=1))
     Path(f"results/{multi}_analysis_s0.json").write_text(json.dumps(out, indent=1))
-    change = {run: {e: [score(run, e)[c] - score("P2", e)[c] for c in CLASSES] for e in ENCODERS} for run in ("P4", "P4box")}
+    change = {run: {e: [score(run, e)[c] - score(seg, e)[c] for c in CLASSES] for e in ENCODERS} for run, seg in (("P4", "P2"), ("E14", "E2"))}
     order = np.argsort([-(a + b) for a, b in zip(*change["P4"].values())])  # same order in both plots
-    for name, run in (("old", "P4"), ("new", "P4box")):
+    for name, run in (("short", "P4"), ("long", "E14")):
         table(f"joint-change-{name}", y=range(19), name=[CLASSES[i] + "*" * (CLASSES[i] in THIN) for i in order],
               **{e: [change[run][e][i] for i in order] for e in ENCODERS})

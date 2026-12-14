@@ -16,7 +16,8 @@ from src.analysis.export import ENCODERS
 from src.cityscapes import CLASSES, JointCityscapes, build_targets
 from src.heads.criterion import xyxy
 
-RUNS = {"old": {"det": "P3", "joint": "P4"}, "new": {"det": "P3box", "joint": "P4box"}}
+RUNS = {"old": {"det": "P3", "joint": "P4"}, "new": {"det": "P3box", "joint": "P4box"},
+        "long": {"det": "E3", "joint": "E4", "scratch": "E14"}}  # 20,000 steps; scratch = joint with the old box head
 
 
 def inside(a, b):

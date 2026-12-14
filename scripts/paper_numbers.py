@@ -7,7 +7,7 @@ prints C-RADIOv4 minus SigLIP2, \\num{change/siglip2/mIoU} joint minus single-ta
 Missing results print as "--.-".
 
 Until all six main runs E2-E4 exist, the short runs P2, P3box and P4box stand in for them, as a set (D18). This also sets
-the schedule in the text (\\num{schedule/steps}) and which figures are shown (\\jointrun). \\num{old/joint/...} and \\num{new/joint/...} compare the two box heads.
+the schedule in the text (\\num{schedule/steps}) and which figures are shown (\\jointrun). \\num{old/joint/...} and \\num{new/joint/...} compare the two box heads after 2,400 steps, \\num{scratch/change/...} is the old head after 20,000 (E14 minus E2).
 """
 import json
 import re
@@ -69,7 +69,8 @@ def derive(values):
         if "/siglip2/" in k and other in avg:
             out[k.replace("/siglip2/", "/gain/", 1)] = f"{avg[other] - v:+.1f}".replace("-", "$-$")
     signed = lambda x: "0.0" if abs(x) < .05 else f"{x:+.1f}".replace("-", "$-$")
-    for seg, det, joint, name in (("E2", "E3", "E4", ""), ("old/seg", "old/det", "old/joint", "old/"), ("new/seg", "new/det", "new/joint", "new/")):
+    for seg, det, joint, name in (("E2", "E3", "E4", ""), ("old/seg", "old/det", "old/joint", "old/"), ("new/seg", "new/det", "new/joint", "new/"),
+                                   ("E2", "-", "E14", "scratch/")):  # no detection-only run with the old box head at 20,000 steps
         for k, v in avg.items():
             for single, score in ((seg, "IoU"), (det, "AP")):
                 other = k.replace(single, joint, 1)

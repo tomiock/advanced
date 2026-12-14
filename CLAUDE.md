@@ -13,7 +13,7 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 4. **Open-vocab:** novel-class pixels/instances are set to **ignore** (not background) during training. All 19 classes are evaluated at test time.
 5. **3 seeds** for every main-table number; report mean ± std. Ablations may use 1 seed and must say so.
 6. Report on Cityscapes **val** (500 images). Never tune on val numbers that go in the paper without saying so.
-7. Every run is identified by its experiment ID (E0–E12, see docs/PLAN.md) + encoder + seed, e.g. `E4_cradiov4_s1`. Configs live in `configs/`, named the same way.
+7. Every run is identified by its experiment ID (E0–E14, see docs/PLAN.md) + encoder + seed, e.g. `E4_cradiov4_s1`. Configs live in `configs/`, named the same way.
 
 ## Codebase conventions
 - Base on the official Mask2Former repo (detectron2). It already supports Cityscapes semantic, instance and panoptic data.
@@ -43,5 +43,5 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 - **Every figure is drawn by LaTeX**, one file per figure in `paper/figs/`, shared look in `paper/figstyle.tex`. Python only exports data (`paper/data/`) and bare image panels (`paper/panels/`): `scripts/e1_figures.py`, `scripts/run_figures.py E4`, `scripts/dataset_stats.py`. No matplotlib.
 - Plot style: boxed axes, `gray!20` grid, SigLIP2 = `cvprblue`, C-RADIOv4 = `okorange`, 0.9 pt lines with 1.2 pt dots, one shared legend below the plot, caption opens with the finding in bold. Check that the finding is true for all the data shown.
 - Numbers are never typed by hand: `python scripts/paper_numbers.py` turns `results/` into `paper/numbers.tex`, and the text uses `\num{E4/siglip2/mIoU}`.
-- Closed-vocabulary results come from the 1 h runs P2, P3box and P4box until all of E2–E4 exist, then `paper_numbers.py` switches everything at once (D18). P3 and P4 have the old box head and only serve as a comparison (D20). `scripts/joint_analysis.py` and `scripts/box_groups.py` explain the joint-training result.
+- Closed-vocabulary results come from E2–E4 (20,000 steps). The 1 h runs (P2–P4, P3box, P4box) and E14 (old box head, 20,000 steps) only serve as a comparison of box heads and schedules (D18, D20, D21). `scripts/joint_analysis.py` and `scripts/box_groups.py` explain the joint-training result.
 - Writing style: full academic prose, as in the current text; match the paragraphs around an edit. (The short, direct sentences and many plots were for the first draft.) Few figures in the body, data plots in the appendix. Claim only what `results/` shows, and mark causes we did not test as likely.

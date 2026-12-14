@@ -7,9 +7,9 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 |---|---|---|---|---|---|
 | E0 | [x] | Pipeline sanity: overfit a small subset; check losses, matching, eval | — | 1–2 | internal |
 | E1 | [x] seed 0 | Training-free probing: linear seg probe, PCA maps, zero-shot text–patch seg | encoder | 2 + probes | Fig. 1, Table S1 |
-| E2 | [ ] short run done (D18) | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
-| E3 | [ ] short run done (D18) | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
-| E4 | [ ] short run done (D18) | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
+| E2 | [x] seed 0 | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
+| E3 | [x] seed 0 | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
+| E4 | [x] seed 0 | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
 | E5 | [ ] | Open-vocab multi-task, query-embedding classifier, train on base classes | encoder | 6 | Table 2 |
 | E6 | [ ] | + FC-CLIP mask pooling (training-free, evaluate E5 checkpoints) | classifier | 0 | Table 2 |
 | E7 | [ ] | Text-encoder control: SigLIP2-SO400M + SigLIP2-g text + learned projection | text tower | 3 | Table 2 |
@@ -19,7 +19,7 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E12 | [ ] | Two extra words on E5/E6 checkpoints: **trash can** (measured) and **Mercedes-Benz logo** (showcase), D17 | words at test time | 0 | Table 2, figure |
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
 | E13 | [ ] | Spatial limits with stride-4 trained head: border-distance & object-height curves on E2/P2 checkpoints, plus pixel-level mask comparison against the stride-32 probe | output stride / head | 0 | Spatial-limits figure |
-| E14 | [ ] queued | E4 with the original box head, 20,000 steps: does the box head still decide whether joint training hurts segmentation? (D20) | box head | 2 (1 seed) | Box head table |
+| E14 | [x] seed 0 (D21) | E4 with the original box head, 20,000 steps: does the box head still decide whether joint training hurts segmentation? (D20) | box head | 2 (1 seed) | Box head table |
 
 Total ≈ 45 runs; core set (E0–E6) ≈ 25.
 

@@ -107,7 +107,7 @@ Why things are the way they are. Add an entry before changing any protocol rule.
   - **Mercedes-Benz logo, showcase only:** the hood star is part of `ego vehicle` and sits in two fixed positions in all of val, so it is one object seen 500 times.
 - Check on 150 **train** images with frozen features (`scripts/star_check.py`): the best patch for "Mercedes-Benz logo" lies on the star in 8% (SigLIP2) and 99% (C-RADIOv4) of images. But the spot also attracts other words for C-RADIOv4 (banana 35%, BMW logo 80%), so the star needs control words. On the star itself, "Mercedes-Benz logo" is the best of 8 phrases for both encoders.
 
-## D18 — The 1 h runs are the paper's closed-vocabulary results for now (2026-12-13)
+## D18 — The 1 h runs are the paper's closed-vocabulary results for now (2026-12-13, ended by D21)
 - P2, P3box and P4box (2,400 steps, 13 epochs, seed 0) stand in for E2, E3 and E4 in the paper. P3 and P4 have the original box head and stay as a comparison (D20). Section 4.1 states this schedule. The main runs (20,000 steps, D15) come later and replace them.
 - **Never a mix:** `scripts/paper_numbers.py` uses them until all six main runs exist, then switches all numbers, the schedule in the text and the figures at once. Δ_MT from runs with different schedules would be meaningless.
 - When the main runs are done: `python scripts/run_figures.py E4`, `python scripts/joint_analysis.py E2 E4`, `python scripts/paper_numbers.py`, then re-read every sentence of Section 4.3, the abstract and the conclusion. The numbers update by themselves, the claims do not.
@@ -136,4 +136,20 @@ Why things are the way they are. Add an entry before changing any protocol rule.
   - Better: single and parked cars get one tight box instead of a pile of shifted ones. Segmentation looks the same or slightly cleaner.
   - Worse: in the crowd (image 2) boxes take in several people, and for C-RADIOv4 a few boxes stretch to stray mask pixels far away.
   - Measured on 298 **train** images (`scripts/box_groups.py`): with either head about 20% of the person masks cover two or more people. The old head corrected that, the new one copies it. Person boxes with two or more people: 5% to 25% (SigLIP2) and 5% to 34% (C-RADIOv4) in detection only, 6% to 22% and 6% to 18% in joint training. True boxes: 7%.
-  - Still open: whether longer training separates people better. Check this first in the main runs.
+  - Whether longer training separates people better: yes, see D21.
+
+## D21 — Main runs done: two findings of the short runs do not last (2026-12-14)
+- E2, E3, E4 and E14 finished (20,000 steps, seed 0, same frozen code). They replace the short runs in the paper (D18).
+
+| Val, seed 0 | SigLIP2 | C-RADIOv4 |
+|---|---|---|
+| E2 segmentation only, mIoU | 74.8 | 78.5 |
+| E3 detection only, AP | 28.6 | 31.3 |
+| E4 joint, mIoU / AP | 74.3 / 27.3 | 78.5 / 31.1 |
+| E14 joint, old box head, mIoU / AP | 74.0 / 24.8 | 78.2 / 28.6 |
+
+- **Joint training does not improve detection.** AP change +1.9 / +4.5 after 2,400 steps, -1.3 / -0.2 after 20,000. Δ_MT -2.6 / -0.4. Whether SigLIP2 really loses more needs more seeds.
+- **The old box head hardly costs segmentation in the end.** mIoU change -6.7 / -6.6 after 2,400 steps, -0.8 / -0.3 after 20,000. This corrects D19 and D20: the loss was slow learning, not a lasting effect. The box gradient stays 3 to 5 times the class gradient in E14, so that imbalance alone does not decide the final score.
+- **Mask-started boxes stay (D20):** +2.5 AP for both encoders, better person AP. Worse on AP_S (4.5 against 5.1, 4.8 against 6.2).
+- **Crowds:** person boxes over two or more people fall from 22% / 18% to 10% / 9% in joint training (true boxes: 7%).
+- Consequence: do not draw conclusions about joint training from short runs. No detection-only run with the old head at 20,000 steps, so no Δ_MT for it.

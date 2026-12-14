@@ -1,0 +1,58 @@
+{
+ "config": {
+  "task": "seg",
+  "open_vocab": false,
+  "prompt": "a photo of a {}.",
+  "image_size": [
+   512,
+   1024
+  ],
+  "augment": true,
+  "overfit_images": null,
+  "num_queries": 100,
+  "box_from_mask": true,
+  "steps": 20000,
+  "lr": 0.0001,
+  "weight_decay": 0.05,
+  "grad_clip": 0.01,
+  "micro_batch": 8,
+  "accumulate": 2,
+  "eval_every": 2500,
+  "workers": 16,
+  "log_conflict_every": 100,
+  "compile": true,
+  "seed": 0,
+  "encoder": "cradiov4"
+ },
+ "origin": {
+  "commit": "724f260403e82b04cc0c1c3c35d2059402e698ac",
+  "uncommitted_changes": false,
+  "torch": "2.11.0+cu130",
+  "lightning": "2.6.6",
+  "gpu": "NVIDIA L40S"
+ },
+ "mIoU": 78.5122724498514,
+ "mIoU_thin": 66.52283955643622,
+ "mIoU_large": 93.92754879776032,
+ "IoU": {
+  "road": 98.10363781999492,
+  "sidewalk": 84.98629004888343,
+  "building": 92.33975448691814,
+  "wall": 64.95508464858545,
+  "fence": 63.502390991756116,
+  "pole": 59.60319499816359,
+  "traffic light": 65.05574688242046,
+  "traffic sign": 76.50364667962398,
+  "vegetation": 91.15392421874408,
+  "terrain": 65.21456375082371,
+  "sky": 94.1128786653842,
+  "person": 78.39845291662506,
+  "rider": 63.7792981633984,
+  "car": 94.4770874323419,
+  "truck": 86.82333145369849,
+  "bus": 91.02518597968589,
+  "train": 84.48310823043778,
+  "motorcycle": 64.36010679333928,
+  "bicycle": 72.85549238635174
+ }
+}

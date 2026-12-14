@@ -1,0 +1,47 @@
+{
+ "config": {
+  "task": "det",
+  "open_vocab": false,
+  "prompt": "a photo of a {}.",
+  "image_size": [
+   512,
+   1024
+  ],
+  "augment": true,
+  "overfit_images": null,
+  "num_queries": 100,
+  "box_from_mask": true,
+  "steps": 20000,
+  "lr": 0.0001,
+  "weight_decay": 0.05,
+  "grad_clip": 0.01,
+  "micro_batch": 8,
+  "accumulate": 2,
+  "eval_every": 2500,
+  "workers": 16,
+  "log_conflict_every": 100,
+  "compile": true,
+  "seed": 0,
+  "encoder": "siglip2"
+ },
+ "origin": {
+  "commit": "0e155b0a202378dbc5787ca82cda77c0e5d00725",
+  "uncommitted_changes": false,
+  "torch": "2.11.0+cu130",
+  "lightning": "2.6.6",
+  "gpu": "NVIDIA L40S"
+ },
+ "AP": 28.609921001667793,
+ "AP50": 52.94705836318679,
+ "AP_S": 4.753808638055714,
+ "AP_class": {
+  "person": 22.64488817679951,
+  "rider": 23.40833804176339,
+  "car": 42.55609340724218,
+  "truck": 29.74474748411152,
+  "bus": 50.444013054089744,
+  "train": 20.916285380648837,
+  "motorcycle": 18.52365995017113,
+  "bicycle": 20.64134251851602
+ }
+}
