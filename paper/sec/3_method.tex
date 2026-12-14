@@ -27,7 +27,7 @@ We also evaluate a training-free classifier~\cite{fcclip} that averages frozen t
 \begin{equation}
 p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right).
 \end{equation}
-Because raw patch tokens are not directly text-aligned, we obtain $F$ by applying SigLIP2's attention-pooling head to each patch alone, and for C-RADIOv4 by applying the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 training images (comparing two working routes for C-RADIOv4 and one for SigLIP2; C-RADIOv4 leads under either).
+Because raw patch tokens are not directly text-aligned, we obtain $F$ by applying SigLIP2's attention-pooling head to each patch alone, and for C-RADIOv4 by applying the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 training images (comparing two working routes for C-RADIOv4 and one for SigLIP2; C-RADIOv4 leads under either). Each patch counts by the share of it that the mask covers, so that small masks are not lost, and we set $1/\tau$ to 100. We combine both classifiers with the geometric mean of FC-CLIP and its published weights for the pooled one, 0.4 for classes seen in training and 0.8 for hidden classes, without tuning them.
 
 \paragraph{Multi-task evaluation.}
 To measure multi-task transfer, we train each task alone with the same head and compute~\cite{mtlsurvey}

@@ -3,7 +3,7 @@
 \rqbox{3}{Which encoder is better at finding classes that were hidden during training?}
 \begin{table}[t]
 \centering\footnotesize
-\caption{Open vocabulary. Novel classes are hidden during training. \todo{runs E5, E6, E7}}
+\caption{\textbf{Segmenting hidden classes needs mask pooling, and C-RADIOv4 leads.} Frozen encoders, four novel classes hidden during training, one seed. \emph{Query}: text classifier on the query embedding. \emph{+pool}: combined with mask pooling. $H$: harmonic mean of base and novel. \todo{run E7}}
 \label{tab:ov}
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}llcccccc@{}}
@@ -11,10 +11,10 @@
 Encoder & Classifier & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{mIoU} & $H_{AP}$ & $H_{mIoU}$\\
  & & base & novel & base & novel & & \\
 \midrule
-\multirow{2}{*}{SigLIP2}   & query & \res & \res & \res & \res & \res & \res \\
-                           & +pool & \res & \res & \res & \res & \res & \res \\
-\multirow{2}{*}{C-RADIOv4} & query & \res & \res & \res & \res & \res & \res \\
-                           & +pool & \res & \res & \res & \res & \res & \res \\
+\multirow{2}{*}{SigLIP2}   & query & \num{E6/siglip2/query/AP_base} & \num{E6/siglip2/query/AP_novel} & \num{E6/siglip2/query/mIoU_base} & \num{E6/siglip2/query/mIoU_novel} & \num{E6/siglip2/query/AP_H} & \num{E6/siglip2/query/mIoU_H} \\
+                           & +pool & \num{E6/siglip2/ensemble/AP_base} & \num{E6/siglip2/ensemble/AP_novel} & \num{E6/siglip2/ensemble/mIoU_base} & \num{E6/siglip2/ensemble/mIoU_novel} & \num{E6/siglip2/ensemble/AP_H} & \num{E6/siglip2/ensemble/mIoU_H} \\
+\multirow{2}{*}{C-RADIOv4} & query & \num{E6/cradiov4/query/AP_base} & \num{E6/cradiov4/query/AP_novel} & \num{E6/cradiov4/query/mIoU_base} & \num{E6/cradiov4/query/mIoU_novel} & \num{E6/cradiov4/query/AP_H} & \num{E6/cradiov4/query/mIoU_H} \\
+                           & +pool & \num{E6/cradiov4/ensemble/AP_base} & \num{E6/cradiov4/ensemble/AP_novel} & \num{E6/cradiov4/ensemble/mIoU_base} & \num{E6/cradiov4/ensemble/mIoU_novel} & \num{E6/cradiov4/ensemble/AP_H} & \num{E6/cradiov4/ensemble/mIoU_H} \\
 \midrule
 SigLIP2 (g-text) & +pool & \res & \res & \res & \res & \res & \res \\
 \bottomrule
@@ -22,28 +22,41 @@ SigLIP2 (g-text) & +pool & \res & \res & \res & \res & \res & \res \\
 \end{table}
 
 \begin{table}[t]
-\centering\small
-\caption{Frozen vs.\ fine-tuned encoder. \todo{run E8}}
+\centering\footnotesize
+\caption{\textbf{Fine-tuning helps the base classes and hurts motorcycle.} Open vocabulary with mask pooling, one seed. \emph{Original $F$}: the fine-tuned model predicts the masks, but the pooled features come from the encoder before fine-tuning.}
 \label{tab:ft}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llcccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
-Encoder & Regime & mIoU & AP & AP$_{novel}$ & mIoU$_{novel}$\\
+ & & \multicolumn{3}{c}{mIoU} & \multicolumn{2}{c}{AP} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Encoder & Regime & base & novel & motorc. & base & novel \\
 \midrule
-SigLIP2   & frozen & \res & \res & \res & \res \\
-SigLIP2   & full FT & \res & \res & \res & \res \\
-C-RADIOv4 & frozen & \res & \res & \res & \res \\
-C-RADIOv4 & full FT & \res & \res & \res & \res \\
+\multirow{3}{*}{SigLIP2} & frozen & \num{E6/siglip2/ensemble/mIoU_base} & \num{E6/siglip2/ensemble/mIoU_novel} & \num{E6/siglip2/ensemble/IoU/motorcycle} & \num{E6/siglip2/ensemble/AP_base} & \num{E6/siglip2/ensemble/AP_novel} \\
+ & full FT & \num{E6ft/siglip2/ensemble/mIoU_base} & \num{E6ft/siglip2/ensemble/mIoU_novel} & \num{E6ft/siglip2/ensemble/IoU/motorcycle} & \num{E6ft/siglip2/ensemble/AP_base} & \num{E6ft/siglip2/ensemble/AP_novel} \\
+ & full FT, original $F$ & \num{E6ft/siglip2/ensemble_original/mIoU_base} & \num{E6ft/siglip2/ensemble_original/mIoU_novel} & \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} & \num{E6ft/siglip2/ensemble_original/AP_base} & \num{E6ft/siglip2/ensemble_original/AP_novel} \\
+\midrule
+\multirow{3}{*}{C-RADIOv4} & frozen & \num{E6/cradiov4/ensemble/mIoU_base} & \num{E6/cradiov4/ensemble/mIoU_novel} & \num{E6/cradiov4/ensemble/IoU/motorcycle} & \num{E6/cradiov4/ensemble/AP_base} & \num{E6/cradiov4/ensemble/AP_novel} \\
+ & full FT & \num{E6ft/cradiov4/ensemble/mIoU_base} & \num{E6ft/cradiov4/ensemble/mIoU_novel} & \num{E6ft/cradiov4/ensemble/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble/AP_base} & \num{E6ft/cradiov4/ensemble/AP_novel} \\
+ & full FT, original $F$ & \num{E6ft/cradiov4/ensemble_original/mIoU_base} & \num{E6ft/cradiov4/ensemble_original/mIoU_novel} & \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble_original/AP_base} & \num{E6ft/cradiov4/ensemble_original/AP_novel} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Plan.} We hide four classes during training and test on all 19. We compare two classifiers (\cref{tab:ov}). We also test whether fine-tuning the encoder breaks its link to text (\cref{tab:ft}). For fine-tuning, we use a layer-wise learning-rate decay of 0.8~\cite{beit,eomt}.
+% Written for E5, E6 and E8 (20,000 steps, seed 0). The numbers update by themselves, the sentences do not.
+\paragraph{Answer.}
+With a frozen encoder, C-RADIOv4 is better at recognizing hidden classes, but neither encoder recognizes most of them (\cref{tab:ov}). With mask pooling, C-RADIOv4 reaches \num{E6/cradiov4/ensemble/mIoU_novel} mIoU and \num{E6/cradiov4/ensemble/AP_novel} AP on the novel classes, against \num{E6/siglip2/ensemble/mIoU_novel} and \num{E6/siglip2/ensemble/AP_novel} for SigLIP2, and it also leads on the base classes. Almost all of the novel mIoU comes from one class: motorcycle reaches \num{E6/cradiov4/ensemble/IoU/motorcycle} IoU with C-RADIOv4 and \num{E6/siglip2/ensemble/IoU/motorcycle} with SigLIP2, while train, traffic light and terrain stay below 5 for both.
 
-\paragraph{Text encoders.} Both text encoders stay frozen, so the link between image and text is not damaged. SigLIP2 uses its own text encoder. C-RADIOv4 has none. Its \texttt{siglip2-g} adaptor maps image patches into the text space of SigLIP2-g, so we use the text encoder of SigLIP2-g. The two text encoders have \num{params/siglip2/text} and \num{params/cradiov4/text} million parameters. They run once per class list, not once per image (see the appendix for a full parameter breakdown).
+\paragraph{Found but misnamed.}
+The query classifier alone gives zero IoU on every hidden class. For motorcycle and train, the masks are often there but the name is wrong. Among validation images with at least 2{,}000 pixels of motorcycle, one query covers the region with an IoU above 0.5 in \num{masks/E5/siglip2/motorcycle/found}\% (SigLIP2) and \num{masks/E5/cradiov4/motorcycle/found}\% (C-RADIOv4) of the cases, and for train in \num{masks/E5/siglip2/train/found}\% for both. The classifier then prefers a related class that it has seen: \num{masks/E5/siglip2/motorcycle/pixels/bicycle}\% and \num{masks/E5/cradiov4/motorcycle/pixels/bicycle}\% of these motorcycle pixels become bicycle, and \num{masks/E5/siglip2/train/pixels/bus}\% and \num{masks/E5/cradiov4/train/pixels/bus}\% of the train pixels become bus. Mask pooling corrects the name of most motorcycles without lowering the base mIoU. It cannot help where the mask is missing: no query covers the traffic lights of an image, and terrain is covered in fewer than one in ten images.
 
-\paragraph{What the frozen features tell us already.} Two of the four hidden classes will be hard. Zero-shot, terrain scores below 1 IoU and train below 5 for both encoders. Validation has only \ds{val/class/train/objects} trains, so the score for train will be noisy. Terrain is an unusual word for grass and soil. We keep it because it tests how much the choice of word matters.
+\paragraph{Fine-tuning.}
+Training the encoder as well raises the base mIoU from \num{E6/siglip2/ensemble/mIoU_base} to \num{E6ft/siglip2/ensemble/mIoU_base} for SigLIP2 and from \num{E6/cradiov4/ensemble/mIoU_base} to \num{E6ft/cradiov4/ensemble/mIoU_base} for C-RADIOv4, but motorcycle falls to \num{E6ft/siglip2/ensemble/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble/IoU/motorcycle} IoU (\cref{tab:ft}). Two effects add up. First, the fine-tuned models find fewer hidden objects: the share of images with a motorcycle mask drops to \num{masks/E8/siglip2/motorcycle/found}\% and \num{masks/E8/cradiov4/motorcycle/found}\%. Second, the features move away from the text: pooling the original features inside the same masks recovers part of the loss, with \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} IoU. The frozen encoder is therefore the better choice for C-RADIOv4 when new classes matter. For SigLIP2 the evidence is mixed, because fine-tuning raises train from \num{E6/siglip2/ensemble/IoU/train} to \num{E6ft/siglip2/ensemble/IoU/train} IoU; validation has only \ds{val/class/train/objects} trains, so this gain may not hold with more seeds.
+
+We fine-tune with a layer-wise learning-rate decay of 0.8~\cite{beit,eomt} and the same 20{,}000 steps, which costs about two and a half times the compute of a frozen run (\cref{sec:compute}). All runs use a batch size of 16, but the frozen runs accumulate it from two halves while the fine-tuned runs process it at once. Batch normalization and the loss averages therefore see 16 images instead of 8, and we have not measured the effect of this difference.
+
+\paragraph{Text encoders.} Both text encoders stay frozen in all runs. SigLIP2 uses its own text encoder. C-RADIOv4 has none. Its \texttt{siglip2-g} adaptor maps image patches into the text space of SigLIP2-g, so we use the text encoder of SigLIP2-g. The two text encoders have \num{params/siglip2/text} and \num{params/cradiov4/text} million parameters. They run once per class list, not once per image (see the appendix for a full parameter breakdown).
+
+\paragraph{Hard hidden classes.} The frozen features already showed that two of the four hidden classes are hard. Zero-shot, terrain scores below 1 IoU and train below 5 for both encoders. Terrain is an unusual word for grass and soil. We keep it because it tests how much the choice of word matters.
 
 \paragraph{Two extra words.} We also test two words that have no label in Cityscapes: trash can and Mercedes-Benz logo. The logo is the star on the hood of the recording car. Both lie in regions that are ignored during training. We label the trash cans in the validation set by hand. The star sits in the same place in every image of a city, so it is only a showcase. \todo{run E12}
-
-\todo{Results of E5 to E8.}
