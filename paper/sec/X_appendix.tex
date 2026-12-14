@@ -92,6 +92,35 @@ Full fine-tuning & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_ima
 \end{table}
 \cref{tab:flops} compares the training compute of the three setups, counted for the forward and backward pass on one batch of training images. The two encoders differ by less than 1\%, so neither of them receives a larger budget. The linear probe is by far the cheapest setup, because the encoder processes every training image only once and the linear layer is then trained on the stored features, which adds less than 0.1 PFLOPs. With a frozen encoder, the adapter and the head are trained on augmented images, so the features cannot be stored and the forward pass of the encoder accounts for most of the cost. Full fine-tuning adds the backward pass through the encoder. The frozen and the fine-tuned runs are therefore matched in training steps but not in compute. The counts leave out validation, the optimizer step, and small operations such as normalization layers and point sampling, and they are measured with the closed-vocabulary classifier.
 
+\section{Choice of the Text-Aligned Features}
+\label{sec:routes}
+% Numbers copied from D13 in docs/DECISIONS.md: this test has no file in results/.
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Patch features match text only through a head made for text-aligned image vectors.} Zero-shot mIoU (\%) over 19 classes on 300 training images for every option we tried. Bold: the option we use in all experiments.}
+\label{tab:routes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Encoder & Patch features compared with text & mIoU \\
+\midrule
+\multirow{2}{*}{SigLIP2} & raw patch tokens & 1.2 \\
+ & \textbf{attention-pooling head, per patch} & \textbf{18.5} \\
+\midrule
+\multirow{3}{*}{C-RADIOv4} & spatial head & 0.9 \\
+ & spatial head + pooling head of SigLIP2-g & 26.8 \\
+ & \textbf{summary head, per patch} & \textbf{37.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Zero-shot segmentation and mask pooling compare patch features with text embeddings, which requires both to lie in the same space. \cref{tab:routes} lists all options we considered for reaching this space with layers that the encoders already provide. We compared them by their zero-shot mIoU on 300 labelled training images and did not use the validation set.
+
+\paragraph{SigLIP2.} During pretraining, SigLIP2 compares only one vector per image with text. Its attention-pooling head computes this vector as a weighted average over all patches, followed by a small network. The patch tokens themselves are never compared with text, and using them directly fails. We therefore apply the head to each patch alone. With a single patch there is nothing to average, so the head acts as a learned mapping from that patch into the text space.
+
+\paragraph{C-RADIOv4.} C-RADIOv4 learns to reproduce its teachers, and its \texttt{siglip2-g} adaptor provides two outputs for the SigLIP2-g teacher. The spatial head reproduces the patch tokens of the teacher. These precede the teacher's own pooling head, so they do not match text either. Passing them through that pooling head, again patch by patch, gives a working option. The summary head reproduces the image vector of the teacher, which does match text. Applying it to each patch works best.
+
+\paragraph{Effect on the comparison.} Two options work for C-RADIOv4 and only one for SigLIP2, so choosing the better one slightly favors C-RADIOv4. The ranking does not depend on this choice, because C-RADIOv4 also leads with its weaker option. We fixed the prompt on the same images: ``a photo of a \{class\}.'' gives 37.0 mIoU for C-RADIOv4 against 30.9 with the class name alone, and 18.5 against 18.6 for SigLIP2. None of these heads was trained on single patches, so a low zero-shot score can also reflect this reuse and does not show that the features lack the information.
+
 \section{More on Frozen Features}
 \input{figs/e1_per_class}
 \input{figs/e1_spatial}
@@ -107,12 +136,39 @@ Full fine-tuning & \num{flops/siglip2/images/joint} & \num{flops/siglip2/per_ima
 \section{Joint Training Runs}
 \label{sec:jointruns}
 \def\run{\jointrun}\def\runname{Joint training}
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Boxes from scratch hurt segmentation mainly early, but detection after both schedules.} Single-task and joint training with both box heads, after 2{,}400 and 20{,}000 steps. Closed vocabulary, frozen encoders, one seed.}
+\label{tab:boxhead}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{mIoU, by steps} & \multicolumn{2}{c}{AP, by steps} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Tasks & Boxes & 2{,}400 & 20{,}000 & 2{,}400 & 20{,}000 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{SigLIP2}} \\
+Segmentation only & -- & \num{old/seg/siglip2/mIoU} & \num{E2/siglip2/mIoU} & -- & -- \\
+Detection only & from scratch & -- & -- & \num{old/det/siglip2/AP} & not run \\
+ & from mask & -- & -- & \num{new/det/siglip2/AP} & \num{E3/siglip2/AP} \\
+Joint & from scratch & \num{old/joint/siglip2/mIoU} & \num{E14/siglip2/mIoU} & \num{old/joint/siglip2/AP} & \num{E14/siglip2/AP} \\
+ & from mask & \num{new/joint/siglip2/mIoU} & \num{E4/siglip2/mIoU} & \num{new/joint/siglip2/AP} & \num{E4/siglip2/AP} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{C-RADIOv4}} \\
+Segmentation only & -- & \num{old/seg/cradiov4/mIoU} & \num{E2/cradiov4/mIoU} & -- & -- \\
+Detection only & from scratch & -- & -- & \num{old/det/cradiov4/AP} & not run \\
+ & from mask & -- & -- & \num{new/det/cradiov4/AP} & \num{E3/cradiov4/AP} \\
+Joint & from scratch & \num{old/joint/cradiov4/mIoU} & \num{E14/cradiov4/mIoU} & \num{old/joint/cradiov4/AP} & \num{E14/cradiov4/AP} \\
+ & from mask & \num{new/joint/cradiov4/mIoU} & \num{E4/cradiov4/mIoU} & \num{new/joint/cradiov4/AP} & \num{E4/cradiov4/AP} \\
+\bottomrule
+\end{tabular}
+\end{table}
 \input{figs/joint_change}
 \input{figs/run_curves}
 \input{figs/run_classes}
 \input{figs/run_qual}
 \input{figs/run_conflict}
-\cref{fig:joint_change} shows how joint training with boxes from scratch changes each class, after a short and a long schedule. \cref{fig:\jointrun_curves} shows the losses and scores during training. Both scores level off towards the end, as the learning rate decays to zero. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, most people get their own box, but some boxes still take in two people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
+\cref{tab:boxhead} compares both box heads and all tasks after a short and a long schedule. \cref{fig:joint_change} shows how joint training with boxes from scratch changes each class, after a short and a long schedule. \cref{fig:\jointrun_curves} shows the losses and scores during training. Both scores level off towards the end, as the learning rate decays to zero. \cref{fig:\jointrun_classes} breaks the scores down by class. \cref{fig:\jointrun_qual} shows boxes and segmentation masks on two validation images. The masks look clean. Boxes fit single cars well. In crowds, most people get their own box, but some boxes still take in two people, and some objects get several boxes. \cref{fig:\jointrun_conflict} shows the gradient cosines.
 
 \section{Overfit Test}
 \label{sec:overfit}

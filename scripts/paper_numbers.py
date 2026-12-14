@@ -46,7 +46,7 @@ def collect(folder):
                 schedules.add((steps, round(steps * config["micro_batch"] * config["accumulate"] / 2975)))
             for k, v in flatten(data):
                 values[f"{prefix}/{who}{k}"].append(v)
-    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops")):
+    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops"), ("joint_progress", "progress")):
         for k, v in flatten(json.loads((Path(folder) / f"{file}.json").read_text())):
             values[f"{prefix}{k}"].append(v)
     for f in sorted(Path(folder).glob("novel_masks_*_s0.json")):
@@ -73,6 +73,7 @@ def derive(values):
         if "/siglip2/" in k and other in avg:
             out[k.replace("/siglip2/", "/gain/", 1)] = f"{avg[other] - v:+.1f}".replace("-", "$-$")
     signed = lambda x: "0.0" if abs(x) < .05 else f"{x:+.1f}".replace("-", "$-$")
+    out |= {k: signed(v) for k, v in avg.items() if k.startswith("progress/")}
     for seg, det, joint, name in (("E2", "E3", "E4", ""), ("old/seg", "old/det", "old/joint", "old/"), ("new/seg", "new/det", "new/joint", "new/"),
                                    ("E2", "-", "E14", "scratch/")):  # no detection-only run with the old box head at 20,000 steps
         for k, v in avg.items():

@@ -161,6 +161,7 @@ Why things are the way they are. Add an entry before changing any protocol rule.
 - **Limit:** E4, E5 and P8 use 8 x 2. With 16 x 1, batch normalization and the loss averages see 16 images instead of 8. Effect not measured; say so next to the frozen vs. fine-tuned table.
 - **GPUs 0 and 1** are used for the two `E8closed` runs only (SigLIP2 on 0, C-RADIOv4 on 1), as approved exceptions to the rule in CLAUDE.md.
 - **Short run P8** (C-RADIOv4, closed vocabulary, 2,400 steps, 8 x 2, val, seed 0) against `P4box`: mIoU 75.6 to 78.7, AP 16.2 to 20.6. It matches E4's mIoU (78.5) but not its AP (31.1). Short runs can mislead (D21), so the 20,000-step runs decide.
+- **Closed vocabulary, 20,000 steps** (val, seed 0, E4 against `E8closed`), mIoU / AP: SigLIP2 74.3 / 27.3 to 78.6 / 29.3, C-RADIOv4 78.5 / 31.1 to 80.9 / 32.2. Frozen C-RADIOv4 matches fine-tuned SigLIP2.
 - **Compute** (`scripts/count_flops.py`): probe 6.6, frozen 969, fine-tuned 2,474 PFLOPs per run. Frozen and fine-tuned runs have equal steps, not equal compute.
 
 ## D23 — Mask pooling (E6): settings and first open-vocabulary results (2026-12-14)

@@ -23,22 +23,24 @@ SigLIP2 (g-text) & +pool & \res & \res & \res & \res & \res & \res \\
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{\textbf{Fine-tuning helps the base classes and hurts motorcycle.} Open vocabulary with mask pooling, one seed. \emph{Original $F$}: the fine-tuned model predicts the masks, but the pooled features come from the encoder before fine-tuning.}
+\caption{\textbf{Fine-tuning helps the classes seen in training and hurts motorcycle.} One seed. \emph{Closed}: all 19 classes are seen in training. \emph{Open}: four novel classes are hidden, and mask pooling is used. \emph{Orig.\ $F$}: the fine-tuned model predicts the masks, but the pooled features come from the encoder before fine-tuning.}
 \label{tab:ft}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
- & & \multicolumn{3}{c}{mIoU} & \multicolumn{2}{c}{AP} \\
-\cmidrule(lr){3-5}\cmidrule(l){6-7}
-Encoder & Regime & base & novel & motorc. & base & novel \\
+ & \multicolumn{2}{c}{Closed} & \multicolumn{3}{c}{Open, mIoU} & \multicolumn{2}{c}{Open, AP} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Regime & mIoU & AP & base & novel & motorc. & base & novel \\
 \midrule
-\multirow{3}{*}{SigLIP2} & frozen & \num{E6/siglip2/ensemble/mIoU_base} & \num{E6/siglip2/ensemble/mIoU_novel} & \num{E6/siglip2/ensemble/IoU/motorcycle} & \num{E6/siglip2/ensemble/AP_base} & \num{E6/siglip2/ensemble/AP_novel} \\
- & full FT & \num{E6ft/siglip2/ensemble/mIoU_base} & \num{E6ft/siglip2/ensemble/mIoU_novel} & \num{E6ft/siglip2/ensemble/IoU/motorcycle} & \num{E6ft/siglip2/ensemble/AP_base} & \num{E6ft/siglip2/ensemble/AP_novel} \\
- & full FT, original $F$ & \num{E6ft/siglip2/ensemble_original/mIoU_base} & \num{E6ft/siglip2/ensemble_original/mIoU_novel} & \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} & \num{E6ft/siglip2/ensemble_original/AP_base} & \num{E6ft/siglip2/ensemble_original/AP_novel} \\
+\multicolumn{8}{@{}l}{\emph{SigLIP2}} \\
+frozen & \num{E4/siglip2/mIoU} & \num{E4/siglip2/AP} & \num{E6/siglip2/ensemble/mIoU_base} & \num{E6/siglip2/ensemble/mIoU_novel} & \num{E6/siglip2/ensemble/IoU/motorcycle} & \num{E6/siglip2/ensemble/AP_base} & \num{E6/siglip2/ensemble/AP_novel} \\
+full FT & \num{E8closed/siglip2/mIoU} & \num{E8closed/siglip2/AP} & \num{E6ft/siglip2/ensemble/mIoU_base} & \num{E6ft/siglip2/ensemble/mIoU_novel} & \num{E6ft/siglip2/ensemble/IoU/motorcycle} & \num{E6ft/siglip2/ensemble/AP_base} & \num{E6ft/siglip2/ensemble/AP_novel} \\
+full FT, orig.\ $F$ & -- & -- & \num{E6ft/siglip2/ensemble_original/mIoU_base} & \num{E6ft/siglip2/ensemble_original/mIoU_novel} & \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} & \num{E6ft/siglip2/ensemble_original/AP_base} & \num{E6ft/siglip2/ensemble_original/AP_novel} \\
 \midrule
-\multirow{3}{*}{C-RADIOv4} & frozen & \num{E6/cradiov4/ensemble/mIoU_base} & \num{E6/cradiov4/ensemble/mIoU_novel} & \num{E6/cradiov4/ensemble/IoU/motorcycle} & \num{E6/cradiov4/ensemble/AP_base} & \num{E6/cradiov4/ensemble/AP_novel} \\
- & full FT & \num{E6ft/cradiov4/ensemble/mIoU_base} & \num{E6ft/cradiov4/ensemble/mIoU_novel} & \num{E6ft/cradiov4/ensemble/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble/AP_base} & \num{E6ft/cradiov4/ensemble/AP_novel} \\
- & full FT, original $F$ & \num{E6ft/cradiov4/ensemble_original/mIoU_base} & \num{E6ft/cradiov4/ensemble_original/mIoU_novel} & \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble_original/AP_base} & \num{E6ft/cradiov4/ensemble_original/AP_novel} \\
+\multicolumn{8}{@{}l}{\emph{C-RADIOv4}} \\
+frozen & \num{E4/cradiov4/mIoU} & \num{E4/cradiov4/AP} & \num{E6/cradiov4/ensemble/mIoU_base} & \num{E6/cradiov4/ensemble/mIoU_novel} & \num{E6/cradiov4/ensemble/IoU/motorcycle} & \num{E6/cradiov4/ensemble/AP_base} & \num{E6/cradiov4/ensemble/AP_novel} \\
+full FT & \num{E8closed/cradiov4/mIoU} & \num{E8closed/cradiov4/AP} & \num{E6ft/cradiov4/ensemble/mIoU_base} & \num{E6ft/cradiov4/ensemble/mIoU_novel} & \num{E6ft/cradiov4/ensemble/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble/AP_base} & \num{E6ft/cradiov4/ensemble/AP_novel} \\
+full FT, orig.\ $F$ & -- & -- & \num{E6ft/cradiov4/ensemble_original/mIoU_base} & \num{E6ft/cradiov4/ensemble_original/mIoU_novel} & \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} & \num{E6ft/cradiov4/ensemble_original/AP_base} & \num{E6ft/cradiov4/ensemble_original/AP_novel} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -51,7 +53,9 @@ With a frozen encoder, C-RADIOv4 is better at recognizing hidden classes, but ne
 The query classifier alone gives zero IoU on every hidden class. For motorcycle and train, the masks are often there but the name is wrong. Among validation images with at least 2{,}000 pixels of motorcycle, one query covers the region with an IoU above 0.5 in \num{masks/E5/siglip2/motorcycle/found}\% (SigLIP2) and \num{masks/E5/cradiov4/motorcycle/found}\% (C-RADIOv4) of the cases, and for train in \num{masks/E5/siglip2/train/found}\% for both. The classifier then prefers a related class that it has seen: \num{masks/E5/siglip2/motorcycle/pixels/bicycle}\% and \num{masks/E5/cradiov4/motorcycle/pixels/bicycle}\% of these motorcycle pixels become bicycle, and \num{masks/E5/siglip2/train/pixels/bus}\% and \num{masks/E5/cradiov4/train/pixels/bus}\% of the train pixels become bus. Mask pooling corrects the name of most motorcycles without lowering the base mIoU. It cannot help where the mask is missing: no query covers the traffic lights of an image, and terrain is covered in fewer than one in ten images.
 
 \paragraph{Fine-tuning.}
-Training the encoder as well raises the base mIoU from \num{E6/siglip2/ensemble/mIoU_base} to \num{E6ft/siglip2/ensemble/mIoU_base} for SigLIP2 and from \num{E6/cradiov4/ensemble/mIoU_base} to \num{E6ft/cradiov4/ensemble/mIoU_base} for C-RADIOv4, but motorcycle falls to \num{E6ft/siglip2/ensemble/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble/IoU/motorcycle} IoU (\cref{tab:ft}). Two effects add up. First, the fine-tuned models find fewer hidden objects: the share of images with a motorcycle mask drops to \num{masks/E8/siglip2/motorcycle/found}\% and \num{masks/E8/cradiov4/motorcycle/found}\%. Second, the features move away from the text: pooling the original features inside the same masks recovers part of the loss, with \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} IoU. The frozen encoder is therefore the better choice for C-RADIOv4 when new classes matter. For SigLIP2 the evidence is mixed, because fine-tuning raises train from \num{E6/siglip2/ensemble/IoU/train} to \num{E6ft/siglip2/ensemble/IoU/train} IoU; validation has only \ds{val/class/train/objects} trains, so this gain may not hold with more seeds.
+When all classes are seen in training, fine-tuning the encoder raises mIoU from \num{E4/siglip2/mIoU} to \num{E8closed/siglip2/mIoU} and AP from \num{E4/siglip2/AP} to \num{E8closed/siglip2/AP} for SigLIP2, and from \num{E4/cradiov4/mIoU} to \num{E8closed/cradiov4/mIoU} and from \num{E4/cradiov4/AP} to \num{E8closed/cradiov4/AP} for C-RADIOv4 (\cref{tab:ft}). SigLIP2 gains more, so the lead of C-RADIOv4 shrinks from \num{E4/gain/mIoU} to \num{E8closed/gain/mIoU} mIoU but does not disappear. The frozen C-RADIOv4 already matches the fine-tuned SigLIP2 in mIoU and exceeds it in AP, at less than half of the training compute.
+
+In the open-vocabulary runs, fine-tuning also raises the base mIoU from \num{E6/siglip2/ensemble/mIoU_base} to \num{E6ft/siglip2/ensemble/mIoU_base} for SigLIP2 and from \num{E6/cradiov4/ensemble/mIoU_base} to \num{E6ft/cradiov4/ensemble/mIoU_base} for C-RADIOv4, but motorcycle falls to \num{E6ft/siglip2/ensemble/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble/IoU/motorcycle} IoU. Two effects add up. First, the fine-tuned models find fewer hidden objects: the share of images with a motorcycle mask drops to \num{masks/E8/siglip2/motorcycle/found}\% and \num{masks/E8/cradiov4/motorcycle/found}\%. Second, the features move away from the text: pooling the original features inside the same masks recovers part of the loss, with \num{E6ft/siglip2/ensemble_original/IoU/motorcycle} and \num{E6ft/cradiov4/ensemble_original/IoU/motorcycle} IoU. The frozen encoder is therefore the better choice for C-RADIOv4 when new classes matter. For SigLIP2 the evidence is mixed, because fine-tuning raises train from \num{E6/siglip2/ensemble/IoU/train} to \num{E6ft/siglip2/ensemble/IoU/train} IoU; validation has only \ds{val/class/train/objects} trains, so this gain may not hold with more seeds.
 
 We fine-tune with a layer-wise learning-rate decay of 0.8~\cite{beit,eomt} and the same 20{,}000 steps, which costs about two and a half times the compute of a frozen run (\cref{sec:compute}). All runs use a batch size of 16, but the frozen runs accumulate it from two halves while the fine-tuned runs process it at once. Batch normalization and the loss averages therefore see 16 images instead of 8, and we have not measured the effect of this difference.
 

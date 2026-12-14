@@ -1,0 +1,24 @@
+\begin{figure}[t]
+\centering
+\newcommand{\progress}[1]{%
+  \draw[gray, line width=.9pt] (axis cs:0,0) -- (axis cs:20.8,0);
+  \foreach \e/\c in {siglip2/siglip, cradiov4/radio} {\edef\plots{%
+    \noexpand\addplot[\c, dots, dashed, mark options={solid, fill=white}, forget plot] table[x expr=\noexpand\thisrow{step}/1000, y=#1scratch] {data/joint-progress-\e.dat};
+    \noexpand\addplot[\c, dots, forget plot] table[x expr=\noexpand\thisrow{step}/1000, y=#1mask] {data/joint-progress-\e.dat};}\plots}}
+\begin{tikzpicture}
+\pgfplotsset{progress/.style={paper, width=.56\columnwidth, height=4.6cm, xmin=0, xmax=20.8, xtick={5,10,15,20}, title style={font=\small}}}
+\begin{axis}[name=left, progress, title={Segmentation (mIoU)}, ylabel={Joint $-$ single task}, ylabel style={yshift=-6pt}, ymin=-12.8, ymax=3, ytick={-10,-5,0}, legend to name=progresslegend]
+\addlegendimage{siglip}\addlegendentry{SigLIP2}
+\addlegendimage{radio}\addlegendentry{C-RADIOv4}
+\addlegendimage{black!70, line width=.9pt, dots}\addlegendentry{from mask}
+\addlegendimage{black!70, line width=.9pt, dots, dashed, mark options={solid, fill=white}}\addlegendentry{from scratch}
+\progress{mIoU}
+\end{axis}
+\begin{axis}[at={($(left.south east)+(8pt,0)$)}, progress, title={Detection (AP)}, ymin=-12.8, ymax=3, ytick={-10,-5,0}, yticklabels={}]
+\progress{AP}
+\end{axis}
+\node[font=\small] at ($(left.south east)+(4pt,-.85cm)$) {Training steps (thousands)};
+\end{tikzpicture}\showlegend{progresslegend}
+\caption{\textbf{The box head decides how well segmentation learns early in training; later, mainly detection depends on it.} Joint training minus single-task training at the same step, for boxes predicted from scratch and boxes that start from the mask. The detection-only reference starts boxes from the mask. One seed.}
+\label{fig:joint_progress}
+\end{figure}

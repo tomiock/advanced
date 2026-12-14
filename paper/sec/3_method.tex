@@ -2,32 +2,45 @@
 \cref{fig:architecture} summarizes the architecture; only the frozen vision encoder varies between runs.
 
 \paragraph{Frozen encoders and adapter.}
-We compare SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both take a $512{\times}1024$ input with patch size 16, output $32{\times}64$ tokens of 1{,}152 channels, and remain frozen. A simple feature pyramid~\cite{vitdet} converts these stride-16 tokens into strides 4, 8, 16 and 32 without adding a convolutional spatial branch. A channel-wise BatchNorm precedes the pyramid for both encoders; without it, the single C-RADIOv4 channel that holds \an{energy_top1/cradiov4}\% of the feature energy could dominate the first layer.
+We compare SigLIP2-SO400M/16~\cite{siglip2} and C-RADIOv4-SO400M/16~\cite{cradiov4}. Both take a $512{\times}1024$ input with patch size 16, output $32{\times}64$ tokens of 1{,}152 channels, and remain frozen unless said otherwise. To handle different size instances, a simple feature pyramid~\cite{vitdet} converts these stride-16 tokens into strides 4, 8, 16 and 32, resulting in feature maps of size $128{\times}256$, $64{\times}128$, $32{\times}64$ and $16{\times}32$ respectively. A channel-wise BatchNorm precedes the pyramid for both encoders; without it, the single C-RADIOv4 channel that holds \an{energy_top1/cradiov4}\% of the feature energy could dominate the first layer.
+
+\paragraph{Reading the frozen features: linear probe and zero-shot.}
+Before training the head, we measure what the frozen features contain with two tests that differ in how they know a class. The \emph{linear probe} learns the classes from labels. It applies a channel-wise BatchNorm and one linear layer, $W_p$, to the raw feature $x_i$ of each patch $i$ and trains only these two layers on the labelled training images:
+\begin{equation}
+s_{lp}(c\mid i) = \left(W_p\,\mathrm{BN}(x_i)\right)_c.
+\end{equation}
+It shows whether the classes are linearly separable in the features. \emph{Zero-shot} segmentation knows a class only by its name and trains nothing. We encode the prompt ``a photo of a \{class\}.'' for each of the 19 classes with the frozen text encoder and compare the resulting embedding $t_c$ with the text-aligned feature $F_i$ of each patch:
+\begin{equation}
+s_{zs}(c\mid i) = \cos(F_i, t_c).
+\end{equation}
+It shows whether the patches match the words. In both tests, each pixel in the corresponding batch takes the class with the highest score.
+
+Raw patch tokens are not aligned with text, because pretraining compares only one vector per image with text, never the individual patches. Therefore, $F$ needs one more frozen layer per encoder. For SigLIP2, we apply its attention-pooling head to each patch alone; for C-RADIOv4, we apply the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 labelled training images. \cref{sec:routes} lists all options and their scores.
 
 \paragraph{Unified segmentation and detection head.}
-We use a Mask2Former decoder~\cite{mask2former} with 100 queries, where one shared query set serves both tasks: each query $q$ predicts a class, a mask $M_q$ and a box $b_q$. Queries are matched to targets with the cost
+We use a Mask2Former decoder~\cite{mask2former} with 100 queries, where one shared query set serves both tasks: each query $q$ predicts a class, a mask $M_q$ and a box $b_q$. We keep its default pixel decoder and nine decoder layers, in which each query attends only to the image region inside its current mask, and add the box prediction to every query. The adapter and the head are trained from scratch with random initialization, so only the encoders bring pretrained weights. Queries are matched to targets with the cost
 \begin{equation}
 \begin{split}
 \mathcal{C} = {}& \lambda_{cls}\mathcal{C}_{cls} + \lambda_{mask}\mathcal{C}_{bce}+\lambda_{dice}\mathcal{C}_{dice} \\
 & + \lambda_{box}\mathcal{C}_{L1}+\lambda_{giou}\mathcal{C}_{giou},
 \end{split}
 \end{equation}
-with weights 2, 5, 5, 5 and 2; box terms apply only to \emph{things} (\cref{sec:setup}). Following residual box refinement~\cite{deformabledetr}, each box starts from the bounding box around the query's own mask and adds a learned MLP correction in logit space:
+with weights 2, 5, 5, 5 and 2; box terms apply only to \emph{things} (\cref{sec:setup}). Following iterative bounding box refinement~\cite{deformabledetr}, each box is predicted as a learned MLP correction in logit space. The correction starts from the bounding box around the query's own mask, similar to the mask-enhanced box initialization of Mask DINO~\cite{maskdino}:
 \begin{equation}
 b_q = \sigma\!\left(\sigma^{-1}(\mathrm{box}(M_q)) + \mathrm{MLP}(e_q)\right).
 \end{equation}
 $\mathrm{box}(M_q)$ trims 1\% of the mask mass on each side so stray pixels cannot stretch the box, and gradients do not flow from the box back into the mask. \cref{sec:joint} compares this with predicting boxes from scratch.
 
-\paragraph{Open-vocabulary classifiers and text-aligned features.}
+\paragraph{Open-vocabulary classifiers.}
 In open-vocabulary runs, the linear class head is replaced by cosine similarity between projected query embeddings and frozen class text embeddings $t_c$~\cite{xdecoder}:
 \begin{equation}
 p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau\right).
 \end{equation}
-We also evaluate a training-free classifier~\cite{fcclip} that averages frozen text-aligned encoder features $F$ inside each predicted mask $M_q$:
+We also evaluate a training-free classifier~\cite{fcclip} that averages the text-aligned features $F$ from above inside each predicted mask $M_q$:
 \begin{equation}
 p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right).
 \end{equation}
-Because raw patch tokens are not directly text-aligned, we obtain $F$ by applying SigLIP2's attention-pooling head to each patch alone, and for C-RADIOv4 by applying the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 training images (comparing two working routes for C-RADIOv4 and one for SigLIP2; C-RADIOv4 leads under either). Each patch counts by the share of it that the mask covers, so that small masks are not lost, and we set $1/\tau$ to 100. We combine both classifiers with the geometric mean of FC-CLIP and its published weights for the pooled one, 0.4 for classes seen in training and 0.8 for hidden classes, without tuning them.
+Each patch counts by the share of it that the mask covers, so that small masks are not lost, and we set $1/\tau$ to 100. We combine both classifiers with the geometric mean of FC-CLIP and its published weights for the pooled one, 0.4 for classes seen in training and 0.8 for hidden classes, without tuning them.
 
 \paragraph{Multi-task evaluation.}
 To measure multi-task transfer, we train each task alone with the same head and compute~\cite{mtlsurvey}
