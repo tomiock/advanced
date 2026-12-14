@@ -49,6 +49,10 @@ def collect(folder):
     for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops")):
         for k, v in flatten(json.loads((Path(folder) / f"{file}.json").read_text())):
             values[f"{prefix}{k}"].append(v)
+    for f in sorted(Path(folder).glob("novel_masks_*_s0.json")):
+        run, who = f.stem.removeprefix("novel_masks_").split("_")[:2]
+        for k, v in flatten(json.loads(f.read_text())):
+            values[f"masks/{run}/{who}{k}"].append(v)
     (steps, epochs), = schedules  # fails if the runs do not share one schedule
     values["schedule/steps"], values["schedule/epochs"] = [steps], [epochs]
     return values

@@ -10,10 +10,10 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E2 | [x] seed 0 | Closed-vocab **segmentation only** | encoder | 6 | Δ_MT reference |
 | E3 | [x] seed 0 | Closed-vocab **detection only** (thing targets only, mask loss kept, D11) | encoder | 6 | Δ_MT reference |
 | E4 | [x] seed 0 | Closed-vocab **multi-task** (seg + det); log task gradients | encoder | 6 | Table 1, Δ_MT, Fig. 2 |
-| E5 | [ ] running, seed 0 | Open-vocab multi-task, query-embedding classifier, train on base classes | encoder | 6 | Table 2 |
-| E6 | [ ] | + FC-CLIP mask pooling (training-free, evaluate E5 checkpoints) | classifier | 0 | Table 2 |
+| E5 | [x] seed 0 | Open-vocab multi-task, query-embedding classifier, train on base classes | encoder | 6 | Table 2 |
+| E6 | [x] seed 0 (D23), also on E8 | + FC-CLIP mask pooling (training-free, evaluate E5 checkpoints) | classifier | 0 | Table 2 |
 | E7 | [ ] | Text-encoder control: SigLIP2-SO400M + SigLIP2-g text + learned projection | text tower | 3 | Table 2 |
-| E8 | [ ] running, seed 0 (D22) | Full fine-tuning (layer-wise LR decay), multi-task: open-vocab (`E8`, against E5) and closed-vocab (`E8closed`, against E4) | regime | 4 (1 seed) | Table 3 |
+| E8 | [ ] seed 0 done except `E8closed_siglip2` (D22, D23) | Full fine-tuning (layer-wise LR decay), multi-task: open-vocab (`E8`, against E5) and closed-vocab (`E8closed`, against E4) | regime | 4 (1 seed) | Table 3 |
 | E9 | [ ] | Resolution sweep: both encoders at 384×768 and 768×1536 (512×1024 reused from E4) | input size | 4 (1 seed) | Fig. 3 |
 | E10 | [ ] | Adapter ablation: ViT-Adapter instead of simple feature pyramid | adapter | 2 (1 seed) | Table S2 |
 | E12 | [ ] | Two extra words on E5/E6 checkpoints: **trash can** (measured) and **Mercedes-Benz logo** (showcase), D17 | words at test time | 0 | Table 2, figure |

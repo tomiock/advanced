@@ -126,6 +126,15 @@ def miou(conf):
             "IoU": dict(zip(CLASSES, iou.tolist()))}
 
 
+def base_novel(metrics):
+    """Means over the classes seen in training and the hidden ones, and their harmonic mean H, for mIoU and AP."""
+    out = {}
+    for name, per_class in (("mIoU", metrics["IoU"]), ("AP", metrics["AP_class"])):
+        base, novel = (np.mean([v for c, v in per_class.items() if (c in NOVEL) == n]).item() for n in (False, True))
+        out |= {f"{name}_base": base, f"{name}_novel": novel, f"{name}_H": 2 * base * novel / max(base + novel, 1e-9)}
+    return out
+
+
 def update_confusion(conf, pred, label):
     keep = label != IGNORE
     conf += torch.bincount(label[keep] * 19 + pred[keep], minlength=361).view(19, 19)

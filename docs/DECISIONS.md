@@ -159,6 +159,22 @@ Why things are the way they are. Add an entry before changing any protocol rule.
 - **Learning rate:** layer-wise decay 0.8 (last block 8e-5, head 1e-4), as EoMT on Cityscapes (arXiv 2503.19108); the method follows BEiT. The encoder's rate rises linearly over the first 500 steps, because the head starts from random weights. EoMT instead keeps the encoder frozen for its first 500 steps.
 - **Micro-batch 16 x 1 on the 96 GB cards**, global batch 16 as everywhere else. C-RADIOv4 fine-tuning runs out of memory on a 48 GB L40S even with micro-batch 8. With 16 it peaks at 92 GiB during start-up and then needs about 77 GiB. Not faster than 8 x 2 (1.25 s per step).
 - **Limit:** E4, E5 and P8 use 8 x 2. With 16 x 1, batch normalization and the loss averages see 16 images instead of 8. Effect not measured; say so next to the frozen vs. fine-tuned table.
-- **GPU 1** is used for `E8closed_cradiov4_s0` only, as an approved exception to the rule in CLAUDE.md.
+- **GPUs 0 and 1** are used for the two `E8closed` runs only (SigLIP2 on 0, C-RADIOv4 on 1), as approved exceptions to the rule in CLAUDE.md.
 - **Short run P8** (C-RADIOv4, closed vocabulary, 2,400 steps, 8 x 2, val, seed 0) against `P4box`: mIoU 75.6 to 78.7, AP 16.2 to 20.6. It matches E4's mIoU (78.5) but not its AP (31.1). Short runs can mislead (D21), so the 20,000-step runs decide.
 - **Compute** (`scripts/count_flops.py`): probe 6.6, frozen 969, fine-tuned 2,474 PFLOPs per run. Frozen and fine-tuned runs have equal steps, not equal compute.
+
+## D23 — Mask pooling (E6): settings and first open-vocabulary results (2026-12-14)
+- **Settings:** FC-CLIP's geometric ensemble with its published weights (pooled classifier: 0.4 for trained, 0.8 for hidden classes), logit scale 100, not tuned on val. Same for both encoders.
+- **Change from FC-CLIP:** a patch counts by the share of it that the mask covers, not all or nothing, so that masks smaller than a patch are not lost.
+- `scripts/e6_mask_pooling.py` scores E5 (`results/E6_*`) and E8 checkpoints (`results/E6ft_*`). `scripts/novel_masks.py` measures whether hidden classes are found at all.
+
+| Val, seed 0, query + pooling | base mIoU | novel mIoU | motorcycle IoU | base AP | novel AP |
+|---|---|---|---|---|---|
+| SigLIP2 frozen | 76.1 | 12.0 | 47.1 | 30.8 | 3.6 |
+| C-RADIOv4 frozen | 79.7 | 16.2 | 60.1 | 34.6 | 7.1 |
+| SigLIP2 fine-tuned | 79.3 | 10.8 | 8.7 | 30.3 | 1.5 |
+| C-RADIOv4 fine-tuned | 81.3 | 2.4 | 7.8 | 33.2 | 0.9 |
+
+- The query classifier alone gives 0.0 IoU on all hidden classes in all four runs: motorcycle is called bicycle, train is called bus. Checked that this is not a bug.
+- Traffic light and terrain have almost no masks, so pooling cannot recover them. "Found" asks for one query that covers all objects of the class in an image, which is strict for traffic lights.
+- **Fine-tuning costs open vocabulary in two ways:** fewer hidden objects get a mask (motorcycle 57% to 39%, 63% to 37% of images), and the features drift from the text (original features in the same masks: 20.5 and 28.1 IoU). Exception: train rises to 34.6 IoU for SigLIP2 (23 objects in val, do not rely on it).

@@ -31,6 +31,29 @@ class TextClassifier(nn.Module):
         return logits
 
 
+def pool_classify(features, mask_logits, text, scale=100.0):
+    """FC-CLIP's training-free classifier: softmax over cos(mean text-aligned feature inside the mask, t_c) * scale.
+
+    features: B×D×h×w, mask_logits: B×Q×H×W, text: K×D, normalized. Returns B×Q×K. Each patch counts by the share of it
+    that the mask covers, so that masks smaller than a patch are not lost (FC-CLIP: all or nothing per patch).
+    """
+    share = F.interpolate((mask_logits > 0).float(), size=features.shape[-2:], mode="area")
+    pooled = torch.einsum("bqhw,bdhw->bqd", share, features.float())
+    return (scale * F.normalize(pooled, dim=-1) @ text.T.float()).softmax(-1)
+
+
+def ensemble(query, pooled, hidden, alpha=0.4, beta=0.8):
+    """Geometric mean of two classifiers (FC-CLIP, eq. 7). alpha, beta: weight of `pooled` for trained and hidden classes.
+
+    query: ...×(K+1) probabilities, the last one is "no object", which is kept. pooled: ...×K.
+    """
+    none = query[..., -1:]
+    w = torch.full(pooled.shape[-1:], alpha, device=pooled.device)
+    w[list(hidden)] = beta
+    log = (1 - w) * query[..., :-1].clamp(min=1e-12).log() + w * pooled.clamp(min=1e-12).log()
+    return torch.cat([log.softmax(-1) * (1 - none), none], -1)
+
+
 def mask_boxes(logits, trim=0.01):
     """Box (cx, cy, w, h in [0, 1]) around each predicted mask. B×Q×H×W -> B×Q×4.
 
@@ -111,4 +134,14 @@ if __name__ == "__main__":
     m[0, 0, 0, 0] = 10
     want = torch.tensor([[140 / 256, 40 / 128, 80 / 256, 40 / 128], [0.5] * 4])
     assert torch.allclose(mask_boxes(m)[0], want, atol=1 / 128), mask_boxes(m)
+    text = torch.eye(3)
+    features = torch.zeros(1, 3, 2, 4)
+    features[0, 1, :, :2], features[0, 2, :, 2:] = 1, 1  # class 1 on the left, class 2 on the right
+    masks = torch.full((1, 2, 8, 16), -5.0)
+    masks[0, 0, :, :8], masks[0, 1, 0, 15] = 5, 5  # left half, and a single pixel on the right
+    p = pool_classify(features, masks, text)
+    assert p.argmax(-1).tolist() == [[1, 2]], p
+    q = torch.tensor([[[0.7, 0.1, 0.0, 0.2], [0.3, 0.3, 0.3, 0.1]]])
+    assert torch.allclose(ensemble(q, p, [2], 0, 0), q, atol=1e-6)  # weight 0: the query classifier alone
+    assert torch.allclose(ensemble(q, p, [2], 1, 1)[..., :-1], p * (1 - q[..., -1:]), atol=1e-6)  # weight 1: pooling alone
     print("ok")
