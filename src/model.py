@@ -27,6 +27,9 @@ class JointModel(L.LightningModule):
         assert cfg["task"] in ("joint", "seg", "det"), cfg["task"]
         self.novel = NOVEL if cfg["open_vocab"] else []
         self.encoder = build_encoder(cfg["encoder"])
+        self.finetune = cfg.get("finetune", False)  # runs before E8 do not have this key
+        if self.finetune:
+            self.encoder.unfreeze()
         self.adapter = Pyramid(self.encoder.dim)
         classifier = None
         if cfg["open_vocab"]:
@@ -47,7 +50,7 @@ class JointModel(L.LightningModule):
 
     def forward(self, images):
         """images: uint8 B×3×H×W"""
-        with torch.no_grad():
+        with torch.set_grad_enabled(self.finetune and torch.is_grad_enabled()):
             features = self.encoder(images.float() / 255)["res5"]
         return self.head(self.adapter(features.contiguous(memory_format=torch.channels_last)))
 
@@ -144,13 +147,26 @@ class JointModel(L.LightningModule):
                     is_norm = isinstance(m, (nn.LayerNorm, nn.GroupNorm, nn.BatchNorm2d, nn.Embedding)) \
                         or type(m).__name__ == "LayerNorm"  # detectron2 has its own LayerNorm
                     (no_decay if is_norm else decay).append(p)
-        opt = torch.optim.AdamW([{"params": decay, "weight_decay": self.cfg["weight_decay"]},
-                                 {"params": no_decay, "weight_decay": 0.0}], lr=self.cfg["lr"])  # not fused: Lightning cannot clip its gradients
-        poly = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: max(1 - i / self.cfg["steps"], 0) ** 0.9)
-        return {"optimizer": opt, "lr_scheduler": {"scheduler": poly, "interval": "step"}}
+        groups = [{"params": decay, "weight_decay": self.cfg["weight_decay"]}, {"params": no_decay, "weight_decay": 0.0}]
+        poly = lambda i: max(1 - i / self.cfg["steps"], 0) ** 0.9
+        schedules = [poly, poly]
+        if self.finetune:
+            layers = {}
+            for n, p in self.encoder.named_parameters():
+                if p.requires_grad:  # no weight decay on biases, norms and position embeddings
+                    plain = p.ndim < 2 or "pos_embed" in n or "position_embedding" in n or "cls_token" in n
+                    layers.setdefault((self.encoder.depth(n), plain), []).append(p)
+            groups += [{"params": ps, "weight_decay": 0.0 if plain else self.cfg["weight_decay"],
+                        "lr": self.cfg["lr"] * self.cfg["layer_decay"] ** (28 - d)} for (d, plain), ps in layers.items()]
+            # The head starts from random weights, so its first gradients should not move the encoder much.
+            schedules += [lambda i: poly(i) * min(1, (i + 1) / self.cfg["encoder_warmup"])] * len(layers)
+        opt = torch.optim.AdamW(groups, lr=self.cfg["lr"])  # not fused: Lightning cannot clip its gradients
+        scheduler = torch.optim.lr_scheduler.LambdaLR(opt, schedules)
+        return {"optimizer": opt, "lr_scheduler": {"scheduler": scheduler, "interval": "step"}}
 
     def on_save_checkpoint(self, checkpoint):
-        checkpoint["state_dict"] = {k: v for k, v in checkpoint["state_dict"].items() if not k.startswith("encoder.")}
+        trained = {n for n, p in self.named_parameters() if p.requires_grad}  # no frozen encoder weights
+        checkpoint["state_dict"] = {k: v for k, v in checkpoint["state_dict"].items() if not k.startswith("encoder.") or k in trained}
 
     # --- data ---
 

@@ -9,6 +9,9 @@ overfit_images: null   # train and evaluate on the first N train images (E0)
 
 num_queries: 100
 box_from_mask: true    # box = box around the query's own mask + predicted correction (D20)
+finetune: false        # true: train the encoder as well (E8)
+layer_decay: 0.8       # fine-tuning only: learning rate factor per encoder layer, from the last to the first
+encoder_warmup: 500    # fine-tuning only: steps until the encoder reaches its full learning rate
 steps: 20000           # optimizer steps, 108 epochs; fits one 8 h slot on an L40S (D15)
 lr: 0.0001
 weight_decay: 0.05

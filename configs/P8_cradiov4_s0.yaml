@@ -1,0 +1,7 @@
+# 1 h run: P4box with the encoder trained as well. Closed vocabulary, so it compares directly with P4box (E8).
+encoder: cradiov4
+task: joint
+seed: 0
+steps: 2400
+eval_every: 600
+finetune: true

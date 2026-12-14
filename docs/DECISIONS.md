@@ -153,3 +153,12 @@ Why things are the way they are. Add an entry before changing any protocol rule.
 - **Mask-started boxes stay (D20):** +2.5 AP for both encoders, better person AP. Worse on AP_S (4.5 against 5.1, 4.8 against 6.2).
 - **Crowds:** person boxes over two or more people fall from 22% / 18% to 10% / 9% in joint training (true boxes: 7%).
 - Consequence: do not draw conclusions about joint training from short runs. No detection-only run with the old head at 20,000 steps, so no Δ_MT for it.
+
+## D22 — Full fine-tuning: settings and compute (2026-12-14)
+- **What is trained:** everything that computes the encoder's patch features. The layers that map patches into text space and the text encoder stay frozen.
+- **Learning rate:** layer-wise decay 0.8 (last block 8e-5, head 1e-4), as EoMT on Cityscapes (arXiv 2503.19108); the method follows BEiT. The encoder's rate rises linearly over the first 500 steps, because the head starts from random weights. EoMT instead keeps the encoder frozen for its first 500 steps.
+- **Micro-batch 16 x 1 on the 96 GB cards**, global batch 16 as everywhere else. C-RADIOv4 fine-tuning runs out of memory on a 48 GB L40S even with micro-batch 8. With 16 it peaks at 92 GiB during start-up and then needs about 77 GiB. Not faster than 8 x 2 (1.25 s per step).
+- **Limit:** E4, E5 and P8 use 8 x 2. With 16 x 1, batch normalization and the loss averages see 16 images instead of 8. Effect not measured; say so next to the frozen vs. fine-tuned table.
+- **GPU 1** is used for `E8closed_cradiov4_s0` only, as an approved exception to the rule in CLAUDE.md.
+- **Short run P8** (C-RADIOv4, closed vocabulary, 2,400 steps, 8 x 2, val, seed 0) against `P4box`: mIoU 75.6 to 78.7, AP 16.2 to 20.6. It matches E4's mIoU (78.5) but not its AP (31.1). Short runs can mislead (D21), so the 20,000-step runs decide.
+- **Compute** (`scripts/count_flops.py`): probe 6.6, frozen 969, fine-tuned 2,474 PFLOPs per run. Frozen and fine-tuned runs have equal steps, not equal compute.

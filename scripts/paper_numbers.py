@@ -46,7 +46,7 @@ def collect(folder):
                 schedules.add((steps, round(steps * config["micro_batch"] * config["accumulate"] / 2975)))
             for k, v in flatten(data):
                 values[f"{prefix}/{who}{k}"].append(v)
-    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups")):
+    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops")):
         for k, v in flatten(json.loads((Path(folder) / f"{file}.json").read_text())):
             values[f"{prefix}{k}"].append(v)
     (steps, epochs), = schedules  # fails if the runs do not share one schedule

@@ -6,6 +6,7 @@ images: float RGB in [0, 1], B×3×H×W, H and W multiples of 16. Each wrapper a
     enc.text_aligned_features(images) -> align(enc(images)["res5"])
     enc.encode_text(list[str])        -> K×D, L2-normalized
 """
+import re
 import string
 
 import torch
@@ -32,6 +33,17 @@ class Encoder(nn.Module):
 
     def train(self, mode=True):
         return super().train(False)  # stays in eval mode inside a model that is training
+
+    def unfreeze(self):
+        """Full fine-tuning (E8) of everything that computes res5. The layers behind align and encode_text stay frozen."""
+        for n, p in self.named_parameters():
+            p.requires_grad_(n.startswith(("radio.", "vision.")) and not n.startswith("vision.head."))
+
+    @staticmethod
+    def depth(name, blocks=27):
+        """Position of a parameter for the layer-wise learning rate: 0 = embeddings, 1-27 = blocks, 28 = final norm."""
+        m = re.search(r"\.(?:blocks|layers)\.(\d+)\.", name)
+        return int(m[1]) + 1 if m else blocks + 1 if "post_layernorm" in name else 0
 
     def text_aligned_features(self, images):
         return self.align(self(images)["res5"])

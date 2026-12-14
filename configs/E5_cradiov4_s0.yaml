@@ -1,0 +1,4 @@
+encoder: cradiov4
+task: joint
+seed: 0
+open_vocab: true       # text classifier; motorcycle, train, traffic light and terrain are hidden in training (D9, D12, D17)

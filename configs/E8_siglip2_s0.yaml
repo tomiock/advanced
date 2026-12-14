@@ -1,0 +1,7 @@
+encoder: siglip2
+task: joint
+seed: 0
+open_vocab: true       # same as E5 (frozen), but the encoder is trained as well
+finetune: true
+micro_batch: 16        # fills a 96 GB card; same global batch of 16 as the other runs (8 x 2)
+accumulate: 1
