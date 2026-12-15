@@ -1,0 +1,8323 @@
+{
+ "images": [
+  6,
+  12,
+  18,
+  22,
+  24,
+  26,
+  29,
+  33,
+  35,
+  38,
+  39,
+  40,
+  42,
+  45,
+  46,
+  47,
+  48,
+  49,
+  74,
+  75,
+  81,
+  89,
+  90,
+  91,
+  92,
+  96,
+  100,
+  102,
+  104,
+  107,
+  110,
+  114,
+  124,
+  130,
+  132,
+  134,
+  138,
+  159,
+  168,
+  170,
+  172,
+  180,
+  191,
+  192,
+  205,
+  210,
+  218,
+  220,
+  221,
+  234,
+  235,
+  236,
+  241,
+  249,
+  250,
+  252,
+  254,
+  256,
+  262,
+  263,
+  265,
+  266,
+  324,
+  328,
+  343,
+  349,
+  353,
+  354,
+  355,
+  364,
+  366,
+  383,
+  384,
+  385,
+  386,
+  394,
+  395,
+  396,
+  397,
+  398,
+  409,
+  410,
+  413,
+  420,
+  422,
+  434,
+  437,
+  438,
+  441,
+  463,
+  474,
+  483,
+  484
+ ],
+ "figure_images": [
+  220,
+  29,
+  192,
+  221
+ ],
+ "E5_siglip2_s0": {
+  "summary": {
+   "full": {
+    "recall": 0.27656785051353394,
+    "score": 0.5843932724880776,
+    "images": 93
+   },
+   "object_only": {
+    "recall": 0.3476588563613033,
+    "score": 1.0271933259222137,
+    "images": 93
+   },
+   "no_object": {
+    "recall": 0.0,
+    "score": 0.0019036859906312504,
+    "images": 93
+   },
+   "no_bicycles": {
+    "recall": 0.3286540665748445,
+    "score": 0.6553967768869169,
+    "images": 77
+   },
+   "no_riders": {
+    "recall": 0.2208225751957415,
+    "score": 0.4968249715758455,
+    "images": 57
+   }
+  },
+  "per_image": [
+   {
+    "image": 6,
+    "motorcycle_pixels": 4963,
+    "full": {
+     "recall": 0.9208139777183533,
+     "score": 1.0201927423477173
+    },
+    "object_only": {
+     "recall": 0.9991940259933472,
+     "score": 1.8959357738494873
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002227705903351307
+    },
+    "no_bicycles": {
+     "recall": 0.9391496777534485,
+     "score": 1.0106292963027954
+    }
+   },
+   {
+    "image": 12,
+    "motorcycle_pixels": 1218,
+    "full": {
+     "recall": 0.02216748706996441,
+     "score": 0.7619649171829224
+    },
+    "object_only": {
+     "recall": 0.05090311914682388,
+     "score": 0.7592759132385254
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0023419822100549936
+    },
+    "no_riders": {
+     "recall": 0.004926108289510012,
+     "score": 0.6756862998008728
+    }
+   },
+   {
+    "image": 18,
+    "motorcycle_pixels": 1136,
+    "full": {
+     "recall": 0.34859153628349304,
+     "score": 0.5881730914115906
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.603868842124939
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011729940306395292
+    },
+    "no_bicycles": {
+     "recall": 0.3987675905227661,
+     "score": 0.6349230408668518
+    },
+    "no_riders": {
+     "recall": 0.22535210847854614,
+     "score": 0.5196481347084045
+    }
+   },
+   {
+    "image": 22,
+    "motorcycle_pixels": 153,
+    "full": {
+     "recall": 0.09803921729326248,
+     "score": 0.6837440729141235
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.534286379814148
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017605827888473868
+    },
+    "no_bicycles": {
+     "recall": 0.5620915293693542,
+     "score": 0.6252241730690002
+    },
+    "no_riders": {
+     "recall": 0.07189542800188065,
+     "score": 0.6196433305740356
+    }
+   },
+   {
+    "image": 24,
+    "motorcycle_pixels": 1672,
+    "full": {
+     "recall": 0.01614832505583763,
+     "score": 0.4714849591255188
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.17769724130630493
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0018210969865322113
+    }
+   },
+   {
+    "image": 26,
+    "motorcycle_pixels": 1519,
+    "full": {
+     "recall": 0.6701777577400208,
+     "score": 0.7900184392929077
+    },
+    "object_only": {
+     "recall": 0.010533245280385017,
+     "score": 0.3410438001155853
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0015496393898501992
+    },
+    "no_bicycles": {
+     "recall": 0.6326530575752258,
+     "score": 1.0255858898162842
+    }
+   },
+   {
+    "image": 29,
+    "motorcycle_pixels": 23098,
+    "full": {
+     "recall": 0.13650532066822052,
+     "score": 0.32146739959716797
+    },
+    "object_only": {
+     "recall": 0.9934626221656799,
+     "score": 3.0168869495391846
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016973587917163968
+    },
+    "no_bicycles": {
+     "recall": 0.026365919038653374,
+     "score": 0.1506536304950714
+    }
+   },
+   {
+    "image": 33,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.0,
+     "score": 0.36046189069747925
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07503373920917511
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0002651546092238277
+    },
+    "no_bicycles": {
+     "recall": 0.4902912676334381,
+     "score": 0.4474300742149353
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.26520270109176636
+    }
+   },
+   {
+    "image": 35,
+    "motorcycle_pixels": 2254,
+    "full": {
+     "recall": 0.5332741737365723,
+     "score": 0.8318871855735779
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.125255823135376
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010323487222194672
+    },
+    "no_bicycles": {
+     "recall": 0.6042591333389282,
+     "score": 0.9715427160263062
+    },
+    "no_riders": {
+     "recall": 0.5851818919181824,
+     "score": 0.9417826533317566
+    }
+   },
+   {
+    "image": 38,
+    "motorcycle_pixels": 210,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1390284150838852
+    },
+    "object_only": {
+     "recall": 0.9523810148239136,
+     "score": 0.9298110008239746
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001623432501219213
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.19477127492427826
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1412927806377411
+    }
+   },
+   {
+    "image": 39,
+    "motorcycle_pixels": 601,
+    "full": {
+     "recall": 0.48585689067840576,
+     "score": 1.0583277940750122
+    },
+    "object_only": {
+     "recall": 0.9767054319381714,
+     "score": 1.59316885471344
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001505517866462469
+    },
+    "no_bicycles": {
+     "recall": 0.48585689067840576,
+     "score": 1.037360429763794
+    },
+    "no_riders": {
+     "recall": 0.08985024690628052,
+     "score": 0.8272488117218018
+    }
+   },
+   {
+    "image": 40,
+    "motorcycle_pixels": 3256,
+    "full": {
+     "recall": 0.6597051620483398,
+     "score": 1.0980708599090576
+    },
+    "object_only": {
+     "recall": 0.4428746700286865,
+     "score": 0.825209379196167
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003173326374962926
+    },
+    "no_bicycles": {
+     "recall": 0.7235872149467468,
+     "score": 1.2036123275756836
+    },
+    "no_riders": {
+     "recall": 0.42936116456985474,
+     "score": 0.9717811942100525
+    }
+   },
+   {
+    "image": 42,
+    "motorcycle_pixels": 279,
+    "full": {
+     "recall": 0.0,
+     "score": 0.2982972264289856
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2296844869852066
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016981987282633781
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.19598697125911713
+    }
+   },
+   {
+    "image": 45,
+    "motorcycle_pixels": 1057,
+    "full": {
+     "recall": 0.47398295998573303,
+     "score": 0.813744306564331
+    },
+    "object_only": {
+     "recall": 0.1977294236421585,
+     "score": 1.1809943914413452
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0015214727027341723
+    },
+    "no_bicycles": {
+     "recall": 0.48060548305511475,
+     "score": 0.8140530586242676
+    },
+    "no_riders": {
+     "recall": 0.1579943299293518,
+     "score": 0.9120283126831055
+    }
+   },
+   {
+    "image": 46,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 1.2556471824645996
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.018712084740400314
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002045233268290758
+    },
+    "no_bicycles": {
+     "recall": 0.0139860138297081,
+     "score": 1.2139304876327515
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.43645787239074707
+    }
+   },
+   {
+    "image": 47,
+    "motorcycle_pixels": 225,
+    "full": {
+     "recall": 0.0,
+     "score": 0.020335067063570023
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 1.4839892387390137
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001394198858179152
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03471364825963974
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.009780974127352238
+    }
+   },
+   {
+    "image": 48,
+    "motorcycle_pixels": 7511,
+    "full": {
+     "recall": 0.6005858182907104,
+     "score": 0.6693072319030762
+    },
+    "object_only": {
+     "recall": 0.8024231195449829,
+     "score": 2.1537344455718994
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00205399957485497
+    },
+    "no_bicycles": {
+     "recall": 0.5706297159194946,
+     "score": 0.5927274823188782
+    },
+    "no_riders": {
+     "recall": 0.6790041327476501,
+     "score": 0.690564751625061
+    }
+   },
+   {
+    "image": 49,
+    "motorcycle_pixels": 2999,
+    "full": {
+     "recall": 0.7685894966125488,
+     "score": 1.5793499946594238
+    },
+    "object_only": {
+     "recall": 0.9653217792510986,
+     "score": 3.707718849182129
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002876721788197756
+    },
+    "no_riders": {
+     "recall": 0.7705901861190796,
+     "score": 1.5623711347579956
+    }
+   },
+   {
+    "image": 74,
+    "motorcycle_pixels": 668,
+    "full": {
+     "recall": 0.0,
+     "score": 0.2342136651277542
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.20658841729164124
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001130423741415143
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.20029011368751526
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.14978338778018951
+    }
+   },
+   {
+    "image": 75,
+    "motorcycle_pixels": 4480,
+    "full": {
+     "recall": 0.30223214626312256,
+     "score": 0.5103513598442078
+    },
+    "object_only": {
+     "recall": 0.9756696224212646,
+     "score": 1.6537550687789917
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006875752005726099
+    },
+    "no_bicycles": {
+     "recall": 0.3642857074737549,
+     "score": 0.5613940954208374
+    },
+    "no_riders": {
+     "recall": 0.2683035731315613,
+     "score": 0.35802677273750305
+    }
+   },
+   {
+    "image": 81,
+    "motorcycle_pixels": 947,
+    "full": {
+     "recall": 0.0,
+     "score": 0.016857510432600975
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.02588954195380211
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016671406337991357
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.13846321403980255
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04407713934779167
+    }
+   },
+   {
+    "image": 89,
+    "motorcycle_pixels": 1619,
+    "full": {
+     "recall": 0.5064855217933655,
+     "score": 1.0644762516021729
+    },
+    "object_only": {
+     "recall": 0.66584312915802,
+     "score": 1.9904437065124512
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006850591162219644
+    },
+    "no_bicycles": {
+     "recall": 0.7201976776123047,
+     "score": 2.6453256607055664
+    }
+   },
+   {
+    "image": 90,
+    "motorcycle_pixels": 3959,
+    "full": {
+     "recall": 0.2280878871679306,
+     "score": 0.3928421437740326
+    },
+    "object_only": {
+     "recall": 0.9436725974082947,
+     "score": 3.4640469551086426
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0027473706286400557
+    },
+    "no_bicycles": {
+     "recall": 0.6082344055175781,
+     "score": 1.4734785556793213
+    }
+   },
+   {
+    "image": 91,
+    "motorcycle_pixels": 137,
+    "full": {
+     "recall": 0.0,
+     "score": 0.004439278040081263
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08155182749032974
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017310376279056072
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0030886312015354633
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0013923292281106114
+    }
+   },
+   {
+    "image": 92,
+    "motorcycle_pixels": 258,
+    "full": {
+     "recall": 0.12790697813034058,
+     "score": 0.14470577239990234
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08008353412151337
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016664479626342654
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.030596287921071053
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03844940662384033
+    }
+   },
+   {
+    "image": 96,
+    "motorcycle_pixels": 206,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00098968087695539
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.14945998787879944
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007094523753039539
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0023925076238811016
+    }
+   },
+   {
+    "image": 100,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0010674070799723268
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05845951661467552
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010027311509475112
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0007597461226396263
+    }
+   },
+   {
+    "image": 102,
+    "motorcycle_pixels": 1111,
+    "full": {
+     "recall": 0.0819081962108612,
+     "score": 0.6637636423110962
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.6813584566116333
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007651183404959738
+    },
+    "no_riders": {
+     "recall": 0.068406842648983,
+     "score": 0.4995391368865967
+    }
+   },
+   {
+    "image": 104,
+    "motorcycle_pixels": 49,
+    "full": {
+     "recall": 0.0,
+     "score": 0.001956402091309428
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.14548145234584808
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017136350506916642
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.003711871337145567
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0037515282165259123
+    }
+   },
+   {
+    "image": 107,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.8673139214515686,
+     "score": 1.373592495918274
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.23696890473365784
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0024018127005547285
+    },
+    "no_bicycles": {
+     "recall": 0.889967679977417,
+     "score": 1.3397557735443115
+    }
+   },
+   {
+    "image": 110,
+    "motorcycle_pixels": 475,
+    "full": {
+     "recall": 0.37473681569099426,
+     "score": 1.0974773168563843
+    },
+    "object_only": {
+     "recall": 0.593684196472168,
+     "score": 1.1474623680114746
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011487409938126802
+    }
+   },
+   {
+    "image": 114,
+    "motorcycle_pixels": 439,
+    "full": {
+     "recall": 0.0,
+     "score": 0.664948046207428
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.20178070664405823
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007574259070679545
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.5753099918365479
+    }
+   },
+   {
+    "image": 124,
+    "motorcycle_pixels": 60,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011256462894380093
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08512119203805923
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00271287327632308
+    }
+   },
+   {
+    "image": 130,
+    "motorcycle_pixels": 48,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008269399404525757
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4796769618988037
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0015519335865974426
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.012442114762961864
+    }
+   },
+   {
+    "image": 132,
+    "motorcycle_pixels": 575,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02037029154598713
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07241924852132797
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003177049569785595
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02483602799475193
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.020652426406741142
+    }
+   },
+   {
+    "image": 134,
+    "motorcycle_pixels": 31,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0032202983275055885
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.12912189960479736
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0021438554394990206
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.005114393774420023
+    }
+   },
+   {
+    "image": 138,
+    "motorcycle_pixels": 376,
+    "full": {
+     "recall": 0.0,
+     "score": 0.21513795852661133
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.13797372579574585
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007743440219201148
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.217410609126091
+    }
+   },
+   {
+    "image": 159,
+    "motorcycle_pixels": 103,
+    "full": {
+     "recall": 0.0,
+     "score": 0.023617170751094818
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06133637949824333
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0015995657304301858
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.013271492905914783
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01657075807452202
+    }
+   },
+   {
+    "image": 168,
+    "motorcycle_pixels": 1032,
+    "full": {
+     "recall": 0.9147287011146545,
+     "score": 1.2862955331802368
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.04429113492369652
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0005991141078993678
+    },
+    "no_bicycles": {
+     "recall": 0.913759708404541,
+     "score": 1.1848998069763184
+    }
+   },
+   {
+    "image": 170,
+    "motorcycle_pixels": 3590,
+    "full": {
+     "recall": 0.6114206314086914,
+     "score": 0.8808022141456604
+    },
+    "object_only": {
+     "recall": 0.9233983755111694,
+     "score": 2.080514669418335
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017403083620592952
+    },
+    "no_bicycles": {
+     "recall": 0.6598886251449585,
+     "score": 1.865929126739502
+    }
+   },
+   {
+    "image": 172,
+    "motorcycle_pixels": 549,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011138870380818844
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.02373254857957363
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017237492138519883
+    },
+    "no_bicycles": {
+     "recall": 0.016393441706895828,
+     "score": 0.21304485201835632
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.06922709196805954
+    }
+   },
+   {
+    "image": 180,
+    "motorcycle_pixels": 230,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0017172915395349264
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10915125161409378
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0013531451113522053
+    }
+   },
+   {
+    "image": 191,
+    "motorcycle_pixels": 2334,
+    "full": {
+     "recall": 0.784490168094635,
+     "score": 0.9133784770965576
+    },
+    "object_only": {
+     "recall": 0.8598971962928772,
+     "score": 1.8999006748199463
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002795145381242037
+    },
+    "no_bicycles": {
+     "recall": 0.819194495677948,
+     "score": 1.0327081680297852
+    },
+    "no_riders": {
+     "recall": 0.7964867353439331,
+     "score": 1.1652823686599731
+    }
+   },
+   {
+    "image": 192,
+    "motorcycle_pixels": 11936,
+    "full": {
+     "recall": 0.6688170433044434,
+     "score": 1.492777943611145
+    },
+    "object_only": {
+     "recall": 0.9498156905174255,
+     "score": 2.738619327545166
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005978428293019533
+    },
+    "no_bicycles": {
+     "recall": 0.6722520589828491,
+     "score": 1.0110867023468018
+    }
+   },
+   {
+    "image": 205,
+    "motorcycle_pixels": 142,
+    "full": {
+     "recall": 0.0,
+     "score": 0.017081160098314285
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08692430704832077
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0013447626261040568
+    }
+   },
+   {
+    "image": 210,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.8812500238418579,
+     "score": 1.770503282546997
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4663707911968231
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0014309227699413896
+    },
+    "no_bicycles": {
+     "recall": 0.887499988079071,
+     "score": 1.6689010858535767
+    },
+    "no_riders": {
+     "recall": 0.862500011920929,
+     "score": 1.602429986000061
+    }
+   },
+   {
+    "image": 218,
+    "motorcycle_pixels": 611,
+    "full": {
+     "recall": 0.33878886699676514,
+     "score": 0.4136776924133301
+    },
+    "object_only": {
+     "recall": 0.805237352848053,
+     "score": 1.3609939813613892
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0009116186993196607
+    },
+    "no_riders": {
+     "recall": 0.11947627365589142,
+     "score": 0.5624309778213501
+    }
+   },
+   {
+    "image": 220,
+    "motorcycle_pixels": 27368,
+    "full": {
+     "recall": 0.8087912797927856,
+     "score": 1.8731707334518433
+    },
+    "object_only": {
+     "recall": 0.8450745344161987,
+     "score": 2.5660181045532227
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006501966621726751
+    },
+    "no_bicycles": {
+     "recall": 0.7666617631912231,
+     "score": 1.5069466829299927
+    }
+   },
+   {
+    "image": 221,
+    "motorcycle_pixels": 11294,
+    "full": {
+     "recall": 0.7509297132492065,
+     "score": 2.3156843185424805
+    },
+    "object_only": {
+     "recall": 0.9095094799995422,
+     "score": 3.463662624359131
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00869037490338087
+    },
+    "no_bicycles": {
+     "recall": 0.836727499961853,
+     "score": 2.012545108795166
+    }
+   },
+   {
+    "image": 234,
+    "motorcycle_pixels": 298,
+    "full": {
+     "recall": 0.8590604066848755,
+     "score": 0.7638446688652039
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.37049296498298645
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017842772649601102
+    },
+    "no_bicycles": {
+     "recall": 0.42617449164390564,
+     "score": 0.76630038022995
+    },
+    "no_riders": {
+     "recall": 0.6610738039016724,
+     "score": 1.0090432167053223
+    }
+   },
+   {
+    "image": 235,
+    "motorcycle_pixels": 1977,
+    "full": {
+     "recall": 0.9215983748435974,
+     "score": 2.1650261878967285
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 5.802664756774902
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002813169965520501
+    },
+    "no_bicycles": {
+     "recall": 0.9822964072227478,
+     "score": 2.1121826171875
+    }
+   },
+   {
+    "image": 236,
+    "motorcycle_pixels": 5656,
+    "full": {
+     "recall": 0.6651343703269958,
+     "score": 1.652787208557129
+    },
+    "object_only": {
+     "recall": 0.8272631168365479,
+     "score": 2.4103527069091797
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0005171080119907856
+    },
+    "no_bicycles": {
+     "recall": 0.6794554591178894,
+     "score": 1.6956743001937866
+    },
+    "no_riders": {
+     "recall": 0.6486916542053223,
+     "score": 2.0696184635162354
+    }
+   },
+   {
+    "image": 241,
+    "motorcycle_pixels": 359,
+    "full": {
+     "recall": 0.0,
+     "score": 0.027819029986858368
+    },
+    "object_only": {
+     "recall": 0.9554317593574524,
+     "score": 1.546693205833435
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0014966485323384404
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.024538416415452957
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.019877878949046135
+    }
+   },
+   {
+    "image": 249,
+    "motorcycle_pixels": 197,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008722572587430477
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10882508009672165
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016594009939581156
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.013044225051999092
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01913134939968586
+    }
+   },
+   {
+    "image": 250,
+    "motorcycle_pixels": 2238,
+    "full": {
+     "recall": 0.5679177641868591,
+     "score": 1.4733463525772095
+    },
+    "object_only": {
+     "recall": 0.9664879441261292,
+     "score": 3.303117036819458
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0012860536808148026
+    }
+   },
+   {
+    "image": 252,
+    "motorcycle_pixels": 56,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08610107749700546
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.5873620510101318
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002268573734909296
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05311307683587074
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.21732236444950104
+    }
+   },
+   {
+    "image": 254,
+    "motorcycle_pixels": 100,
+    "full": {
+     "recall": 0.0,
+     "score": 0.11878371983766556
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.23406527936458588
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016653910279273987
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.07039032131433487
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.055600039660930634
+    }
+   },
+   {
+    "image": 256,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.06641677021980286
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.051636356860399246
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001789558562450111
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0326133668422699
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.025875749066472054
+    }
+   },
+   {
+    "image": 262,
+    "motorcycle_pixels": 2951,
+    "full": {
+     "recall": 0.3978312313556671,
+     "score": 0.6970869898796082
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 2.6305761337280273
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005237968638539314
+    },
+    "no_bicycles": {
+     "recall": 0.5916638374328613,
+     "score": 1.2270022630691528
+    }
+   },
+   {
+    "image": 263,
+    "motorcycle_pixels": 6870,
+    "full": {
+     "recall": 0.3924308717250824,
+     "score": 0.843727707862854
+    },
+    "object_only": {
+     "recall": 0.5358078479766846,
+     "score": 1.6736410856246948
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0025559328496456146
+    }
+   },
+   {
+    "image": 265,
+    "motorcycle_pixels": 4507,
+    "full": {
+     "recall": 0.7745729088783264,
+     "score": 1.332054615020752
+    },
+    "object_only": {
+     "recall": 0.9334368705749512,
+     "score": 2.8151049613952637
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004062481224536896
+    },
+    "no_bicycles": {
+     "recall": 0.7836698293685913,
+     "score": 1.2393481731414795
+    },
+    "no_riders": {
+     "recall": 0.7339693903923035,
+     "score": 1.2912302017211914
+    }
+   },
+   {
+    "image": 266,
+    "motorcycle_pixels": 173,
+    "full": {
+     "recall": 0.0,
+     "score": 0.07761126756668091
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.032254211604595184
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00020872228196822107
+    }
+   },
+   {
+    "image": 324,
+    "motorcycle_pixels": 512,
+    "full": {
+     "recall": 0.015625,
+     "score": 0.6029888391494751
+    },
+    "object_only": {
+     "recall": 0.98046875,
+     "score": 1.6167829036712646
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017809546552598476
+    },
+    "no_riders": {
+     "recall": 0.013671875,
+     "score": 0.47600609064102173
+    }
+   },
+   {
+    "image": 328,
+    "motorcycle_pixels": 697,
+    "full": {
+     "recall": 0.37159255146980286,
+     "score": 0.9559808969497681
+    },
+    "object_only": {
+     "recall": 0.14060258865356445,
+     "score": 1.3128265142440796
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003397843334823847
+    },
+    "no_riders": {
+     "recall": 0.2309899628162384,
+     "score": 0.8431590795516968
+    }
+   },
+   {
+    "image": 343,
+    "motorcycle_pixels": 835,
+    "full": {
+     "recall": 0.9125748872756958,
+     "score": 1.8498564958572388
+    },
+    "object_only": {
+     "recall": 0.5568862557411194,
+     "score": 1.2318494319915771
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003691598540171981
+    },
+    "no_bicycles": {
+     "recall": 0.829940140247345,
+     "score": 1.0551913976669312
+    },
+    "no_riders": {
+     "recall": 0.746107816696167,
+     "score": 0.8422717452049255
+    }
+   },
+   {
+    "image": 349,
+    "motorcycle_pixels": 407,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08619573712348938
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.21243008971214294
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010075330501422286
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.06117324158549309
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.07663358747959137
+    }
+   },
+   {
+    "image": 353,
+    "motorcycle_pixels": 1300,
+    "full": {
+     "recall": 0.0,
+     "score": 0.43013474345207214
+    },
+    "object_only": {
+     "recall": 0.9707692265510559,
+     "score": 3.5828309059143066
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0023501033429056406
+    },
+    "no_bicycles": {
+     "recall": 0.8246153593063354,
+     "score": 1.5779510736465454
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.30919039249420166
+    }
+   },
+   {
+    "image": 354,
+    "motorcycle_pixels": 409,
+    "full": {
+     "recall": 0.0,
+     "score": 0.038298770785331726
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.6550266742706299
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002041097264736891
+    },
+    "no_bicycles": {
+     "recall": 0.046454768627882004,
+     "score": 0.35453861951828003
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.12225627899169922
+    }
+   },
+   {
+    "image": 355,
+    "motorcycle_pixels": 322,
+    "full": {
+     "recall": 0.0,
+     "score": 0.012457717210054398
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.24169623851776123
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0020372294820845127
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.058470264077186584
+    }
+   },
+   {
+    "image": 364,
+    "motorcycle_pixels": 368,
+    "full": {
+     "recall": 0.9538043737411499,
+     "score": 1.1095614433288574
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 0.7826844453811646
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002020925050601363
+    },
+    "no_bicycles": {
+     "recall": 0.9021739363670349,
+     "score": 0.9749799370765686
+    },
+    "no_riders": {
+     "recall": 0.885869562625885,
+     "score": 0.9557125568389893
+    }
+   },
+   {
+    "image": 366,
+    "motorcycle_pixels": 7032,
+    "full": {
+     "recall": 0.9020193219184875,
+     "score": 1.801275610923767
+    },
+    "object_only": {
+     "recall": 0.9999999403953552,
+     "score": 1.6175354719161987
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0014509116299450397
+    },
+    "no_bicycles": {
+     "recall": 0.9550625681877136,
+     "score": 2.603566884994507
+    },
+    "no_riders": {
+     "recall": 0.8421501517295837,
+     "score": 1.5158671140670776
+    }
+   },
+   {
+    "image": 383,
+    "motorcycle_pixels": 135,
+    "full": {
+     "recall": 0.0,
+     "score": 0.004476536531001329
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.5094111561775208
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010056013707071543
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0031282398849725723
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0026075856294482946
+    }
+   },
+   {
+    "image": 384,
+    "motorcycle_pixels": 1940,
+    "full": {
+     "recall": 0.8030928373336792,
+     "score": 1.4741979837417603
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 0.5097106695175171
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0002901936531998217
+    },
+    "no_bicycles": {
+     "recall": 0.8015463948249817,
+     "score": 1.174194574356079
+    }
+   },
+   {
+    "image": 385,
+    "motorcycle_pixels": 3238,
+    "full": {
+     "recall": 0.775478720664978,
+     "score": 1.168139934539795
+    },
+    "object_only": {
+     "recall": 0.9175416827201843,
+     "score": 2.2624194622039795
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002930915215983987
+    },
+    "no_bicycles": {
+     "recall": 0.8449660539627075,
+     "score": 1.3489629030227661
+    },
+    "no_riders": {
+     "recall": 0.8255096077919006,
+     "score": 1.3428086042404175
+    }
+   },
+   {
+    "image": 386,
+    "motorcycle_pixels": 417,
+    "full": {
+     "recall": 0.9160671830177307,
+     "score": 0.8862648606300354
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.19779886305332184
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002237127861008048
+    },
+    "no_bicycles": {
+     "recall": 0.5251798629760742,
+     "score": 0.9435581564903259
+    },
+    "no_riders": {
+     "recall": 0.6091127395629883,
+     "score": 0.9196667671203613
+    }
+   },
+   {
+    "image": 394,
+    "motorcycle_pixels": 1517,
+    "full": {
+     "recall": 0.0,
+     "score": 0.2832012176513672
+    },
+    "object_only": {
+     "recall": 0.13513512909412384,
+     "score": 0.95516437292099
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008812438463792205
+    },
+    "no_bicycles": {
+     "recall": 0.4166117310523987,
+     "score": 0.7592871189117432
+    }
+   },
+   {
+    "image": 395,
+    "motorcycle_pixels": 182,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01472703367471695
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.019358396530151367
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0001921489165397361
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.014485470950603485
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.004764118231832981
+    }
+   },
+   {
+    "image": 396,
+    "motorcycle_pixels": 388,
+    "full": {
+     "recall": 0.0,
+     "score": 0.11574626713991165
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.11490337550640106
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0021975087001919746
+    },
+    "no_bicycles": {
+     "recall": 0.12886597216129303,
+     "score": 0.6118767857551575
+    },
+    "no_riders": {
+     "recall": 0.002577319508418441,
+     "score": 0.3327299952507019
+    }
+   },
+   {
+    "image": 397,
+    "motorcycle_pixels": 169,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02960042841732502
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1607595682144165
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0024121575988829136
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.029982397332787514
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03064759448170662
+    }
+   },
+   {
+    "image": 398,
+    "motorcycle_pixels": 158,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0719928964972496
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.041614118963479996
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016090357676148415
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0739845484495163
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.030312206596136093
+    }
+   },
+   {
+    "image": 409,
+    "motorcycle_pixels": 164,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008917870931327343
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1328551322221756
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0018381188856437802
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.010445982217788696
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.006970687303692102
+    }
+   },
+   {
+    "image": 410,
+    "motorcycle_pixels": 3908,
+    "full": {
+     "recall": 0.7157113552093506,
+     "score": 1.8008211851119995
+    },
+    "object_only": {
+     "recall": 0.9900204539299011,
+     "score": 3.5216763019561768
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002840501256287098
+    },
+    "no_bicycles": {
+     "recall": 0.8718014359474182,
+     "score": 2.2727420330047607
+    },
+    "no_riders": {
+     "recall": 0.6898669004440308,
+     "score": 1.3226399421691895
+    }
+   },
+   {
+    "image": 413,
+    "motorcycle_pixels": 117,
+    "full": {
+     "recall": 0.0,
+     "score": 0.009799768216907978
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4112686514854431
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0012729450827464461
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0035216824617236853
+    }
+   },
+   {
+    "image": 420,
+    "motorcycle_pixels": 2241,
+    "full": {
+     "recall": 0.2909415364265442,
+     "score": 0.49039483070373535
+    },
+    "object_only": {
+     "recall": 0.5917001366615295,
+     "score": 1.0537240505218506
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 4.0417202399112284e-05
+    },
+    "no_bicycles": {
+     "recall": 0.3462739884853363,
+     "score": 0.5393339395523071
+    },
+    "no_riders": {
+     "recall": 0.23560909926891327,
+     "score": 0.4684433341026306
+    }
+   },
+   {
+    "image": 422,
+    "motorcycle_pixels": 156,
+    "full": {
+     "recall": 0.0,
+     "score": 0.029081234708428383
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.18720215559005737
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0022187421564012766
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02691579796373844
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.024112407118082047
+    }
+   },
+   {
+    "image": 434,
+    "motorcycle_pixels": 23,
+    "full": {
+     "recall": 0.0,
+     "score": 0.002749277278780937
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4177214205265045
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0018234567251056433
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0023905804846435785
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.002791300881654024
+    }
+   },
+   {
+    "image": 437,
+    "motorcycle_pixels": 68,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05815019831061363
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1496231108903885
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016089214477688074
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03921974450349808
+    }
+   },
+   {
+    "image": 438,
+    "motorcycle_pixels": 563,
+    "full": {
+     "recall": 0.0017761989729478955,
+     "score": 0.3234986960887909
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 1.971894383430481
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0030326908454298973
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.2714391052722931
+    }
+   },
+   {
+    "image": 441,
+    "motorcycle_pixels": 221,
+    "full": {
+     "recall": 0.0,
+     "score": 0.005155291873961687
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10486801713705063
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002106870524585247
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.004755988251417875
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0012931638630107045
+    }
+   },
+   {
+    "image": 463,
+    "motorcycle_pixels": 170,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0030111426021903753
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.01624244451522827
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006531662656925619
+    }
+   },
+   {
+    "image": 474,
+    "motorcycle_pixels": 379,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03882843255996704
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.7444496154785156
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 6.603027031815145e-06
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.042293015867471695
+    }
+   },
+   {
+    "image": 483,
+    "motorcycle_pixels": 208,
+    "full": {
+     "recall": 0.24038462340831757,
+     "score": 0.466873437166214
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1647593080997467
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0016863869968801737
+    },
+    "no_riders": {
+     "recall": 0.20192308723926544,
+     "score": 0.46207186579704285
+    }
+   },
+   {
+    "image": 484,
+    "motorcycle_pixels": 184,
+    "full": {
+     "recall": 0.260869562625885,
+     "score": 0.6715845465660095
+    },
+    "object_only": {
+     "recall": 0.967391312122345,
+     "score": 1.4796397686004639
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001430466421879828
+    },
+    "no_bicycles": {
+     "recall": 0.2663043439388275,
+     "score": 0.4761080741882324
+    },
+    "no_riders": {
+     "recall": 0.1304347813129425,
+     "score": 0.4132654368877411
+    }
+   }
+  ]
+ },
+ "E5_cradiov4_s0": {
+  "summary": {
+   "full": {
+    "recall": 0.35672450361282676,
+    "score": 0.8319088782103087,
+    "images": 93
+   },
+   "object_only": {
+    "recall": 0.42584069868329394,
+    "score": 0.7170086145170674,
+    "images": 93
+   },
+   "no_object": {
+    "recall": 0.0,
+    "score": 0.013268262585826059,
+    "images": 93
+   },
+   "no_bicycles": {
+    "recall": 0.38545321186024745,
+    "score": 0.9047692716877618,
+    "images": 77
+   },
+   "no_riders": {
+    "recall": 0.3041251720370431,
+    "score": 0.6563770985940528,
+    "images": 57
+   }
+  },
+  "per_image": [
+   {
+    "image": 6,
+    "motorcycle_pixels": 4963,
+    "full": {
+     "recall": 0.9576868414878845,
+     "score": 3.2729551792144775
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 2.883369207382202
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.015192585065960884
+    },
+    "no_bicycles": {
+     "recall": 0.9538585543632507,
+     "score": 3.1017181873321533
+    }
+   },
+   {
+    "image": 12,
+    "motorcycle_pixels": 1218,
+    "full": {
+     "recall": 0.5443350076675415,
+     "score": 1.4743925333023071
+    },
+    "object_only": {
+     "recall": 0.018883416429162025,
+     "score": 0.32392340898513794
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.012918701395392418
+    },
+    "no_riders": {
+     "recall": 0.6264367699623108,
+     "score": 1.3669519424438477
+    }
+   },
+   {
+    "image": 18,
+    "motorcycle_pixels": 1136,
+    "full": {
+     "recall": 0.57658451795578,
+     "score": 1.1002298593521118
+    },
+    "object_only": {
+     "recall": 0.9533450603485107,
+     "score": 0.9490848183631897
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0058223227970302105
+    },
+    "no_bicycles": {
+     "recall": 0.46566900610923767,
+     "score": 0.904476523399353
+    },
+    "no_riders": {
+     "recall": 0.4172535240650177,
+     "score": 0.9256083369255066
+    }
+   },
+   {
+    "image": 22,
+    "motorcycle_pixels": 153,
+    "full": {
+     "recall": 0.8692810535430908,
+     "score": 1.4383068084716797
+    },
+    "object_only": {
+     "recall": 0.7058823704719543,
+     "score": 1.0951073169708252
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009852362796664238
+    },
+    "no_bicycles": {
+     "recall": 0.8627451062202454,
+     "score": 1.3449102640151978
+    },
+    "no_riders": {
+     "recall": 0.8627451062202454,
+     "score": 0.9588387608528137
+    }
+   },
+   {
+    "image": 24,
+    "motorcycle_pixels": 1672,
+    "full": {
+     "recall": 0.769138753414154,
+     "score": 1.2693040370941162
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.22445908188819885
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.6241157936747186e-05
+    }
+   },
+   {
+    "image": 26,
+    "motorcycle_pixels": 1519,
+    "full": {
+     "recall": 0.300855815410614,
+     "score": 0.30496150255203247
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.33311694860458374
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.024879997596144676
+    },
+    "no_bicycles": {
+     "recall": 0.3080974221229553,
+     "score": 0.32789039611816406
+    }
+   },
+   {
+    "image": 29,
+    "motorcycle_pixels": 23098,
+    "full": {
+     "recall": 0.8205472230911255,
+     "score": 1.0707018375396729
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 2.3229124546051025
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.041553810238838196
+    },
+    "no_bicycles": {
+     "recall": 0.8381245136260986,
+     "score": 1.52560555934906
+    }
+   },
+   {
+    "image": 33,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.8802589178085327,
+     "score": 1.136987566947937
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.19726333022117615
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.020181717351078987
+    },
+    "no_bicycles": {
+     "recall": 0.9061489105224609,
+     "score": 1.2835437059402466
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.05916096270084381
+    }
+   },
+   {
+    "image": 35,
+    "motorcycle_pixels": 2254,
+    "full": {
+     "recall": 0.5212954878807068,
+     "score": 0.557809591293335
+    },
+    "object_only": {
+     "recall": 0.95652174949646,
+     "score": 0.6306910514831543
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.06275582313537598
+    },
+    "no_bicycles": {
+     "recall": 0.6677019000053406,
+     "score": 1.3331047296524048
+    },
+    "no_riders": {
+     "recall": 0.6419698596000671,
+     "score": 0.9788838028907776
+    }
+   },
+   {
+    "image": 38,
+    "motorcycle_pixels": 210,
+    "full": {
+     "recall": 0.0,
+     "score": 0.4727878272533417
+    },
+    "object_only": {
+     "recall": 0.985714316368103,
+     "score": 0.6868513226509094
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01608782634139061
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.4302164614200592
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.169851616024971
+    }
+   },
+   {
+    "image": 39,
+    "motorcycle_pixels": 601,
+    "full": {
+     "recall": 0.2861896753311157,
+     "score": 0.7862657308578491
+    },
+    "object_only": {
+     "recall": 0.70216304063797,
+     "score": 0.8393768072128296
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0066710347309708595
+    },
+    "no_bicycles": {
+     "recall": 0.29950082302093506,
+     "score": 0.8081520795822144
+    },
+    "no_riders": {
+     "recall": 0.09983360767364502,
+     "score": 0.5083581209182739
+    }
+   },
+   {
+    "image": 40,
+    "motorcycle_pixels": 3256,
+    "full": {
+     "recall": 0.7702702283859253,
+     "score": 1.8243252038955688
+    },
+    "object_only": {
+     "recall": 0.8550368547439575,
+     "score": 1.0556232929229736
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00014822893717791885
+    },
+    "no_bicycles": {
+     "recall": 0.7564496397972107,
+     "score": 1.753590703010559
+    },
+    "no_riders": {
+     "recall": 0.5915233492851257,
+     "score": 0.9013127088546753
+    }
+   },
+   {
+    "image": 42,
+    "motorcycle_pixels": 279,
+    "full": {
+     "recall": 0.781361997127533,
+     "score": 0.6069377660751343
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.27369385957717896
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00024603435304015875
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.6285498142242432
+    }
+   },
+   {
+    "image": 45,
+    "motorcycle_pixels": 1057,
+    "full": {
+     "recall": 0.6291390657424927,
+     "score": 1.0549358129501343
+    },
+    "object_only": {
+     "recall": 0.8722800612449646,
+     "score": 1.1395034790039062
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003587630344554782
+    },
+    "no_bicycles": {
+     "recall": 0.5449385046958923,
+     "score": 0.6819601058959961
+    },
+    "no_riders": {
+     "recall": 0.5411542057991028,
+     "score": 0.7237706780433655
+    }
+   },
+   {
+    "image": 46,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0004779438895639032
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.012705331668257713
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00678947102278471
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.00040720042306929827
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.00042951686191372573
+    }
+   },
+   {
+    "image": 47,
+    "motorcycle_pixels": 225,
+    "full": {
+     "recall": 0.0,
+     "score": 0.619602620601654
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.024506164714694023
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.134323497353762e-06
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.6257405877113342
+    },
+    "no_riders": {
+     "recall": 0.4888888895511627,
+     "score": 1.0948479175567627
+    }
+   },
+   {
+    "image": 48,
+    "motorcycle_pixels": 7511,
+    "full": {
+     "recall": 0.2606843411922455,
+     "score": 0.7254517078399658
+    },
+    "object_only": {
+     "recall": 0.8199973106384277,
+     "score": 1.3484238386154175
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.017200134694576263
+    },
+    "no_bicycles": {
+     "recall": 0.45639726519584656,
+     "score": 0.9557971954345703
+    },
+    "no_riders": {
+     "recall": 0.3568100035190582,
+     "score": 0.9481590986251831
+    }
+   },
+   {
+    "image": 49,
+    "motorcycle_pixels": 2999,
+    "full": {
+     "recall": 0.8256085515022278,
+     "score": 1.6662161350250244
+    },
+    "object_only": {
+     "recall": 0.9396465420722961,
+     "score": 2.793419599533081
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005751052871346474
+    },
+    "no_riders": {
+     "recall": 0.845281720161438,
+     "score": 1.4267339706420898
+    }
+   },
+   {
+    "image": 74,
+    "motorcycle_pixels": 668,
+    "full": {
+     "recall": 0.0,
+     "score": 0.15290434658527374
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.20104487240314484
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0077667380683124065
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.11760357022285461
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.14542144536972046
+    }
+   },
+   {
+    "image": 75,
+    "motorcycle_pixels": 4480,
+    "full": {
+     "recall": 0.5243303775787354,
+     "score": 0.5521020293235779
+    },
+    "object_only": {
+     "recall": 0.9995535612106323,
+     "score": 1.256783127784729
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005140381865203381
+    },
+    "no_bicycles": {
+     "recall": 0.5959821343421936,
+     "score": 0.9209326505661011
+    },
+    "no_riders": {
+     "recall": 0.5258928537368774,
+     "score": 0.5031685829162598
+    }
+   },
+   {
+    "image": 81,
+    "motorcycle_pixels": 947,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1516607105731964
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.17973951995372772
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.04554443433880806
+    },
+    "no_bicycles": {
+     "recall": 0.002111932495608926,
+     "score": 0.48018893599510193
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1797683984041214
+    }
+   },
+   {
+    "image": 89,
+    "motorcycle_pixels": 1619,
+    "full": {
+     "recall": 0.21185918152332306,
+     "score": 0.3191778063774109
+    },
+    "object_only": {
+     "recall": 0.05250154435634613,
+     "score": 0.4661336839199066
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0047255875542759895
+    },
+    "no_bicycles": {
+     "recall": 0.20197653770446777,
+     "score": 0.46714454889297485
+    }
+   },
+   {
+    "image": 90,
+    "motorcycle_pixels": 3959,
+    "full": {
+     "recall": 0.7383177280426025,
+     "score": 2.418029308319092
+    },
+    "object_only": {
+     "recall": 0.8567820191383362,
+     "score": 1.1853272914886475
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.05745977163314819
+    },
+    "no_bicycles": {
+     "recall": 0.7860570549964905,
+     "score": 1.95371675491333
+    }
+   },
+   {
+    "image": 91,
+    "motorcycle_pixels": 137,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02361379563808441
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07912353426218033
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007696460816077888
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.01757683791220188
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.023779986426234245
+    }
+   },
+   {
+    "image": 92,
+    "motorcycle_pixels": 258,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08082207292318344
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.026895208284258842
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01808382384479046
+    },
+    "no_bicycles": {
+     "recall": 0.20155039429664612,
+     "score": 0.25525978207588196
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.08255957067012787
+    }
+   },
+   {
+    "image": 96,
+    "motorcycle_pixels": 206,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01738155446946621
+    },
+    "object_only": {
+     "recall": 0.29611650109291077,
+     "score": 0.26191356778144836
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01535260770469904
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.013681355863809586
+    }
+   },
+   {
+    "image": 100,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00335014914162457
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0430816225707531
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 4.862303103436716e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0006642324151471257
+    }
+   },
+   {
+    "image": 102,
+    "motorcycle_pixels": 1111,
+    "full": {
+     "recall": 0.04770477116107941,
+     "score": 1.3987482786178589
+    },
+    "object_only": {
+     "recall": 0.8748875260353088,
+     "score": 1.489610195159912
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.0884731927471876e-07
+    },
+    "no_riders": {
+     "recall": 0.07560756057500839,
+     "score": 1.2589904069900513
+    }
+   },
+   {
+    "image": 104,
+    "motorcycle_pixels": 49,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0018739317310974002
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.010523023083806038
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006493222899734974
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.001910954830236733
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.002158761490136385
+    }
+   },
+   {
+    "image": 107,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.9012945294380188,
+     "score": 2.426797866821289
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 2.4471871852874756
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002957114949822426
+    },
+    "no_bicycles": {
+     "recall": 0.898058295249939,
+     "score": 2.266510486602783
+    }
+   },
+   {
+    "image": 110,
+    "motorcycle_pixels": 475,
+    "full": {
+     "recall": 0.8378946781158447,
+     "score": 1.0031969547271729
+    },
+    "object_only": {
+     "recall": 0.8547368049621582,
+     "score": 0.6861187815666199
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005289268214255571
+    }
+   },
+   {
+    "image": 114,
+    "motorcycle_pixels": 439,
+    "full": {
+     "recall": 0.31435081362724304,
+     "score": 0.5824496150016785
+    },
+    "object_only": {
+     "recall": 0.0182232353836298,
+     "score": 0.3263986110687256
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.029095249250531197
+    },
+    "no_bicycles": {
+     "recall": 0.5102505683898926,
+     "score": 0.6474302411079407
+    }
+   },
+   {
+    "image": 124,
+    "motorcycle_pixels": 60,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0029665285255759954
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.017934279516339302
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.6069181078346446e-05
+    }
+   },
+   {
+    "image": 130,
+    "motorcycle_pixels": 48,
+    "full": {
+     "recall": 0.0,
+     "score": 0.002674499060958624
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08715720474720001
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.632854764466174e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.002915974473580718
+    }
+   },
+   {
+    "image": 132,
+    "motorcycle_pixels": 575,
+    "full": {
+     "recall": 0.0,
+     "score": 0.045877087861299515
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05587755888700485
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.025877797976136208
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04433897137641907
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04559216648340225
+    }
+   },
+   {
+    "image": 134,
+    "motorcycle_pixels": 31,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0010630583856254816
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.03233128786087036
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 8.054420504777227e-06
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0012256233021616936
+    }
+   },
+   {
+    "image": 138,
+    "motorcycle_pixels": 376,
+    "full": {
+     "recall": 0.0,
+     "score": 0.26384201645851135
+    },
+    "object_only": {
+     "recall": 0.9255318641662598,
+     "score": 0.9671853184700012
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007805522182025015
+    },
+    "no_bicycles": {
+     "recall": 0.2499999850988388,
+     "score": 0.3033289611339569
+    }
+   },
+   {
+    "image": 159,
+    "motorcycle_pixels": 103,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0476788692176342
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.040454939007759094
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006558806635439396
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.06688357889652252
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.06850384175777435
+    }
+   },
+   {
+    "image": 168,
+    "motorcycle_pixels": 1032,
+    "full": {
+     "recall": 0.9312015175819397,
+     "score": 1.7956855297088623
+    },
+    "object_only": {
+     "recall": 0.9961240291595459,
+     "score": 0.7616937756538391
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 8.084271394181997e-05
+    },
+    "no_bicycles": {
+     "recall": 0.9263566136360168,
+     "score": 1.7278690338134766
+    }
+   },
+   {
+    "image": 170,
+    "motorcycle_pixels": 3590,
+    "full": {
+     "recall": 0.9064067006111145,
+     "score": 1.5762025117874146
+    },
+    "object_only": {
+     "recall": 0.9601671695709229,
+     "score": 1.296079397201538
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005177482031285763
+    },
+    "no_bicycles": {
+     "recall": 0.8969359397888184,
+     "score": 1.489940881729126
+    }
+   },
+   {
+    "image": 172,
+    "motorcycle_pixels": 549,
+    "full": {
+     "recall": 0.2750455439090729,
+     "score": 0.8864786028862
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05998453497886658
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.013904656283557415
+    },
+    "no_bicycles": {
+     "recall": 0.806921660900116,
+     "score": 1.1605342626571655
+    },
+    "no_riders": {
+     "recall": 0.45355191826820374,
+     "score": 0.5979304313659668
+    }
+   },
+   {
+    "image": 180,
+    "motorcycle_pixels": 230,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0017950674518942833
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.007242437917739153
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.008948727510869503
+    }
+   },
+   {
+    "image": 191,
+    "motorcycle_pixels": 2334,
+    "full": {
+     "recall": 0.740359902381897,
+     "score": 1.0192619562149048
+    },
+    "object_only": {
+     "recall": 0.7956297993659973,
+     "score": 1.9371838569641113
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.024894744157791138
+    },
+    "no_bicycles": {
+     "recall": 0.7347900867462158,
+     "score": 1.0453208684921265
+    },
+    "no_riders": {
+     "recall": 0.7759211659431458,
+     "score": 1.1010379791259766
+    }
+   },
+   {
+    "image": 192,
+    "motorcycle_pixels": 11936,
+    "full": {
+     "recall": 0.8526307344436646,
+     "score": 1.661550760269165
+    },
+    "object_only": {
+     "recall": 0.9784685373306274,
+     "score": 2.0687429904937744
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.07530948519706726
+    },
+    "no_bicycles": {
+     "recall": 0.9194034934043884,
+     "score": 1.8878076076507568
+    }
+   },
+   {
+    "image": 205,
+    "motorcycle_pixels": 142,
+    "full": {
+     "recall": 0.8450704216957092,
+     "score": 1.8322639465332031
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05495483800768852
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003941959701478481
+    }
+   },
+   {
+    "image": 210,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.8687500357627869,
+     "score": 3.088928699493408
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.6704993844032288
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.07043923437595367
+    },
+    "no_bicycles": {
+     "recall": 0.862500011920929,
+     "score": 2.7601025104522705
+    },
+    "no_riders": {
+     "recall": 0.862500011920929,
+     "score": 2.702258825302124
+    }
+   },
+   {
+    "image": 218,
+    "motorcycle_pixels": 611,
+    "full": {
+     "recall": 0.7937806844711304,
+     "score": 1.4433401823043823
+    },
+    "object_only": {
+     "recall": 0.9263502359390259,
+     "score": 0.6036390066146851
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006200089119374752
+    },
+    "no_riders": {
+     "recall": 0.7119476199150085,
+     "score": 1.0959415435791016
+    }
+   },
+   {
+    "image": 220,
+    "motorcycle_pixels": 27368,
+    "full": {
+     "recall": 0.7981218695640564,
+     "score": 0.9593948125839233
+    },
+    "object_only": {
+     "recall": 0.9431086778640747,
+     "score": 2.388482093811035
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.015239163301885128
+    },
+    "no_bicycles": {
+     "recall": 0.8195702433586121,
+     "score": 1.2457973957061768
+    }
+   },
+   {
+    "image": 221,
+    "motorcycle_pixels": 11294,
+    "full": {
+     "recall": 0.8113157749176025,
+     "score": 2.2581708431243896
+    },
+    "object_only": {
+     "recall": 0.9392598271369934,
+     "score": 1.7599859237670898
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00631552841514349
+    },
+    "no_bicycles": {
+     "recall": 0.835399329662323,
+     "score": 2.277768850326538
+    }
+   },
+   {
+    "image": 234,
+    "motorcycle_pixels": 298,
+    "full": {
+     "recall": 0.0,
+     "score": 0.3135068714618683
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2442721128463745
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004112462978810072
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.4296349585056305
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.43857231736183167
+    }
+   },
+   {
+    "image": 235,
+    "motorcycle_pixels": 1977,
+    "full": {
+     "recall": 0.9301972389221191,
+     "score": 2.542980909347534
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 1.025160789489746
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005437224172055721
+    },
+    "no_bicycles": {
+     "recall": 0.9509357810020447,
+     "score": 2.4094109535217285
+    }
+   },
+   {
+    "image": 236,
+    "motorcycle_pixels": 5656,
+    "full": {
+     "recall": 0.7004950642585754,
+     "score": 2.021702766418457
+    },
+    "object_only": {
+     "recall": 0.7029703259468079,
+     "score": 0.7279456853866577
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0035263372119516134
+    },
+    "no_bicycles": {
+     "recall": 0.6253536343574524,
+     "score": 1.8343359231948853
+    },
+    "no_riders": {
+     "recall": 0.6531117558479309,
+     "score": 1.7111799716949463
+    }
+   },
+   {
+    "image": 241,
+    "motorcycle_pixels": 359,
+    "full": {
+     "recall": 0.0,
+     "score": 0.014560931362211704
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.057314857840538025
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006683909799903631
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.009603774175047874
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.013330690562725067
+    }
+   },
+   {
+    "image": 249,
+    "motorcycle_pixels": 197,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0037697800435125828
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06420634686946869
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.174204903189093e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.005617606919258833
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.003198319813236594
+    }
+   },
+   {
+    "image": 250,
+    "motorcycle_pixels": 2238,
+    "full": {
+     "recall": 0.6925826668739319,
+     "score": 1.5795255899429321
+    },
+    "object_only": {
+     "recall": 0.9240393042564392,
+     "score": 0.5196347832679749
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.8185244193300605e-05
+    }
+   },
+   {
+    "image": 252,
+    "motorcycle_pixels": 56,
+    "full": {
+     "recall": 0.0,
+     "score": 0.028935855254530907
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.007693412713706493
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007156042382121086
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.008981500752270222
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.008897564373910427
+    }
+   },
+   {
+    "image": 254,
+    "motorcycle_pixels": 100,
+    "full": {
+     "recall": 0.6399999856948853,
+     "score": 0.9278146028518677
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.19102990627288818
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0019011389231309295
+    },
+    "no_bicycles": {
+     "recall": 0.7099999785423279,
+     "score": 1.3957048654556274
+    },
+    "no_riders": {
+     "recall": 0.5600000023841858,
+     "score": 1.1400314569473267
+    }
+   },
+   {
+    "image": 256,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.035489220172166824
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05372726917266846
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01983603835105896
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02504703216254711
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01529485173523426
+    }
+   },
+   {
+    "image": 262,
+    "motorcycle_pixels": 2951,
+    "full": {
+     "recall": 0.5388004183769226,
+     "score": 1.447815179824829
+    },
+    "object_only": {
+     "recall": 0.990850567817688,
+     "score": 1.2675750255584717
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.016906986013054848
+    },
+    "no_bicycles": {
+     "recall": 0.5560826659202576,
+     "score": 1.4149187803268433
+    }
+   },
+   {
+    "image": 263,
+    "motorcycle_pixels": 6870,
+    "full": {
+     "recall": 0.8917030692100525,
+     "score": 1.8265718221664429
+    },
+    "object_only": {
+     "recall": 0.6681222915649414,
+     "score": 0.6526063084602356
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007297222036868334
+    }
+   },
+   {
+    "image": 265,
+    "motorcycle_pixels": 4507,
+    "full": {
+     "recall": 0.8948302865028381,
+     "score": 1.625098466873169
+    },
+    "object_only": {
+     "recall": 0.8981584310531616,
+     "score": 1.5801846981048584
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007804625201970339
+    },
+    "no_bicycles": {
+     "recall": 0.897049069404602,
+     "score": 1.757232904434204
+    },
+    "no_riders": {
+     "recall": 0.8992677927017212,
+     "score": 1.7288174629211426
+    }
+   },
+   {
+    "image": 266,
+    "motorcycle_pixels": 173,
+    "full": {
+     "recall": 0.10404624044895172,
+     "score": 0.7779037952423096
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.022473230957984924
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00010851390106836334
+    }
+   },
+   {
+    "image": 324,
+    "motorcycle_pixels": 512,
+    "full": {
+     "recall": 0.666015625,
+     "score": 1.297420859336853
+    },
+    "object_only": {
+     "recall": 0.953125,
+     "score": 1.417414665222168
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00020682007016148418
+    },
+    "no_riders": {
+     "recall": 0.607421875,
+     "score": 0.9040101766586304
+    }
+   },
+   {
+    "image": 328,
+    "motorcycle_pixels": 697,
+    "full": {
+     "recall": 0.4648493528366089,
+     "score": 0.9072206020355225
+    },
+    "object_only": {
+     "recall": 0.9053084850311279,
+     "score": 0.34949734807014465
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0025797043927013874
+    },
+    "no_riders": {
+     "recall": 0.21233859658241272,
+     "score": 0.7257320880889893
+    }
+   },
+   {
+    "image": 343,
+    "motorcycle_pixels": 835,
+    "full": {
+     "recall": 0.886227548122406,
+     "score": 2.211636781692505
+    },
+    "object_only": {
+     "recall": 0.5700598955154419,
+     "score": 0.4784378111362457
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.05005759745836258
+    },
+    "no_bicycles": {
+     "recall": 0.8982036113739014,
+     "score": 2.546738862991333
+    },
+    "no_riders": {
+     "recall": 0.859880268573761,
+     "score": 2.2060930728912354
+    }
+   },
+   {
+    "image": 349,
+    "motorcycle_pixels": 407,
+    "full": {
+     "recall": 0.0,
+     "score": 0.051236964762210846
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.09589263796806335
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006975733675062656
+    },
+    "no_bicycles": {
+     "recall": 0.525798499584198,
+     "score": 0.7552720904350281
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0668225809931755
+    }
+   },
+   {
+    "image": 353,
+    "motorcycle_pixels": 1300,
+    "full": {
+     "recall": 0.0007692307699471712,
+     "score": 0.8659030199050903
+    },
+    "object_only": {
+     "recall": 0.9900000095367432,
+     "score": 2.4900527000427246
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.014514068141579628
+    },
+    "no_bicycles": {
+     "recall": 0.8030769228935242,
+     "score": 2.1330313682556152
+    },
+    "no_riders": {
+     "recall": 0.017692307010293007,
+     "score": 1.2072563171386719
+    }
+   },
+   {
+    "image": 354,
+    "motorcycle_pixels": 409,
+    "full": {
+     "recall": 0.0,
+     "score": 0.07030225545167923
+    },
+    "object_only": {
+     "recall": 0.7237164378166199,
+     "score": 0.8434669375419617
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.03451604023575783
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.2804935872554779
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.13059541583061218
+    }
+   },
+   {
+    "image": 355,
+    "motorcycle_pixels": 322,
+    "full": {
+     "recall": 0.0,
+     "score": 0.029084334149956703
+    },
+    "object_only": {
+     "recall": 0.021739130839705467,
+     "score": 0.21613387763500214
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00011005797568941489
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03470011055469513
+    }
+   },
+   {
+    "image": 364,
+    "motorcycle_pixels": 368,
+    "full": {
+     "recall": 0.0,
+     "score": 0.9072396755218506
+    },
+    "object_only": {
+     "recall": 0.967391312122345,
+     "score": 1.525667428970337
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.11697476357221603
+    },
+    "no_bicycles": {
+     "recall": 0.8260869979858398,
+     "score": 1.154582142829895
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.6620745658874512
+    }
+   },
+   {
+    "image": 366,
+    "motorcycle_pixels": 7032,
+    "full": {
+     "recall": 0.8481228351593018,
+     "score": 1.8143583536148071
+    },
+    "object_only": {
+     "recall": 0.9995733499526978,
+     "score": 2.5523414611816406
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.07710965722799301
+    },
+    "no_bicycles": {
+     "recall": 0.9335892796516418,
+     "score": 2.815826177597046
+    },
+    "no_riders": {
+     "recall": 0.8718714118003845,
+     "score": 1.869141936302185
+    }
+   },
+   {
+    "image": 383,
+    "motorcycle_pixels": 135,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008091336116194725
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.012078802101314068
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.008291564881801605
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0016452674753963947
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.002978759817779064
+    }
+   },
+   {
+    "image": 384,
+    "motorcycle_pixels": 1940,
+    "full": {
+     "recall": 0.8360825181007385,
+     "score": 2.4943008422851562
+    },
+    "object_only": {
+     "recall": 0.9927835464477539,
+     "score": 1.7249903678894043
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.012997212819755077
+    },
+    "no_bicycles": {
+     "recall": 0.8505154848098755,
+     "score": 3.4431207180023193
+    }
+   },
+   {
+    "image": 385,
+    "motorcycle_pixels": 3238,
+    "full": {
+     "recall": 0.8372452259063721,
+     "score": 1.5686113834381104
+    },
+    "object_only": {
+     "recall": 0.9376158118247986,
+     "score": 1.4841831922531128
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0103510282933712
+    },
+    "no_bicycles": {
+     "recall": 0.7998765110969543,
+     "score": 1.4695626497268677
+    },
+    "no_riders": {
+     "recall": 0.8298332691192627,
+     "score": 1.5504451990127563
+    }
+   },
+   {
+    "image": 386,
+    "motorcycle_pixels": 417,
+    "full": {
+     "recall": 0.24940048158168793,
+     "score": 0.7688326835632324
+    },
+    "object_only": {
+     "recall": 0.9400479793548584,
+     "score": 0.903709352016449
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00894666276872158
+    },
+    "no_bicycles": {
+     "recall": 0.9280575513839722,
+     "score": 0.7406741976737976
+    },
+    "no_riders": {
+     "recall": 0.9256594777107239,
+     "score": 0.7979450821876526
+    }
+   },
+   {
+    "image": 394,
+    "motorcycle_pixels": 1517,
+    "full": {
+     "recall": 0.0,
+     "score": 0.8064106106758118
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 4.282833576202393
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00019874823919963092
+    },
+    "no_bicycles": {
+     "recall": 0.8002636432647705,
+     "score": 2.1591978073120117
+    }
+   },
+   {
+    "image": 395,
+    "motorcycle_pixels": 182,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01067712064832449
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1066797748208046
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001496348762884736
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0051740361377596855
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0072005558758974075
+    }
+   },
+   {
+    "image": 396,
+    "motorcycle_pixels": 388,
+    "full": {
+     "recall": 0.0,
+     "score": 0.4554837644100189
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.23460188508033752
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 2.6076118047058117e-06
+    },
+    "no_bicycles": {
+     "recall": 0.03865979239344597,
+     "score": 0.7664753794670105
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.4311976432800293
+    }
+   },
+   {
+    "image": 397,
+    "motorcycle_pixels": 169,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00978263933211565
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08588044345378876
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 4.683118095272221e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.11450517922639847
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.023123053833842278
+    }
+   },
+   {
+    "image": 398,
+    "motorcycle_pixels": 158,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1536916047334671
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.021221017464995384
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 9.56390067585744e-07
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.2318190187215805
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.3524057865142822
+    }
+   },
+   {
+    "image": 409,
+    "motorcycle_pixels": 164,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0037529394030570984
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06338227540254593
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006255289074033499
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.002620119135826826
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0033917403779923916
+    }
+   },
+   {
+    "image": 410,
+    "motorcycle_pixels": 3908,
+    "full": {
+     "recall": 0.7763561606407166,
+     "score": 1.4806617498397827
+    },
+    "object_only": {
+     "recall": 0.8659160733222961,
+     "score": 0.9694339036941528
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 2.667519038368482e-05
+    },
+    "no_bicycles": {
+     "recall": 0.9449846148490906,
+     "score": 2.633244752883911
+    },
+    "no_riders": {
+     "recall": 0.7622824907302856,
+     "score": 1.1182562112808228
+    }
+   },
+   {
+    "image": 413,
+    "motorcycle_pixels": 117,
+    "full": {
+     "recall": 0.0,
+     "score": 0.014381946064531803
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.013100355863571167
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01832982338964939
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.004708725493401289
+    }
+   },
+   {
+    "image": 420,
+    "motorcycle_pixels": 2241,
+    "full": {
+     "recall": 0.030789826065301895,
+     "score": 0.7905197143554688
+    },
+    "object_only": {
+     "recall": 0.3248549699783325,
+     "score": 0.19255177676677704
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.014744658954441547
+    },
+    "no_bicycles": {
+     "recall": 0.006693440489470959,
+     "score": 0.6398209929466248
+    },
+    "no_riders": {
+     "recall": 0.2896028459072113,
+     "score": 0.8840333223342896
+    }
+   },
+   {
+    "image": 422,
+    "motorcycle_pixels": 156,
+    "full": {
+     "recall": 0.0,
+     "score": 0.19366808235645294
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06263072043657303
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007680847775191069
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.3530645966529846
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.18075399100780487
+    }
+   },
+   {
+    "image": 434,
+    "motorcycle_pixels": 23,
+    "full": {
+     "recall": 0.0,
+     "score": 0.001003317185677588
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.016993490979075432
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004727883730083704
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0009233449818566442
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0010541988303884864
+    }
+   },
+   {
+    "image": 437,
+    "motorcycle_pixels": 68,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03848298266530037
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07572975009679794
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00018819660181179643
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0189063660800457
+    }
+   },
+   {
+    "image": 438,
+    "motorcycle_pixels": 563,
+    "full": {
+     "recall": 0.0,
+     "score": 0.3388916552066803
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.571932315826416
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008971344213932753
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.4485872685909271
+    }
+   },
+   {
+    "image": 441,
+    "motorcycle_pixels": 221,
+    "full": {
+     "recall": 0.0,
+     "score": 0.12617306411266327
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.01592334918677807
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00854784157127142
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.030747191980481148
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.027598576620221138
+    }
+   },
+   {
+    "image": 463,
+    "motorcycle_pixels": 170,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00644858181476593
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.03175517916679382
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009002468548715115
+    }
+   },
+   {
+    "image": 474,
+    "motorcycle_pixels": 379,
+    "full": {
+     "recall": 0.0,
+     "score": 0.04522671177983284
+    },
+    "object_only": {
+     "recall": 1.0,
+     "score": 0.5308966040611267
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 8.165829058270901e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.07814884185791016
+    }
+   },
+   {
+    "image": 483,
+    "motorcycle_pixels": 208,
+    "full": {
+     "recall": 0.4951923191547394,
+     "score": 0.5932736396789551
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2123580127954483
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.03794466331601143
+    },
+    "no_riders": {
+     "recall": 0.572115421295166,
+     "score": 0.672200620174408
+    }
+   },
+   {
+    "image": 484,
+    "motorcycle_pixels": 184,
+    "full": {
+     "recall": 0.5,
+     "score": 0.7571476101875305
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.08286534249782562
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 7.727399861323647e-06
+    },
+    "no_bicycles": {
+     "recall": 0.2771739065647125,
+     "score": 0.6510364413261414
+    },
+    "no_riders": {
+     "recall": 0.39673912525177,
+     "score": 0.6598417162895203
+    }
+   }
+  ]
+ },
+ "E8_siglip2_s0": {
+  "summary": {
+   "full": {
+    "recall": 0.06899128403134083,
+    "score": 0.22068507079021274,
+    "images": 93
+   },
+   "object_only": {
+    "recall": 0.14892933183219484,
+    "score": 0.5982354926195756,
+    "images": 93
+   },
+   "no_object": {
+    "recall": 0.0,
+    "score": 0.003562709588305718,
+    "images": 93
+   },
+   "no_bicycles": {
+    "recall": 0.0780212615409491,
+    "score": 0.22964871465039513,
+    "images": 77
+   },
+   "no_riders": {
+    "recall": 0.057219818912511856,
+    "score": 0.21243372400650723,
+    "images": 57
+   }
+  },
+  "per_image": [
+   {
+    "image": 6,
+    "motorcycle_pixels": 4963,
+    "full": {
+     "recall": 0.7924641966819763,
+     "score": 1.0727001428604126
+    },
+    "object_only": {
+     "recall": 0.918799102306366,
+     "score": 3.236140012741089
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.02034985087811947
+    },
+    "no_bicycles": {
+     "recall": 0.8128148317337036,
+     "score": 1.2016884088516235
+    }
+   },
+   {
+    "image": 12,
+    "motorcycle_pixels": 1218,
+    "full": {
+     "recall": 0.07717569917440414,
+     "score": 1.0660539865493774
+    },
+    "object_only": {
+     "recall": 0.05993431806564331,
+     "score": 1.5692068338394165
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002280744956806302
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.5304124355316162
+    }
+   },
+   {
+    "image": 18,
+    "motorcycle_pixels": 1136,
+    "full": {
+     "recall": 0.007042253389954567,
+     "score": 0.1655154973268509
+    },
+    "object_only": {
+     "recall": 0.8820422291755676,
+     "score": 2.1638343334198
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00035433933953754604
+    },
+    "no_bicycles": {
+     "recall": 0.007042253389954567,
+     "score": 0.16133911907672882
+    },
+    "no_riders": {
+     "recall": 0.007042253389954567,
+     "score": 0.16015926003456116
+    }
+   },
+   {
+    "image": 22,
+    "motorcycle_pixels": 153,
+    "full": {
+     "recall": 0.0,
+     "score": 0.14165975153446198
+    },
+    "object_only": {
+     "recall": 0.5424836874008179,
+     "score": 0.526197075843811
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0020448488648980856
+    },
+    "no_bicycles": {
+     "recall": 0.013071895577013493,
+     "score": 0.2785355746746063
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1129683330655098
+    }
+   },
+   {
+    "image": 24,
+    "motorcycle_pixels": 1672,
+    "full": {
+     "recall": 0.04605263099074364,
+     "score": 0.04668612405657768
+    },
+    "object_only": {
+     "recall": 0.589114785194397,
+     "score": 0.6859184503555298
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00019352487288415432
+    }
+   },
+   {
+    "image": 26,
+    "motorcycle_pixels": 1519,
+    "full": {
+     "recall": 0.29032257199287415,
+     "score": 0.23636218905448914
+    },
+    "object_only": {
+     "recall": 0.13890717923641205,
+     "score": 1.613082766532898
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00033389130840077996
+    },
+    "no_bicycles": {
+     "recall": 0.2541145384311676,
+     "score": 0.18911756575107574
+    }
+   },
+   {
+    "image": 29,
+    "motorcycle_pixels": 23098,
+    "full": {
+     "recall": 0.08580829948186874,
+     "score": 0.035821523517370224
+    },
+    "object_only": {
+     "recall": 0.8079920411109924,
+     "score": 1.425171136856079
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0003036242560483515
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.025525521486997604
+    }
+   },
+   {
+    "image": 33,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.0,
+     "score": 0.057519085705280304
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.052380189299583435
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 9.993511048378423e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.10017342120409012
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.05982991307973862
+    }
+   },
+   {
+    "image": 35,
+    "motorcycle_pixels": 2254,
+    "full": {
+     "recall": 0.06699201464653015,
+     "score": 0.1664220541715622
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.3180059492588043
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0001009319385048002
+    },
+    "no_bicycles": {
+     "recall": 0.03948536142706871,
+     "score": 0.11936647444963455
+    },
+    "no_riders": {
+     "recall": 0.039041705429553986,
+     "score": 0.11247001588344574
+    }
+   },
+   {
+    "image": 38,
+    "motorcycle_pixels": 210,
+    "full": {
+     "recall": 0.0,
+     "score": 0.313707560300827
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.9327892661094666
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003508427180349827
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.3159898519515991
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.2894086539745331
+    }
+   },
+   {
+    "image": 39,
+    "motorcycle_pixels": 601,
+    "full": {
+     "recall": 0.1281197965145111,
+     "score": 0.49463844299316406
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4608692526817322
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0022225789725780487
+    },
+    "no_bicycles": {
+     "recall": 0.1281197965145111,
+     "score": 0.502943217754364
+    },
+    "no_riders": {
+     "recall": 0.1281197965145111,
+     "score": 0.49880826473236084
+    }
+   },
+   {
+    "image": 40,
+    "motorcycle_pixels": 3256,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1943003535270691
+    },
+    "object_only": {
+     "recall": 0.324017196893692,
+     "score": 1.2847846746444702
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005650211125612259
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.21130409836769104
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.13267308473587036
+    }
+   },
+   {
+    "image": 42,
+    "motorcycle_pixels": 279,
+    "full": {
+     "recall": 0.0,
+     "score": 0.6689505577087402
+    },
+    "object_only": {
+     "recall": 0.10035842657089233,
+     "score": 1.1967662572860718
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00044612365309149027
+    },
+    "no_bicycles": {
+     "recall": 0.6810035705566406,
+     "score": 0.49937230348587036
+    }
+   },
+   {
+    "image": 45,
+    "motorcycle_pixels": 1057,
+    "full": {
+     "recall": 0.0,
+     "score": 0.29993876814842224
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.1100172996520996
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003292954061180353
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.2397916465997696
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.13615787029266357
+    }
+   },
+   {
+    "image": 46,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.39860138297080994,
+     "score": 0.5877836346626282
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06712432950735092
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.3644555110658985e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.6278525590896606
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.35022515058517456
+    }
+   },
+   {
+    "image": 47,
+    "motorcycle_pixels": 225,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02552148886024952
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.054784324020147324
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003972701728343964
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03992873430252075
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.019237687811255455
+    }
+   },
+   {
+    "image": 48,
+    "motorcycle_pixels": 7511,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08413635194301605
+    },
+    "object_only": {
+     "recall": 0.05525229498744011,
+     "score": 0.57524573802948
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00039884087163954973
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.1402454823255539
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.057996705174446106
+    }
+   },
+   {
+    "image": 49,
+    "motorcycle_pixels": 2999,
+    "full": {
+     "recall": 0.6448816061019897,
+     "score": 0.8276249766349792
+    },
+    "object_only": {
+     "recall": 0.6692230701446533,
+     "score": 2.7392711639404297
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011281571350991726
+    },
+    "no_riders": {
+     "recall": 0.5795264840126038,
+     "score": 0.8826810717582703
+    }
+   },
+   {
+    "image": 74,
+    "motorcycle_pixels": 668,
+    "full": {
+     "recall": 0.0,
+     "score": 0.10422912240028381
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.16073574125766754
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004052896983921528
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.09515203535556793
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1040663868188858
+    }
+   },
+   {
+    "image": 75,
+    "motorcycle_pixels": 4480,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0031409761868417263
+    },
+    "object_only": {
+     "recall": 0.41986608505249023,
+     "score": 1.0734976530075073
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.3125641089573037e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0026653443928807974
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.00612044520676136
+    }
+   },
+   {
+    "image": 81,
+    "motorcycle_pixels": 947,
+    "full": {
+     "recall": 0.0,
+     "score": 0.004046780522912741
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.19654282927513123
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 4.180970063316636e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.019405966624617577
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0038418618496507406
+    }
+   },
+   {
+    "image": 89,
+    "motorcycle_pixels": 1619,
+    "full": {
+     "recall": 0.0,
+     "score": 0.029622524976730347
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1599854826927185
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00011337312025716528
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.26423215866088867
+    }
+   },
+   {
+    "image": 90,
+    "motorcycle_pixels": 3959,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011712293140590191
+    },
+    "object_only": {
+     "recall": 0.09977266937494278,
+     "score": 0.32984715700149536
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00011629022628767416
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03267597034573555
+    }
+   },
+   {
+    "image": 91,
+    "motorcycle_pixels": 137,
+    "full": {
+     "recall": 0.0,
+     "score": 0.017407642677426338
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.15561968088150024
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.011698344722390175
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.036220669746398926
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04561833664774895
+    }
+   },
+   {
+    "image": 92,
+    "motorcycle_pixels": 258,
+    "full": {
+     "recall": 0.0,
+     "score": 0.024409104138612747
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.022789543494582176
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008056493243202567
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.01234077475965023
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.016172537580132484
+    }
+   },
+   {
+    "image": 96,
+    "motorcycle_pixels": 206,
+    "full": {
+     "recall": 0.0,
+     "score": 7.60467373766005e-05
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.045731935650110245
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0002167632192140445
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.008428847417235374
+    }
+   },
+   {
+    "image": 100,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0002911676128860563
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0062402053736150265
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010073416633531451
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0006094925920479
+    }
+   },
+   {
+    "image": 102,
+    "motorcycle_pixels": 1111,
+    "full": {
+     "recall": 0.018001800402998924,
+     "score": 0.3115176260471344
+    },
+    "object_only": {
+     "recall": 0.023402340710163116,
+     "score": 1.6340737342834473
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011946487938985229
+    },
+    "no_riders": {
+     "recall": 0.012601260095834732,
+     "score": 0.27529993653297424
+    }
+   },
+   {
+    "image": 104,
+    "motorcycle_pixels": 49,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0005168289062567055
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.02138907089829445
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.02159583754837513
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.00034924285137094557
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0007535602198913693
+    }
+   },
+   {
+    "image": 107,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.0,
+     "score": 0.9371269345283508
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1356496810913086
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00013430195394903421
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.9257398247718811
+    }
+   },
+   {
+    "image": 110,
+    "motorcycle_pixels": 475,
+    "full": {
+     "recall": 0.4147368371486664,
+     "score": 1.4812350273132324
+    },
+    "object_only": {
+     "recall": 0.25894734263420105,
+     "score": 1.1747373342514038
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.000377356045646593
+    }
+   },
+   {
+    "image": 114,
+    "motorcycle_pixels": 439,
+    "full": {
+     "recall": 0.0,
+     "score": 0.037036966532468796
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.124243825674057
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 5.333682565833442e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.12070953845977783
+    }
+   },
+   {
+    "image": 124,
+    "motorcycle_pixels": 60,
+    "full": {
+     "recall": 0.0,
+     "score": 0.014814863912761211
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.01033334992825985
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006114646093919873
+    }
+   },
+   {
+    "image": 130,
+    "motorcycle_pixels": 48,
+    "full": {
+     "recall": 0.0,
+     "score": 0.3209918439388275
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.16691091656684875
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.014960942789912224
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.3343745172023773
+    }
+   },
+   {
+    "image": 132,
+    "motorcycle_pixels": 575,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01105530746281147
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.024841032922267914
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.03947075456380844
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.012757973745465279
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01314610242843628
+    }
+   },
+   {
+    "image": 134,
+    "motorcycle_pixels": 31,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01694807969033718
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.020353304222226143
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00991723034530878
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.01752655766904354
+    }
+   },
+   {
+    "image": 138,
+    "motorcycle_pixels": 376,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01366292405873537
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4459536671638489
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003486420027911663
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05610860511660576
+    }
+   },
+   {
+    "image": 159,
+    "motorcycle_pixels": 103,
+    "full": {
+     "recall": 0.0,
+     "score": 0.013161358423531055
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06430109590291977
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.05587077885866165
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.026227599009871483
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.024092836305499077
+    }
+   },
+   {
+    "image": 168,
+    "motorcycle_pixels": 1032,
+    "full": {
+     "recall": 0.058139532804489136,
+     "score": 0.2566259801387787
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2971878945827484
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001603879383765161
+    },
+    "no_bicycles": {
+     "recall": 0.00968992244452238,
+     "score": 0.09812600910663605
+    }
+   },
+   {
+    "image": 170,
+    "motorcycle_pixels": 3590,
+    "full": {
+     "recall": 0.0,
+     "score": 0.032454606145620346
+    },
+    "object_only": {
+     "recall": 0.416991651058197,
+     "score": 1.292694091796875
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002400236902758479
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04625489190220833
+    }
+   },
+   {
+    "image": 172,
+    "motorcycle_pixels": 549,
+    "full": {
+     "recall": 0.007285974454134703,
+     "score": 0.1598018854856491
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.40094712376594543
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010724479798227549
+    },
+    "no_bicycles": {
+     "recall": 0.08014571666717529,
+     "score": 0.38482746481895447
+    },
+    "no_riders": {
+     "recall": 0.025500910356640816,
+     "score": 0.32053500413894653
+    }
+   },
+   {
+    "image": 180,
+    "motorcycle_pixels": 230,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0014755085576325655
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.23839010298252106
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00011444843403296545
+    }
+   },
+   {
+    "image": 191,
+    "motorcycle_pixels": 2334,
+    "full": {
+     "recall": 0.1409597247838974,
+     "score": 0.3512599766254425
+    },
+    "object_only": {
+     "recall": 0.4357326328754425,
+     "score": 1.0903528928756714
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00011222035391256213
+    },
+    "no_bicycles": {
+     "recall": 0.08740359544754028,
+     "score": 0.3699508011341095
+    },
+    "no_riders": {
+     "recall": 0.08440445363521576,
+     "score": 0.3191662132740021
+    }
+   },
+   {
+    "image": 192,
+    "motorcycle_pixels": 11936,
+    "full": {
+     "recall": 0.1038036197423935,
+     "score": 0.1366833597421646
+    },
+    "object_only": {
+     "recall": 0.4475536346435547,
+     "score": 0.9265087246894836
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001042496645823121
+    },
+    "no_bicycles": {
+     "recall": 0.06375670433044434,
+     "score": 0.11195116490125656
+    }
+   },
+   {
+    "image": 205,
+    "motorcycle_pixels": 142,
+    "full": {
+     "recall": 0.7676056027412415,
+     "score": 1.1585948467254639
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.014984924346208572
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0021280008368194103
+    }
+   },
+   {
+    "image": 210,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.90625,
+     "score": 0.9514919519424438
+    },
+    "object_only": {
+     "recall": 0.956250011920929,
+     "score": 1.1830894947052002
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0003386876196600497
+    },
+    "no_bicycles": {
+     "recall": 0.925000011920929,
+     "score": 1.5828551054000854
+    },
+    "no_riders": {
+     "recall": 0.9375,
+     "score": 1.6014000177383423
+    }
+   },
+   {
+    "image": 218,
+    "motorcycle_pixels": 611,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0838308110833168
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.29963985085487366
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00012046389019815251
+    },
+    "no_riders": {
+     "recall": 0.009819967672228813,
+     "score": 0.08761873096227646
+    }
+   },
+   {
+    "image": 220,
+    "motorcycle_pixels": 27368,
+    "full": {
+     "recall": 0.0,
+     "score": 0.10518449544906616
+    },
+    "object_only": {
+     "recall": 0.12982314825057983,
+     "score": 0.48640939593315125
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010566039709374309
+    },
+    "no_bicycles": {
+     "recall": 0.0004750072839669883,
+     "score": 0.14384007453918457
+    }
+   },
+   {
+    "image": 221,
+    "motorcycle_pixels": 11294,
+    "full": {
+     "recall": 0.0,
+     "score": 0.04180815815925598
+    },
+    "object_only": {
+     "recall": 0.2932530641555786,
+     "score": 0.4427347779273987
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005832646507769823
+    },
+    "no_bicycles": {
+     "recall": 0.01035948283970356,
+     "score": 0.06778019666671753
+    }
+   },
+   {
+    "image": 234,
+    "motorcycle_pixels": 298,
+    "full": {
+     "recall": 0.0,
+     "score": 0.025995058938860893
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10141097754240036
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00021142777404747903
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03354348614811897
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.10375268757343292
+    }
+   },
+   {
+    "image": 235,
+    "motorcycle_pixels": 1977,
+    "full": {
+     "recall": 0.18968133628368378,
+     "score": 0.7061188817024231
+    },
+    "object_only": {
+     "recall": 0.5670207142829895,
+     "score": 0.8235369920730591
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 7.189471216406673e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.13342732191085815
+    }
+   },
+   {
+    "image": 236,
+    "motorcycle_pixels": 5656,
+    "full": {
+     "recall": 0.0,
+     "score": 0.19635501503944397
+    },
+    "object_only": {
+     "recall": 0.1695544570684433,
+     "score": 0.7616322636604309
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007314783520996571
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.16504421830177307
+    },
+    "no_riders": {
+     "recall": 0.004596888553351164,
+     "score": 0.2609328627586365
+    }
+   },
+   {
+    "image": 241,
+    "motorcycle_pixels": 359,
+    "full": {
+     "recall": 0.0,
+     "score": 0.21302632987499237
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.30959030985832214
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 6.561326881637797e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.1872238963842392
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1861896961927414
+    }
+   },
+   {
+    "image": 249,
+    "motorcycle_pixels": 197,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0012274800101295114
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.012271841987967491
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01728578470647335
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.002021381165832281
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.001954902894794941
+    }
+   },
+   {
+    "image": 250,
+    "motorcycle_pixels": 2238,
+    "full": {
+     "recall": 0.0,
+     "score": 0.7654605507850647
+    },
+    "object_only": {
+     "recall": 0.4647006392478943,
+     "score": 1.1021885871887207
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0004989581066183746
+    }
+   },
+   {
+    "image": 252,
+    "motorcycle_pixels": 56,
+    "full": {
+     "recall": 0.0,
+     "score": 0.07883236557245255
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2749708890914917
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 9.286661952501163e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.554952085018158
+    },
+    "no_riders": {
+     "recall": 0.0357142873108387,
+     "score": 0.3771267235279083
+    }
+   },
+   {
+    "image": 254,
+    "motorcycle_pixels": 100,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1960943341255188
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.9401501417160034
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006304013077169657
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.1623278707265854
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1622372418642044
+    }
+   },
+   {
+    "image": 256,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03728767856955528
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.009183350019156933
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00010878339526243508
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.041226375848054886
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03916263207793236
+    }
+   },
+   {
+    "image": 262,
+    "motorcycle_pixels": 2951,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02244831621646881
+    },
+    "object_only": {
+     "recall": 0.09793290495872498,
+     "score": 0.2139900028705597
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0018897465197369456
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.056423433125019073
+    }
+   },
+   {
+    "image": 263,
+    "motorcycle_pixels": 6870,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0985339805483818
+    },
+    "object_only": {
+     "recall": 0.030858805403113365,
+     "score": 0.31318435072898865
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006176223396323621
+    }
+   },
+   {
+    "image": 265,
+    "motorcycle_pixels": 4507,
+    "full": {
+     "recall": 0.16086088120937347,
+     "score": 0.3926592767238617
+    },
+    "object_only": {
+     "recall": 0.2802307605743408,
+     "score": 0.652753472328186
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0026468902360647917
+    },
+    "no_bicycles": {
+     "recall": 0.054359886795282364,
+     "score": 0.38344472646713257
+    },
+    "no_riders": {
+     "recall": 0.11848235875368118,
+     "score": 0.4663985073566437
+    }
+   },
+   {
+    "image": 266,
+    "motorcycle_pixels": 173,
+    "full": {
+     "recall": 0.0,
+     "score": 0.11325183510780334
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.002881172113120556
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00016477108874823898
+    }
+   },
+   {
+    "image": 324,
+    "motorcycle_pixels": 512,
+    "full": {
+     "recall": 0.013671875,
+     "score": 0.4518451988697052
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.0626602172851562
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004919805098325014
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.3632431924343109
+    }
+   },
+   {
+    "image": 328,
+    "motorcycle_pixels": 697,
+    "full": {
+     "recall": 0.29842180013656616,
+     "score": 0.491401344537735
+    },
+    "object_only": {
+     "recall": 0.09756097942590714,
+     "score": 0.8682995438575745
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 4.2191917600575835e-05
+    },
+    "no_riders": {
+     "recall": 0.5868005752563477,
+     "score": 0.923471212387085
+    }
+   },
+   {
+    "image": 343,
+    "motorcycle_pixels": 835,
+    "full": {
+     "recall": 0.0,
+     "score": 0.14126808941364288
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.5091301798820496
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004301598761230707
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.16969387233257294
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.6190999746322632
+    }
+   },
+   {
+    "image": 349,
+    "motorcycle_pixels": 407,
+    "full": {
+     "recall": 0.0,
+     "score": 0.04360584169626236
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.22559338808059692
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0003721163375303149
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.06772539019584656
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04741716384887695
+    }
+   },
+   {
+    "image": 353,
+    "motorcycle_pixels": 1300,
+    "full": {
+     "recall": 0.0,
+     "score": 0.17044496536254883
+    },
+    "object_only": {
+     "recall": 0.8061538338661194,
+     "score": 0.7031937837600708
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0002268974349135533
+    },
+    "no_bicycles": {
+     "recall": 0.6561538577079773,
+     "score": 0.26064160466194153
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.08649733662605286
+    }
+   },
+   {
+    "image": 354,
+    "motorcycle_pixels": 409,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1490311622619629
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.12232276797294617
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00013170010061003268
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.15368206799030304
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1779404878616333
+    }
+   },
+   {
+    "image": 355,
+    "motorcycle_pixels": 322,
+    "full": {
+     "recall": 0.0,
+     "score": 0.016875222325325012
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.11246789246797562
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 7.72815037635155e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.10698350518941879
+    }
+   },
+   {
+    "image": 364,
+    "motorcycle_pixels": 368,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1410355269908905
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.26969945430755615
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 7.010281115071848e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.050086598843336105
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.11640976369380951
+    }
+   },
+   {
+    "image": 366,
+    "motorcycle_pixels": 7032,
+    "full": {
+     "recall": 0.6578497886657715,
+     "score": 0.8822662234306335
+    },
+    "object_only": {
+     "recall": 0.4657280743122101,
+     "score": 1.9960435628890991
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008822430390864611
+    },
+    "no_bicycles": {
+     "recall": 0.7329351305961609,
+     "score": 1.6815423965454102
+    },
+    "no_riders": {
+     "recall": 0.5281569957733154,
+     "score": 0.7032005190849304
+    }
+   },
+   {
+    "image": 383,
+    "motorcycle_pixels": 135,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0792064368724823
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2091113030910492
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.001711311168037355
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.21658293902873993
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01655232533812523
+    }
+   },
+   {
+    "image": 384,
+    "motorcycle_pixels": 1940,
+    "full": {
+     "recall": 0.0,
+     "score": 0.4256046414375305
+    },
+    "object_only": {
+     "recall": 0.9768041372299194,
+     "score": 3.0050153732299805
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.999888213002123e-05
+    },
+    "no_bicycles": {
+     "recall": 0.7283505201339722,
+     "score": 1.2819072008132935
+    }
+   },
+   {
+    "image": 385,
+    "motorcycle_pixels": 3238,
+    "full": {
+     "recall": 0.030883261933922768,
+     "score": 0.11983349919319153
+    },
+    "object_only": {
+     "recall": 0.4092032313346863,
+     "score": 1.1225954294204712
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 2.98306840704754e-05
+    },
+    "no_bicycles": {
+     "recall": 0.13712167739868164,
+     "score": 0.2613910436630249
+    },
+    "no_riders": {
+     "recall": 0.03922174125909805,
+     "score": 0.12180289626121521
+    }
+   },
+   {
+    "image": 386,
+    "motorcycle_pixels": 417,
+    "full": {
+     "recall": 0.0,
+     "score": 0.1314632147550583
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.3846378326416016
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0013271993957459927
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.23748378455638885
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.12408856302499771
+    }
+   },
+   {
+    "image": 394,
+    "motorcycle_pixels": 1517,
+    "full": {
+     "recall": 0.0,
+     "score": 0.09838180989027023
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.12080219388008118
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01198865007609129
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.43234169483184814
+    }
+   },
+   {
+    "image": 395,
+    "motorcycle_pixels": 182,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0008125044987536967
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.031139791011810303
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011377547634765506
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.006389189511537552
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0019472289131954312
+    }
+   },
+   {
+    "image": 396,
+    "motorcycle_pixels": 388,
+    "full": {
+     "recall": 0.0,
+     "score": 0.005392205435782671
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.6218625903129578
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0028064055368304253
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.08963176608085632
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.029107535257935524
+    }
+   },
+   {
+    "image": 397,
+    "motorcycle_pixels": 169,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011075018905103207
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10812926292419434
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00013871572446078062
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0033234907314181328
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0005548171466216445
+    }
+   },
+   {
+    "image": 398,
+    "motorcycle_pixels": 158,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0032298772130161524
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1896073818206787
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002986653009429574
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.003657042980194092
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0018792807823047042
+    }
+   },
+   {
+    "image": 409,
+    "motorcycle_pixels": 164,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0157400481402874
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.021318623796105385
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0038213038351386786
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.053854893893003464
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.05838602036237717
+    }
+   },
+   {
+    "image": 410,
+    "motorcycle_pixels": 3908,
+    "full": {
+     "recall": 0.0,
+     "score": 0.5385891199111938
+    },
+    "object_only": {
+     "recall": 0.6120777726173401,
+     "score": 2.19584584236145
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017791762948036194
+    },
+    "no_bicycles": {
+     "recall": 0.586233377456665,
+     "score": 0.9470628499984741
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.5570086240768433
+    }
+   },
+   {
+    "image": 413,
+    "motorcycle_pixels": 117,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05066825449466705
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10706021636724472
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0027454441878944635
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.025904208421707153
+    }
+   },
+   {
+    "image": 420,
+    "motorcycle_pixels": 2241,
+    "full": {
+     "recall": 0.0,
+     "score": 0.012109490111470222
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4111882150173187
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 3.537344673532061e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.01690559647977352
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01006252784281969
+    }
+   },
+   {
+    "image": 422,
+    "motorcycle_pixels": 156,
+    "full": {
+     "recall": 0.0,
+     "score": 0.026931127533316612
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.16187021136283875
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005447753239423037
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.025330184027552605
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01449222769588232
+    }
+   },
+   {
+    "image": 434,
+    "motorcycle_pixels": 23,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03117113932967186
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.01705201528966427
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005445993505418301
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03717659413814545
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03817380219697952
+    }
+   },
+   {
+    "image": 437,
+    "motorcycle_pixels": 68,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011327790096402168
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10168908536434174
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 7.42645061109215e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.10426303744316101
+    }
+   },
+   {
+    "image": 438,
+    "motorcycle_pixels": 563,
+    "full": {
+     "recall": 0.0,
+     "score": 0.04897959530353546
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.5526120066642761
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011416111374273896
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04878050088882446
+    }
+   },
+   {
+    "image": 441,
+    "motorcycle_pixels": 221,
+    "full": {
+     "recall": 0.0,
+     "score": 0.018740348517894745
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.03246062248945236
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009059363044798374
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.004572760313749313
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.01100792083889246
+    }
+   },
+   {
+    "image": 463,
+    "motorcycle_pixels": 170,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008987238630652428
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07264123111963272
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0029186818283051252
+    }
+   },
+   {
+    "image": 474,
+    "motorcycle_pixels": 379,
+    "full": {
+     "recall": 0.0,
+     "score": 0.025671469047665596
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.23115932941436768
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0006263754330575466
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.051686834543943405
+    }
+   },
+   {
+    "image": 483,
+    "motorcycle_pixels": 208,
+    "full": {
+     "recall": 0.11057692766189575,
+     "score": 0.22881916165351868
+    },
+    "object_only": {
+     "recall": 0.30288463830947876,
+     "score": 0.7379066348075867
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.004991015885025263
+    },
+    "no_riders": {
+     "recall": 0.125,
+     "score": 0.24101148545742035
+    }
+   },
+   {
+    "image": 484,
+    "motorcycle_pixels": 184,
+    "full": {
+     "recall": 0.0,
+     "score": 0.17835542559623718
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.15473490953445435
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00019950522982981056
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.20043037831783295
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.08675169199705124
+    }
+   }
+  ]
+ },
+ "E8_cradiov4_s0": {
+  "summary": {
+   "full": {
+    "recall": 0.02774412017716195,
+    "score": 0.1377223826119359,
+    "images": 93
+   },
+   "object_only": {
+    "recall": 0.07676962983070983,
+    "score": 0.3009116225925985,
+    "images": 93
+   },
+   "no_object": {
+    "recall": 0.0,
+    "score": 0.06964755382017834,
+    "images": 93
+   },
+   "no_bicycles": {
+    "recall": 0.03790739458054304,
+    "score": 0.18149706990021372,
+    "images": 77
+   },
+   "no_riders": {
+    "recall": 0.010066470752159754,
+    "score": 0.10489446285340052,
+    "images": 57
+   }
+  },
+  "per_image": [
+   {
+    "image": 6,
+    "motorcycle_pixels": 4963,
+    "full": {
+     "recall": 0.8740680813789368,
+     "score": 2.2587101459503174
+    },
+    "object_only": {
+     "recall": 0.6469876766204834,
+     "score": 0.42218637466430664
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008872498292475939
+    },
+    "no_bicycles": {
+     "recall": 0.8416280150413513,
+     "score": 2.515393018722534
+    }
+   },
+   {
+    "image": 12,
+    "motorcycle_pixels": 1218,
+    "full": {
+     "recall": 0.0,
+     "score": 0.24531537294387817
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.055081941187381744
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.1397022008895874
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.26949650049209595
+    }
+   },
+   {
+    "image": 18,
+    "motorcycle_pixels": 1136,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0005490023177117109
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.04918687045574188
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01695583201944828
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0005288303946144879
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0005485519068315625
+    }
+   },
+   {
+    "image": 22,
+    "motorcycle_pixels": 153,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05757109448313713
+    },
+    "object_only": {
+     "recall": 0.5424836874008179,
+     "score": 0.47028565406799316
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.02578868716955185
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04298063740134239
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.3843846619129181
+    }
+   },
+   {
+    "image": 24,
+    "motorcycle_pixels": 1672,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03110085241496563
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.005253237672150135
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 2.4969154765130952e-05
+    }
+   },
+   {
+    "image": 26,
+    "motorcycle_pixels": 1519,
+    "full": {
+     "recall": 0.0,
+     "score": 0.004871987737715244
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.014161701314151287
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.012013156898319721
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.007069713901728392
+    }
+   },
+   {
+    "image": 29,
+    "motorcycle_pixels": 23098,
+    "full": {
+     "recall": 0.0,
+     "score": 0.11886025220155716
+    },
+    "object_only": {
+     "recall": 0.6637371182441711,
+     "score": 2.238586902618408
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0012529626255854964
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.021594319492578506
+    }
+   },
+   {
+    "image": 33,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.0,
+     "score": 0.025271229445934296
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0784490704536438
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.22991164028644562
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.17482969164848328
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.006822644267231226
+    }
+   },
+   {
+    "image": 35,
+    "motorcycle_pixels": 2254,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0002915415680035949
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0917186588048935
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.018484046682715416
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0002981333527714014
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0003027882776223123
+    }
+   },
+   {
+    "image": 38,
+    "motorcycle_pixels": 210,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05779561027884483
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.3041672706604004
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.03680182620882988
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.07124175131320953
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.061251070350408554
+    }
+   },
+   {
+    "image": 39,
+    "motorcycle_pixels": 601,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03693673014640808
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05833849310874939
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.06317969411611557
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02946470119059086
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.05353375896811485
+    }
+   },
+   {
+    "image": 40,
+    "motorcycle_pixels": 3256,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0022203354164958
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0353497713804245
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.11044403165578842
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.006979190744459629
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0033455563243478537
+    }
+   },
+   {
+    "image": 42,
+    "motorcycle_pixels": 279,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08332692831754684
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05654889717698097
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00030358086223714054
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.003907646983861923
+    }
+   },
+   {
+    "image": 45,
+    "motorcycle_pixels": 1057,
+    "full": {
+     "recall": 0.0,
+     "score": 0.12234901636838913
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.306626558303833
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002766114193946123
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.11304137110710144
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.07703081518411636
+    }
+   },
+   {
+    "image": 46,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.09657475352287292
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.052344441413879395
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003307994455099106
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.08175807446241379
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.035455457866191864
+    }
+   },
+   {
+    "image": 47,
+    "motorcycle_pixels": 225,
+    "full": {
+     "recall": 0.0,
+     "score": 0.15859408676624298
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.04163261130452156
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.04745963215827942
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.18443909287452698
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.15965762734413147
+    }
+   },
+   {
+    "image": 48,
+    "motorcycle_pixels": 7511,
+    "full": {
+     "recall": 0.0,
+     "score": 0.023757001385092735
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.04707913100719452
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.13072828948497772
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.014567431062459946
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.015555473044514656
+    }
+   },
+   {
+    "image": 49,
+    "motorcycle_pixels": 2999,
+    "full": {
+     "recall": 0.0,
+     "score": 0.10092027485370636
+    },
+    "object_only": {
+     "recall": 0.6638879776000977,
+     "score": 2.457259178161621
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.019883811473846436
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.010392959229648113
+    }
+   },
+   {
+    "image": 74,
+    "motorcycle_pixels": 668,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0014900437090545893
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.060303136706352234
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0002355073083890602
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.08323512226343155
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0013636526418849826
+    }
+   },
+   {
+    "image": 75,
+    "motorcycle_pixels": 4480,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0004567438445519656
+    },
+    "object_only": {
+     "recall": 0.0345982126891613,
+     "score": 0.2599365711212158
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010844782227650285
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0002757803595159203
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0006865034229122102
+    }
+   },
+   {
+    "image": 81,
+    "motorcycle_pixels": 947,
+    "full": {
+     "recall": 0.0,
+     "score": 0.009851288050413132
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06341042369604111
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.17641928791999817
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.01581462100148201
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.005034226458519697
+    }
+   },
+   {
+    "image": 89,
+    "motorcycle_pixels": 1619,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0014932999620214105
+    },
+    "object_only": {
+     "recall": 0.00926497858017683,
+     "score": 0.5730494260787964
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0005449209129437804
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.001177649712190032
+    }
+   },
+   {
+    "image": 90,
+    "motorcycle_pixels": 3959,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0036072703078389168
+    },
+    "object_only": {
+     "recall": 0.0015155342407524586,
+     "score": 0.1955646574497223
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.04471133276820183
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0006600795313715935
+    }
+   },
+   {
+    "image": 91,
+    "motorcycle_pixels": 137,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03775150328874588
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.017785189673304558
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0032774636056274176
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05160042271018028
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.033842746168375015
+    }
+   },
+   {
+    "image": 92,
+    "motorcycle_pixels": 258,
+    "full": {
+     "recall": 0.0,
+     "score": 0.004406710155308247
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07017217576503754
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.05471768602728844
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0531172938644886
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.00793454796075821
+    }
+   },
+   {
+    "image": 96,
+    "motorcycle_pixels": 206,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0005825312109664083
+    },
+    "object_only": {
+     "recall": 0.03883495181798935,
+     "score": 0.38904300332069397
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011486756848171353
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05111373960971832
+    }
+   },
+   {
+    "image": 100,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.0,
+     "score": 2.8695434593828395e-05
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.02356862463057041
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 6.338625098578632e-06
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 1.513720508228289e-05
+    }
+   },
+   {
+    "image": 102,
+    "motorcycle_pixels": 1111,
+    "full": {
+     "recall": 0.0,
+     "score": 0.44529086351394653
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2270898073911667
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.01136228907853365
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.4778670370578766
+    }
+   },
+   {
+    "image": 104,
+    "motorcycle_pixels": 49,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0003490672097541392
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0037919264286756516
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.09951521456241608
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.000585805217269808
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.004083655308932066
+    }
+   },
+   {
+    "image": 107,
+    "motorcycle_pixels": 618,
+    "full": {
+     "recall": 0.0,
+     "score": 0.6104491353034973
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 1.1609020233154297
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00035387431853450835
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.8417849540710449
+    }
+   },
+   {
+    "image": 110,
+    "motorcycle_pixels": 475,
+    "full": {
+     "recall": 0.006315789185464382,
+     "score": 1.6869412660598755
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2793996334075928
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009016436524689198
+    }
+   },
+   {
+    "image": 114,
+    "motorcycle_pixels": 439,
+    "full": {
+     "recall": 0.1138952225446701,
+     "score": 0.18302392959594727
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.009648039005696774
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.06811872869729996
+    },
+    "no_bicycles": {
+     "recall": 0.1116173192858696,
+     "score": 0.1388999968767166
+    }
+   },
+   {
+    "image": 124,
+    "motorcycle_pixels": 60,
+    "full": {
+     "recall": 0.0,
+     "score": 0.007016430143266916
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.022809140384197235
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0028938320465385914
+    }
+   },
+   {
+    "image": 130,
+    "motorcycle_pixels": 48,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00856307614594698
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.045234452933073044
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.010317409411072731
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.012521833181381226
+    }
+   },
+   {
+    "image": 132,
+    "motorcycle_pixels": 575,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008012361824512482
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.14534124732017517
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0029054349288344383
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.010228162631392479
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.010365050286054611
+    }
+   },
+   {
+    "image": 134,
+    "motorcycle_pixels": 31,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0070277489721775055
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.015275098383426666
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0032306252978742123
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.003386880038306117
+    }
+   },
+   {
+    "image": 138,
+    "motorcycle_pixels": 376,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01595865562558174
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.10859055072069168
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.11130669713020325
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.025540562346577644
+    }
+   },
+   {
+    "image": 159,
+    "motorcycle_pixels": 103,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02816498652100563
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.027020273730158806
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009980051778256893
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.006748720537871122
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.003152526216581464
+    }
+   },
+   {
+    "image": 168,
+    "motorcycle_pixels": 1032,
+    "full": {
+     "recall": 0.24806201457977295,
+     "score": 0.3504278063774109
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.03470607101917267
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0010016501182690263
+    },
+    "no_bicycles": {
+     "recall": 0.3372093141078949,
+     "score": 0.4658156931400299
+    }
+   },
+   {
+    "image": 170,
+    "motorcycle_pixels": 3590,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0005247345543466508
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2537030577659607
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.011752302758395672
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0005061055417172611
+    }
+   },
+   {
+    "image": 172,
+    "motorcycle_pixels": 549,
+    "full": {
+     "recall": 0.0,
+     "score": 0.14461055397987366
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.2638605833053589
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0026452429592609406
+    },
+    "no_bicycles": {
+     "recall": 0.21311475336551666,
+     "score": 0.4751029908657074
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04858824610710144
+    }
+   },
+   {
+    "image": 180,
+    "motorcycle_pixels": 230,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00030374809284694493
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.01982007920742035
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00032614305382594466
+    }
+   },
+   {
+    "image": 191,
+    "motorcycle_pixels": 2334,
+    "full": {
+     "recall": 0.0,
+     "score": 0.044311489909887314
+    },
+    "object_only": {
+     "recall": 0.014995715580880642,
+     "score": 0.7557888627052307
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.008152440190315247
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04016454517841339
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.052944060415029526
+    }
+   },
+   {
+    "image": 192,
+    "motorcycle_pixels": 11936,
+    "full": {
+     "recall": 0.021028820425271988,
+     "score": 0.05503932386636734
+    },
+    "object_only": {
+     "recall": 0.3667895495891571,
+     "score": 1.3192063570022583
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009617850184440613
+    },
+    "no_bicycles": {
+     "recall": 0.010723860934376717,
+     "score": 0.15292935073375702
+    }
+   },
+   {
+    "image": 205,
+    "motorcycle_pixels": 142,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05172423645853996
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1398482769727707
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.003830536035820842
+    }
+   },
+   {
+    "image": 210,
+    "motorcycle_pixels": 160,
+    "full": {
+     "recall": 0.0,
+     "score": 0.4185006618499756
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4517349302768707
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007186232251115143
+    },
+    "no_bicycles": {
+     "recall": 0.012500000186264515,
+     "score": 0.8973025679588318
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.5483672022819519
+    }
+   },
+   {
+    "image": 218,
+    "motorcycle_pixels": 611,
+    "full": {
+     "recall": 0.0,
+     "score": 0.022155819460749626
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.21588285267353058
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0034325728192925453
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.014663668349385262
+    }
+   },
+   {
+    "image": 220,
+    "motorcycle_pixels": 27368,
+    "full": {
+     "recall": 0.0,
+     "score": 0.027772288769483566
+    },
+    "object_only": {
+     "recall": 0.12821543216705322,
+     "score": 0.2697359025478363
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.030599847435951233
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.046383969485759735
+    }
+   },
+   {
+    "image": 221,
+    "motorcycle_pixels": 11294,
+    "full": {
+     "recall": 0.13582433760166168,
+     "score": 0.5329765677452087
+    },
+    "object_only": {
+     "recall": 0.4744111895561218,
+     "score": 1.1095187664031982
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.2219400405883789
+    },
+    "no_bicycles": {
+     "recall": 0.1466265320777893,
+     "score": 0.2457786649465561
+    }
+   },
+   {
+    "image": 234,
+    "motorcycle_pixels": 298,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0012099917512387037
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.29633450508117676
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00033186221844516695
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0013608380686491728
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0007544044638052583
+    }
+   },
+   {
+    "image": 235,
+    "motorcycle_pixels": 1977,
+    "full": {
+     "recall": 0.0,
+     "score": 0.7736132144927979
+    },
+    "object_only": {
+     "recall": 0.3292867839336395,
+     "score": 0.5490922927856445
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00018355691281612962
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 1.028050184249878
+    }
+   },
+   {
+    "image": 236,
+    "motorcycle_pixels": 5656,
+    "full": {
+     "recall": 0.0,
+     "score": 0.03536730632185936
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.24493171274662018
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0008259990136139095
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03500398248434067
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.035754792392253876
+    }
+   },
+   {
+    "image": 241,
+    "motorcycle_pixels": 359,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0007181089604273438
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.013107070699334145
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007187416777014732
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0009734462946653366
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0007418357417918742
+    }
+   },
+   {
+    "image": 249,
+    "motorcycle_pixels": 197,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00041933622560463846
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0008252838742919266
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0011086855083703995
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0007576895877718925
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0005007260479032993
+    }
+   },
+   {
+    "image": 250,
+    "motorcycle_pixels": 2238,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008353199809789658
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.035314321517944336
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007306068437173963
+    }
+   },
+   {
+    "image": 252,
+    "motorcycle_pixels": 56,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008547218516469002
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.009071821346879005
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009237936697900295
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02372869662940502
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0399300642311573
+    }
+   },
+   {
+    "image": 254,
+    "motorcycle_pixels": 100,
+    "full": {
+     "recall": 0.0,
+     "score": 0.037434596568346024
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.05237075686454773
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0017802801448851824
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05888725072145462
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03563748300075531
+    }
+   },
+   {
+    "image": 256,
+    "motorcycle_pixels": 143,
+    "full": {
+     "recall": 0.0,
+     "score": 0.014404579997062683
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.03475874289870262
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002802079077810049
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.023275837302207947
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.015166819095611572
+    }
+   },
+   {
+    "image": 262,
+    "motorcycle_pixels": 2951,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02603975683450699
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07290985435247421
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.10219932347536087
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.05907308682799339
+    }
+   },
+   {
+    "image": 263,
+    "motorcycle_pixels": 6870,
+    "full": {
+     "recall": 0.2647743821144104,
+     "score": 0.9008156657218933
+    },
+    "object_only": {
+     "recall": 0.0005822416278533638,
+     "score": 0.41032546758651733
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007325423881411552
+    }
+   },
+   {
+    "image": 265,
+    "motorcycle_pixels": 4507,
+    "full": {
+     "recall": 0.09962280839681625,
+     "score": 0.2585325539112091
+    },
+    "object_only": {
+     "recall": 0.35855337977409363,
+     "score": 0.9908690452575684
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00048562753363512456
+    },
+    "no_bicycles": {
+     "recall": 0.019303306937217712,
+     "score": 0.2143610119819641
+    },
+    "no_riders": {
+     "recall": 0.15043266117572784,
+     "score": 0.2836422026157379
+    }
+   },
+   {
+    "image": 266,
+    "motorcycle_pixels": 173,
+    "full": {
+     "recall": 0.0,
+     "score": 0.3129773736000061
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.014053032733500004
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0005478783277794719
+    }
+   },
+   {
+    "image": 324,
+    "motorcycle_pixels": 512,
+    "full": {
+     "recall": 0.0,
+     "score": 0.12051403522491455
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.24873274564743042
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.005755985621362925
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.12889903783798218
+    }
+   },
+   {
+    "image": 328,
+    "motorcycle_pixels": 697,
+    "full": {
+     "recall": 0.0,
+     "score": 0.04059704393148422
+    },
+    "object_only": {
+     "recall": 0.018651362508535385,
+     "score": 0.07348116487264633
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.026705825701355934
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.06753864884376526
+    }
+   },
+   {
+    "image": 343,
+    "motorcycle_pixels": 835,
+    "full": {
+     "recall": 0.0,
+     "score": 0.10949435085058212
+    },
+    "object_only": {
+     "recall": 0.26227545738220215,
+     "score": 0.6103459000587463
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.013446694239974022
+    },
+    "no_bicycles": {
+     "recall": 0.19161677360534668,
+     "score": 0.6112537384033203
+    },
+    "no_riders": {
+     "recall": 0.3520958125591278,
+     "score": 1.200724482536316
+    }
+   },
+   {
+    "image": 349,
+    "motorcycle_pixels": 407,
+    "full": {
+     "recall": 0.0,
+     "score": 0.010691097006201744
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.052349675446748734
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00032214238308370113
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.010620847344398499
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.009327919222414494
+    }
+   },
+   {
+    "image": 353,
+    "motorcycle_pixels": 1300,
+    "full": {
+     "recall": 0.0,
+     "score": 0.05177166312932968
+    },
+    "object_only": {
+     "recall": 0.3100000023841858,
+     "score": 0.880633533000946
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.13430288434028625
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.03613761439919472
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.1407054364681244
+    }
+   },
+   {
+    "image": 354,
+    "motorcycle_pixels": 409,
+    "full": {
+     "recall": 0.0,
+     "score": 0.5104140639305115
+    },
+    "object_only": {
+     "recall": 0.6356968283653259,
+     "score": 1.9601960182189941
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 1.9747837781906128
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 1.5937554836273193
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.5238103270530701
+    }
+   },
+   {
+    "image": 355,
+    "motorcycle_pixels": 322,
+    "full": {
+     "recall": 0.0,
+     "score": 0.022633550688624382
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.091579869389534
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.3364880681037903
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.08701824396848679
+    }
+   },
+   {
+    "image": 364,
+    "motorcycle_pixels": 368,
+    "full": {
+     "recall": 0.0,
+     "score": 0.02441757172346115
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1277075707912445
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.6814830899238586
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.028176970779895782
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.03396429121494293
+    }
+   },
+   {
+    "image": 366,
+    "motorcycle_pixels": 7032,
+    "full": {
+     "recall": 0.801478922367096,
+     "score": 0.5965717434883118
+    },
+    "object_only": {
+     "recall": 0.6234356760978699,
+     "score": 0.5952363610267639
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.009335597045719624
+    },
+    "no_bicycles": {
+     "recall": 0.7893913388252258,
+     "score": 1.7830151319503784
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.6281880140304565
+    }
+   },
+   {
+    "image": 383,
+    "motorcycle_pixels": 135,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0015858897240832448
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.010049919597804546
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.019256265833973885
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0077269007451832294
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0010544138494879007
+    }
+   },
+   {
+    "image": 384,
+    "motorcycle_pixels": 1940,
+    "full": {
+     "recall": 0.0,
+     "score": 0.11942469328641891
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.4952937662601471
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.41291484236717224
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.21874268352985382
+    }
+   },
+   {
+    "image": 385,
+    "motorcycle_pixels": 3238,
+    "full": {
+     "recall": 0.015132797881960869,
+     "score": 0.08574235439300537
+    },
+    "object_only": {
+     "recall": 0.4095120429992676,
+     "score": 1.3187514543533325
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006183634512126446
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.16568151116371155
+    },
+    "no_riders": {
+     "recall": 0.03953057527542114,
+     "score": 0.11098109930753708
+    }
+   },
+   {
+    "image": 386,
+    "motorcycle_pixels": 417,
+    "full": {
+     "recall": 0.0,
+     "score": 0.008565086871385574
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.12025640159845352
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002277383813634515
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.002026911359280348
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.006495936308056116
+    }
+   },
+   {
+    "image": 394,
+    "motorcycle_pixels": 1517,
+    "full": {
+     "recall": 0.0,
+     "score": 0.08500204235315323
+    },
+    "object_only": {
+     "recall": 0.058009225875139236,
+     "score": 1.013353705406189
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.16988860070705414
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.1813388168811798
+    }
+   },
+   {
+    "image": 395,
+    "motorcycle_pixels": 182,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0016941801877692342
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.15226593613624573
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.002868462121114135
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0032557309605181217
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.002164809964597225
+    }
+   },
+   {
+    "image": 396,
+    "motorcycle_pixels": 388,
+    "full": {
+     "recall": 0.0,
+     "score": 0.06683678925037384
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.001875555026344955
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.010860074311494827
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.2592267692089081
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.05352305620908737
+    }
+   },
+   {
+    "image": 397,
+    "motorcycle_pixels": 169,
+    "full": {
+     "recall": 0.0,
+     "score": 0.01746259815990925
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0221981480717659
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.007568777073174715
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.004215238615870476
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.019446000456809998
+    }
+   },
+   {
+    "image": 398,
+    "motorcycle_pixels": 158,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0008093051146715879
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0009760258835740387
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00044148118468001485
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0006991291884332895
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0005370095605030656
+    }
+   },
+   {
+    "image": 409,
+    "motorcycle_pixels": 164,
+    "full": {
+     "recall": 0.0,
+     "score": 0.001560018863528967
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.0019062752835452557
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0007097081979736686
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0021215295419096947
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.0018471871735528111
+    }
+   },
+   {
+    "image": 410,
+    "motorcycle_pixels": 3908,
+    "full": {
+     "recall": 0.0,
+     "score": 0.09405467659235
+    },
+    "object_only": {
+     "recall": 0.5478505492210388,
+     "score": 1.2465202808380127
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.39975106716156006
+    },
+    "no_bicycles": {
+     "recall": 0.24513816833496094,
+     "score": 0.44111281633377075
+    },
+    "no_riders": {
+     "recall": 0.03172978386282921,
+     "score": 0.21135565638542175
+    }
+   },
+   {
+    "image": 413,
+    "motorcycle_pixels": 117,
+    "full": {
+     "recall": 0.0,
+     "score": 0.035001665353775024
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06348063796758652
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.00476117106154561
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.04865191876888275
+    }
+   },
+   {
+    "image": 420,
+    "motorcycle_pixels": 2241,
+    "full": {
+     "recall": 0.0,
+     "score": 0.012428431771695614
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.1064448282122612
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.006737555377185345
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.009239119477570057
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.008212408050894737
+    }
+   },
+   {
+    "image": 422,
+    "motorcycle_pixels": 156,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0360659658908844
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.00459683733060956
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.062393855303525925
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.029323764145374298
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.04031555727124214
+    }
+   },
+   {
+    "image": 434,
+    "motorcycle_pixels": 23,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0006659803912043571
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.002974987495690584
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.011554052121937275
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0005477449158206582
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.000498781562782824
+    }
+   },
+   {
+    "image": 437,
+    "motorcycle_pixels": 68,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00231810100376606
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.02646956779062748
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0009051231318153441
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0013766636839136481
+    }
+   },
+   {
+    "image": 438,
+    "motorcycle_pixels": 563,
+    "full": {
+     "recall": 0.0,
+     "score": 0.20415985584259033
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.09033451229333878
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0015171776758506894
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.07552946358919144
+    }
+   },
+   {
+    "image": 441,
+    "motorcycle_pixels": 221,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0016279825940728188
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.11486117541790009
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.2583346664905548
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.0021251514554023743
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.007427159696817398
+    }
+   },
+   {
+    "image": 463,
+    "motorcycle_pixels": 170,
+    "full": {
+     "recall": 0.0,
+     "score": 0.0015016166726127267
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.022178251296281815
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0001325889170402661
+    }
+   },
+   {
+    "image": 474,
+    "motorcycle_pixels": 379,
+    "full": {
+     "recall": 0.0,
+     "score": 0.015587671659886837
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.349997341632843
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 6.308360025286674e-05
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.02335684932768345
+    }
+   },
+   {
+    "image": 483,
+    "motorcycle_pixels": 208,
+    "full": {
+     "recall": 0.0,
+     "score": 0.00507986918091774
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.07432317733764648
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.0013473732396960258
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.06136326864361763
+    }
+   },
+   {
+    "image": 484,
+    "motorcycle_pixels": 184,
+    "full": {
+     "recall": 0.0,
+     "score": 0.011639731004834175
+    },
+    "object_only": {
+     "recall": 0.0,
+     "score": 0.06544746458530426
+    },
+    "no_object": {
+     "recall": 0.0,
+     "score": 0.014325564727187157
+    },
+    "no_bicycles": {
+     "recall": 0.0,
+     "score": 0.014741361141204834
+    },
+    "no_riders": {
+     "recall": 0.0,
+     "score": 0.02180456556379795
+    }
+   }
+  ]
+ }
+}

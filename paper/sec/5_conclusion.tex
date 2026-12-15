@@ -5,4 +5,10 @@ Training both tasks together costs little for either encoder, and C-RADIOv4 stay
 
 C-RADIOv4 is also better at recognizing classes that were hidden during training, but both encoders recover little beyond motorcycle (RQ3). They need mask pooling for this, because the trained classifier prefers related classes that it has seen. Fine-tuning the encoder improves the base classes and weakens the recognition of motorcycle, so a frozen encoder remains the safer choice when new classes matter.
 
-\paragraph{Limits.} One dataset. One model size. One seed so far. A shorter schedule than in published work. The box head was chosen on validation. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher.
+Low-rank adaptation keeps the hidden class that full fine-tuning loses and still improves the trained classes a little (RQ4). It changes so few weights that the features stay close to the text, and a distillation term on top adds nothing. Whether the small gains come from the adaptation itself or from the longer training is still open.
+
+Neither encoder is robust to small adversarial perturbations (RQ5). C-RADIOv4 only looks more robust against weak attacks, and its perturbations fool SigLIP2 better than the reverse. It does resist an attack on a single patch, which can wipe out the prediction of SigLIP2. Both encoders rest their predictions on the object, not on its surroundings.
+
+\paragraph{Limits.} One dataset. One model size. One seed so far. A shorter schedule than in published work. The box head was chosen on validation. Four hidden classes. C-RADIOv4 learned from a larger SigLIP2 model, so we compare a student with a relative of its teacher. LoRA was trained for a shorter schedule than full fine-tuning. The attacks assume full access to the model and use 100 validation images; we test no defense.
+
+\paragraph{Use of AI tools.} We used AI coding assistants (Gemini in Antigravity and Claude Code) to write and review code, set up the computing environment, run and monitor experiments, and edit the text. The authors set the research questions and the protocol, and checked every result and claim.

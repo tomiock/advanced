@@ -1,4 +1,5 @@
 \section{Method}
+\label{sec:method}
 \cref{fig:architecture} summarizes the architecture; only the frozen vision encoder varies between runs.
 
 \paragraph{Frozen encoders and adapter.}
@@ -49,5 +50,26 @@ To measure multi-task transfer, we train each task alone with the same head and 
 \end{equation}
 Here $T=2$, $M_t$ is mIoU for segmentation and box AP for detection, and $MT$ and $ST$ denote the joint and the single-task model. $\Delta_{MT}$ is thus the average relative change, in percent, that joint training causes in each task. A value of 0 means that joint training neither helps nor hurts on average, a positive value means that the tasks help each other, and a negative value means that sharing one head costs accuracy. It cannot fall below $-100$, when a task drops to zero, and has no fixed upper bound. Because the changes are relative, a 10\% gain in one task and a 10\% loss in the other cancel out to 0.
 The segmentation-only model drops the box loss and box matching cost. The detection-only model supervises only \emph{thing} targets while retaining the mask loss required by masked attention; ``detection only'' therefore means no \emph{stuff} supervision, not no masks.
+
+\paragraph{Adapting the encoder.}
+Besides frozen encoders, we test two ways to train them. Full fine-tuning updates every layer that computes the patch features, with a layer-wise learning-rate decay~\cite{beit,eomt}. LoRA~\cite{lora} keeps the encoder weights fixed and adds a trainable low-rank update to the query, key, value and output projections of all 27 attention blocks:
+\begin{equation}
+W x \;\rightarrow\; W x + \tfrac{\alpha}{r}\, B A x,
+\end{equation}
+with rank $r{=}8$ and $\alpha{=}16$. $B$ starts at zero, so training starts from the frozen encoder. This adds \num{trust/lora/siglip2/params}M parameters to SigLIP2 and \num{trust/lora/cradiov4/params}M to C-RADIOv4. To keep the features close to the text space, we can add a Learning-without-Forgetting term~\cite{lwf} that compares the text-aligned features $F$ of the adapted encoder with those of the original one, which we obtain by switching the low-rank updates off:
+\begin{equation}
+\mathcal{L}_{LwF} = \frac{\lambda}{HW}\sum_{i}\left(1-\cos\!\left(F_i, F_i^{orig}\right)\right).
+\end{equation}
+The layers that map patches into the text space and the text encoder stay frozen in all cases.
+
+\paragraph{Adversarial attacks.}
+An attacker adds a small perturbation $\delta$ to the image $x\in[0,1]$ to make the model wrong. We attack the quantity that we evaluate: the semantic map $S(x)=\sum_q p(c\mid q)\,\sigma(M_q)$ that gives the mIoU, with the cross-entropy $\mathcal{L}$ against the ground truth $y$. FGSM~\cite{fgsm} takes a single step, $\delta=\epsilon\,\mathrm{sign}\,\nabla_x\mathcal{L}$. PGD~\cite{pgd} takes several smaller steps of size $a$ from a random start and clips after each one:
+\begin{equation}
+\delta \leftarrow \mathrm{clip}_{[-\epsilon,\epsilon]}\!\left(\delta + a\,\mathrm{sign}\,\nabla_\delta \mathcal{L}\big(S(x+\delta), y\big)\right).
+\end{equation}
+The budget $\epsilon$ limits the change of every pixel value ($\ell_\infty$) and applies before each encoder's own normalization, so it means the same change of the image for both encoders. We also limit the \emph{number} of changed pixels instead ($\ell_0$)~\cite{onepixel,advpatch}: one $16{\times}16$ square, the size of one patch token, which may take any colour. A perturbation made on one model can also be given to the other one, which tests whether it transfers.
+
+\paragraph{Occlusion.}
+To see what a prediction rests on, we paint parts of the image grey and check whether the prediction survives~\cite{occlusion}. Unlike gradient maps, this needs no access to the model's internals and works the same for both encoders.
 
 \input{figs/e1_pred_lp}

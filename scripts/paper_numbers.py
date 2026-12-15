@@ -36,7 +36,12 @@ def sources(folder):
 def collect(folder):
     values, schedules, runs = defaultdict(list), set(), sources(folder)
     for f in sorted(Path(folder).glob("[EP]*_s*.json")):
-        run, who, _ = re.fullmatch(r"([EP]\d+[a-z]*)_(\w+)_s(\d+)", f.stem).groups()
+        m = re.fullmatch(r"([EP]\d+[a-z]*)_(\w+)_s(\d+)", f.stem)
+        if not m or m[1].startswith(("E15", "E16")):  # attack and occlusion runs: summarized in trustworthy.json
+            continue
+        run, who, _ = m.groups()
+        if run == "E6" and who.startswith("E8lora"):  # mask pooling on the LoRA runs: E6lora/..., E6loralwf/...
+            run, who = "E6" + who.split("_")[0][2:], who.split("_", 1)[1]
         data = json.loads(f.read_text())
         config = data.pop("config", None)
         data.pop("origin", None)
@@ -46,7 +51,7 @@ def collect(folder):
                 schedules.add((steps, round(steps * config["micro_batch"] * config["accumulate"] / 2975)))
             for k, v in flatten(data):
                 values[f"{prefix}/{who}{k}"].append(v)
-    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops"), ("joint_progress", "progress")):
+    for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops"), ("joint_progress", "progress"), ("trustworthy", "trust")):
         for k, v in flatten(json.loads((Path(folder) / f"{file}.json").read_text())):
             values[f"{prefix}{k}"].append(v)
     for f in sorted(Path(folder).glob("novel_masks_*_s0.json")):
@@ -62,7 +67,7 @@ def show(v):
     """Counts in full with separators, everything else with one decimal, plus the spread over seeds."""
     if all(isinstance(x, int) for x in v):
         return f"{v[0]:,}".replace(",", "{,}")
-    return f"{mean(v):.1f}" + (rf"$\pm${stdev(v):.1f}" if len(v) > 1 else "")
+    return f"{mean(v):.1f}".replace("-", "$-$") + (rf"$\pm${stdev(v):.1f}" if len(v) > 1 else "")
 
 
 def derive(values):

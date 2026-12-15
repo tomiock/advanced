@@ -27,3 +27,11 @@ workers: 16
 log_conflict_every: 100  # optimizer steps between gradient-conflict measurements (joint runs only); multiple of 20
 compile: true          # torch.compile on encoder, adapter and decoder layers
 seed: 0
+
+# LoRA & LwF (Extension A)
+lora_rank: 0
+lora_alpha: 16
+lora_lr: null
+lwf_weight: 0.0
+init_from: null
+grad_checkpointing: false

@@ -53,7 +53,7 @@ if __name__ == "__main__":
     torch.set_float32_matmul_precision("high")
     out = {"config": cfg, "checkpoint": run}
     passes = [(name, w, False) for name, w in VARIANTS.items()]
-    if cfg.get("finetune"):
+    if cfg.get("finetune") or cfg.get("lora_rank", 0) > 0:
         passes += [(f"{name}_original", VARIANTS[name], True) for name in ("ensemble", "pool")]
     for name, weights, original in passes:
         if original and model.original is None:
@@ -65,5 +65,9 @@ if __name__ == "__main__":
         print("   ", {c: round(out[name]["IoU"][c], 1) for c in ("motorcycle", "train", "traffic light", "terrain")},
               {c: round(out[name]["AP_class"][c], 1) for c in ("motorcycle", "train")}, flush=True)
     if limit is None:
-        prefix = "E6ft" if cfg.get("finetune") else "E6"
-        Path(f"results/{prefix}_{cfg['encoder']}_s{cfg['seed']}.json").write_text(json.dumps(out, indent=1))
+        if cfg.get("lora_rank", 0) > 0:
+            out_path = Path(f"results/E6_{run}.json")
+        else:
+            prefix = "E6ft" if cfg.get("finetune") else "E6"
+            out_path = Path(f"results/{prefix}_{cfg['encoder']}_s{cfg['seed']}.json")
+        out_path.write_text(json.dumps(out, indent=1))

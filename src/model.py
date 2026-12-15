@@ -13,6 +13,7 @@ from src.adapters import Pyramid
 from src.cityscapes import CLASSES, FIRST_THING, NOVEL, THINGS, JointCityscapes, build_targets, miou, semantic, \
     update_confusion
 from src.encoders import build_encoder
+from src.encoders.lora import disable_lora, inject_lora
 from src.heads import Head, TextClassifier
 from src.heads.criterion import Criterion, xyxy
 
@@ -28,8 +29,18 @@ class JointModel(L.LightningModule):
         self.novel = NOVEL if cfg["open_vocab"] else []
         self.encoder = build_encoder(cfg["encoder"])
         self.finetune = cfg.get("finetune", False)  # runs before E8 do not have this key
+        self.lora_rank = cfg.get("lora_rank", 0)
+        self.lwf_weight = cfg.get("lwf_weight", 0.0)
         if self.finetune:
+            assert not self.lora_rank, "Use either finetune or lora_rank, not both"
             self.encoder.unfreeze()
+        elif self.lora_rank > 0:
+            inject_lora(self.encoder, r=self.lora_rank, alpha=cfg.get("lora_alpha", 16))
+        if cfg.get("grad_checkpointing", False):
+            if hasattr(self.encoder, "vision") and hasattr(self.encoder.vision, "gradient_checkpointing_enable"):
+                self.encoder.vision.gradient_checkpointing_enable()
+            elif hasattr(self.encoder, "radio") and hasattr(self.encoder.radio.model, "set_grad_checkpointing"):
+                self.encoder.radio.model.set_grad_checkpointing(True)
         self.adapter = Pyramid(self.encoder.dim)
         classifier = None
         if cfg["open_vocab"]:
@@ -40,17 +51,22 @@ class JointModel(L.LightningModule):
                          cfg.get("box_from_mask", False))  # runs before D20 may not have this key
         self.criterion = Criterion(len(CLASSES), boxes=cfg["task"] != "seg")
         self.adapter.to(memory_format=torch.channels_last)
+        if cfg.get("init_from"):
+            saved = torch.load(cfg["init_from"], map_location="cpu", weights_only=False)
+            missing, unexpected = self.load_state_dict(saved["state_dict"], strict=False)
+            assert not unexpected, f"Unexpected keys in init_from: {unexpected[:5]}"
         if cfg["compile"]:
             # In place, so parameter names and checkpoints do not change. The criterion stays eager: the number
             # of objects differs per image and matching runs on the CPU.
-            self.encoder.compile()
+            if not self.lora_rank:
+                self.encoder.compile()
             self.adapter.compile()
             for layer in self.head.compilable():
                 layer.compile()
 
     def forward(self, images):
         """images: uint8 B×3×H×W"""
-        with torch.set_grad_enabled(self.finetune and torch.is_grad_enabled()):
+        with torch.set_grad_enabled((self.finetune or self.lora_rank > 0) and torch.is_grad_enabled()):
             features = self.encoder(images.float() / 255)["res5"]
         return self.head(self.adapter(features.contiguous(memory_format=torch.channels_last)))
 
@@ -61,8 +77,20 @@ class JointModel(L.LightningModule):
         if self.cfg["task"] == "joint" and (self.global_step + 1) % self.cfg["log_conflict_every"] == 0 \
                 and (index + 1) % self.cfg["accumulate"] == 0:
             self.log_dict(self.conflict(images, targets))
-        groups, parts = self.criterion.total(self(images), targets)
-        loss = sum(groups.values())
+        if self.lwf_weight > 0 and self.lora_rank > 0:
+            x = images.float() / 255
+            res5 = self.encoder(x)["res5"]
+            out = self.head(self.adapter(res5.contiguous(memory_format=torch.channels_last)))
+            aligned_tuned = self.encoder.align(res5).float()
+            with torch.no_grad(), disable_lora(self.encoder):
+                aligned_ref = self.encoder.text_aligned_features(x).float()
+            loss_lwf = self.lwf_weight * (1.0 - F.cosine_similarity(aligned_tuned, aligned_ref, dim=1)).mean()
+            self.log("train/lwf", loss_lwf)
+        else:
+            out = self(images)
+            loss_lwf = 0.0
+        groups, parts = self.criterion.total(out, targets)
+        loss = sum(groups.values()) + loss_lwf
         self.log("train/loss", loss, prog_bar=True)
         self.log_dict({f"train/{k}": v for k, v in parts.items()})
         return loss
@@ -150,6 +178,10 @@ class JointModel(L.LightningModule):
         groups = [{"params": decay, "weight_decay": self.cfg["weight_decay"]}, {"params": no_decay, "weight_decay": 0.0}]
         poly = lambda i: max(1 - i / self.cfg["steps"], 0) ** 0.9
         schedules = [poly, poly]
+        if self.lora_rank > 0:
+            lora_ps = [p for p in self.encoder.parameters() if p.requires_grad]
+            groups.append({"params": lora_ps, "weight_decay": 0.0, "lr": self.cfg.get("lora_lr") or self.cfg["lr"]})
+            schedules.append(poly)
         if self.finetune:
             layers = {}
             for n, p in self.encoder.named_parameters():
