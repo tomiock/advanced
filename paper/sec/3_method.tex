@@ -47,6 +47,7 @@ To measure multi-task transfer, we train each task alone with the same head and 
 \begin{equation}
 \Delta_{MT} = \frac{100}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}.
 \end{equation}
+Here $T=2$, $M_t$ is mIoU for segmentation and box AP for detection, and $MT$ and $ST$ denote the joint and the single-task model. $\Delta_{MT}$ is thus the average relative change, in percent, that joint training causes in each task. A value of 0 means that joint training neither helps nor hurts on average, a positive value means that the tasks help each other, and a negative value means that sharing one head costs accuracy. It cannot fall below $-100$, when a task drops to zero, and has no fixed upper bound. Because the changes are relative, a 10\% gain in one task and a 10\% loss in the other cancel out to 0.
 The segmentation-only model drops the box loss and box matching cost. The detection-only model supervises only \emph{thing} targets while retaining the mask loss required by masked attention; ``detection only'' therefore means no \emph{stuff} supervision, not no masks.
 
 \input{figs/e1_pred_lp}
