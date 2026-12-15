@@ -39,7 +39,7 @@ College project, written up as a paper. **Question:** is C-RADIOv4 (agglomerativ
 
 ## Paper
 - `paper/main.tex` on the official CVPR 2027 template, sections in `paper/sec/`. Build: `cd paper && latexmk -pdf main.tex`.
-- Section 4 is "Experiments": 4.1 setup, then one subsection per research question, opened by `\rqbox{n}{question}` and followed by the results that answer it: RQ1 frozen features (E1), RQ2 multi-task joint training (E2–E4), RQ3 open vocabulary (E5–E8). Do not mention RQs before that.
+- Section 4 is "Experiments": 4.1 setup, then one subsection per research question, opened by `\rqbox{n}{question}` and followed by the results that answer it: RQ1 frozen features (E1), RQ2 multi-task joint training (E2–E4), RQ3 open vocabulary (E5–E8), RQ4 adapting the encoder (E8, `E8lora`, `E8loralwf`), RQ5 robustness and occlusion (E15, E16). Do not mention RQs before that.
 - **Every figure is drawn by LaTeX**, one file per figure in `paper/figs/`, shared look in `paper/figstyle.tex`. Python only exports data (`paper/data/`) and bare image panels (`paper/panels/`): `scripts/e1_figures.py`, `scripts/run_figures.py E4`, `scripts/dataset_stats.py`. No matplotlib.
 - Plot style: boxed axes, `gray!20` grid, SigLIP2 = `cvprblue`, C-RADIOv4 = `okorange`, 0.9 pt lines with 1.2 pt dots, one shared legend below the plot, caption opens with the finding in bold. Check that the finding is true for all the data shown.
 - Numbers are never typed by hand: `python scripts/paper_numbers.py` turns `results/` into `paper/numbers.tex`, and the text uses `\num{E4/siglip2/mIoU}`.
