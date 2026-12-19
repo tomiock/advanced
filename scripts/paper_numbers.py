@@ -40,7 +40,7 @@ def collect(folder):
         if not m or m[1].startswith(("E15", "E16")):  # attack and occlusion runs: summarized in trustworthy.json
             continue
         run, who, _ = m.groups()
-        if run == "E6" and who.startswith("E8lora"):  # mask pooling on the LoRA runs: E6lora/..., E6loralwf/...
+        if run == "E6" and who.startswith("E8"):  # mask pooling on runs that continue E5: E6lora/..., E6loralwf/..., E6frozen/...
             run, who = "E6" + who.split("_")[0][2:], who.split("_", 1)[1]
         data = json.loads(f.read_text())
         config = data.pop("config", None)
@@ -54,6 +54,9 @@ def collect(folder):
     for file, prefix in (("dataset", "data"), ("parameters", "params"), ("box_groups", "groups"), ("flops", "flops"), ("joint_progress", "progress"), ("trustworthy", "trust")):
         for k, v in flatten(json.loads((Path(folder) / f"{file}.json").read_text())):
             values[f"{prefix}{k}"].append(v)
+    for f in sorted(Path("paper/data").glob("e4-boxes-*.tex")):  # boxes drawn in the joint-training figure
+        _, _, who, image = f.stem.split("-")
+        values[f"fig/boxes/{who}/{image}"].append(f.read_text().count(r"\bx{"))
     for f in sorted(Path(folder).glob("novel_masks_*_s0.json")):
         run, who = f.stem.removeprefix("novel_masks_").split("_")[:2]
         for k, v in flatten(json.loads(f.read_text())):

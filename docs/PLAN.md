@@ -20,7 +20,7 @@ Defaults unless stated: simple feature pyramid + Mask2Former + box head, frozen 
 | E11 | [ ] | *(optional)* DINOv3 ViT-L/16 reference, closed-vocab multi-task | encoder | 3 | Table 1 extra row |
 | E13 | [ ] | Spatial limits with stride-4 trained head: border-distance & object-height curves on E2/P2 checkpoints, plus pixel-level mask comparison against the stride-32 probe | output stride / head | 0 | Spatial-limits figure |
 | E14 | [x] seed 0 (D21) | E4 with the original box head, 20,000 steps: does the box head still decide whether joint training hurts segmentation? (D20) | box head | 2 (1 seed) | Box head table |
-| E8lora | [x] seed 0 (D24) | LoRA r=8 on all attention projections, from the E5 checkpoint, 2,500 more steps, open-vocab; `E8loralwf` adds LwF (λ=50). Frozen control (`lora_rank: 0`, same 2,500 steps) still to run | regime | 4 (+2 control) | Table 6 |
+| E8lora | [x] seed 0 (D24) | LoRA r=8 on all attention projections, from the E5 checkpoint, 2,500 more steps, open-vocab; `E8loralwf` adds LwF (λ=50). Frozen control `E8frozen` (`lora_rank: 0`, same 2,500 steps) done | regime | 6 | Table 6 |
 | E15 | [x] seed 0 (D24) | Adversarial attacks on E4 checkpoints, every 5th val image: noise, FGSM, PGD at ε=1,2,4/255, one 16×16 patch, transfer between encoders | attack | 0 | Table 7, Fig. 5 |
 | E16 | [x] seed 0 (D24) | Occlusion on E5/E8 checkpoints: grey out motorcycles (16 px margin) or everything else, motorcycle recall | occlusion | 0 | Sec. 4.6 |
 

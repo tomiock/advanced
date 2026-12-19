@@ -1,0 +1,12 @@
+encoder: cradiov4
+task: joint
+seed: 0
+open_vocab: true
+lora_rank: 0  # frozen control for E8lora: same 2,500 steps from E5, no LoRA
+lora_alpha: 16
+lwf_weight: 0.0
+init_from: checkpoints/E5_cradiov4_s0/last.ckpt
+steps: 2500
+eval_every: 500
+compile: false
+grad_checkpointing: false

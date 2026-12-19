@@ -148,18 +148,18 @@ Zero-shot segmentation and mask pooling compare patch features with text embeddi
 Tasks & Boxes & 2{,}400 & 20{,}000 & 2{,}400 & 20{,}000 \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{SigLIP2}} \\
-Segmentation only & -- & \num{old/seg/siglip2/mIoU} & \num{E2/siglip2/mIoU} & -- & -- \\
+Segmentation only & -- & \best{\num{old/seg/siglip2/mIoU}} & \best{\num{E2/siglip2/mIoU}} & -- & -- \\
 Detection only & from scratch & -- & -- & \num{old/det/siglip2/AP} & not run \\
- & from mask & -- & -- & \num{new/det/siglip2/AP} & \num{E3/siglip2/AP} \\
+ & from mask & -- & -- & \num{new/det/siglip2/AP} & \best{\num{E3/siglip2/AP}} \\
 Joint & from scratch & \num{old/joint/siglip2/mIoU} & \num{E14/siglip2/mIoU} & \num{old/joint/siglip2/AP} & \num{E14/siglip2/AP} \\
- & from mask & \num{new/joint/siglip2/mIoU} & \num{E4/siglip2/mIoU} & \num{new/joint/siglip2/AP} & \num{E4/siglip2/AP} \\
+ & from mask & \num{new/joint/siglip2/mIoU} & \num{E4/siglip2/mIoU} & \best{\num{new/joint/siglip2/AP}} & \num{E4/siglip2/AP} \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{C-RADIOv4}} \\
-Segmentation only & -- & \num{old/seg/cradiov4/mIoU} & \num{E2/cradiov4/mIoU} & -- & -- \\
+Segmentation only & -- & \best{\num{old/seg/cradiov4/mIoU}} & \best{\num{E2/cradiov4/mIoU}} & -- & -- \\
 Detection only & from scratch & -- & -- & \num{old/det/cradiov4/AP} & not run \\
- & from mask & -- & -- & \num{new/det/cradiov4/AP} & \num{E3/cradiov4/AP} \\
+ & from mask & -- & -- & \num{new/det/cradiov4/AP} & \best{\num{E3/cradiov4/AP}} \\
 Joint & from scratch & \num{old/joint/cradiov4/mIoU} & \num{E14/cradiov4/mIoU} & \num{old/joint/cradiov4/AP} & \num{E14/cradiov4/AP} \\
- & from mask & \num{new/joint/cradiov4/mIoU} & \num{E4/cradiov4/mIoU} & \num{new/joint/cradiov4/AP} & \num{E4/cradiov4/AP} \\
+ & from mask & \best{\num{new/joint/cradiov4/mIoU}} & \best{\num{E4/cradiov4/mIoU}} & \best{\num{new/joint/cradiov4/AP}} & \num{E4/cradiov4/AP} \\
 \bottomrule
 \end{tabular}
 \end{table}

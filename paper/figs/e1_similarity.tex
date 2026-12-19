@@ -2,13 +2,15 @@
 \centering
 \input{data/e1-reference}
 \begin{tikzpicture}[x=.325\columnwidth, y=.1625\columnwidth, every node/.style={inner sep=0pt}]
-  \foreach \i/\px/\py [count=\y from 0] in \simreference {\foreach \c [count=\x from 0] in {photo,sim-siglip2,sim-cradiov4} {
+  \foreach \i/\px/\py/\cls [count=\y from 0] in \simreference {
+    \node[anchor=south, rotate=90, font=\footnotesize] at (-.03, -1.04*\y-.5) {\cls};
+    \foreach \c [count=\x from 0] in {photo,sim-siglip2,sim-cradiov4} {
     \begin{scope}[shift={(1.02*\x,-1.04*\y)}]
       \node[anchor=north west] at (0,0) {\includegraphics[width=.325\columnwidth]{panels/e1-\c-\i}};
       \draw[magenta, line width=.7pt] (\px,-\py) circle[radius=2.5pt];
     \end{scope}}}
   \foreach \t [count=\x from 0] in {Image,SigLIP2,C-RADIOv4} {\node[anchor=south, font=\small] at (1.02*\x+.5,.07) {\strut\t};}
 \end{tikzpicture}
-\caption{\textbf{C-RADIOv4 sees the car as one region.} Similarity of every patch to the circled patch. Darker = more similar. Each map has its own scale.}
+\caption{\textbf{C-RADIOv4 groups the patches of an object or surface.} Similarity of every patch to the circled patch, for two thing classes and one stuff class. Each row shows the validation image in which the class is largest, with the circled patch deepest inside it (for the person, inside its upper half, so that it does not lie on a carried bag). Darker = more similar. Each map has its own scale.}
 \label{fig:e1_similarity}
 \end{figure}

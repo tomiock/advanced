@@ -16,7 +16,7 @@ s_{zs}(c\mid i) = \cos(F_i, t_c).
 \end{equation}
 It shows whether the patches match the words. In both tests, each pixel in the corresponding batch takes the class with the highest score.
 
-Raw patch tokens are not aligned with text, because pretraining compares only one vector per image with text, never the individual patches. Therefore, $F$ needs one more frozen layer per encoder. For SigLIP2, we apply its attention-pooling head to each patch alone; for C-RADIOv4, we apply the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 labelled training images. \cref{sec:routes} lists all options and their scores.
+Raw patch tokens are not aligned with text, because pretraining compares only one vector per image with text, never the individual patches. Therefore, $F$ needs one more frozen layer per encoder. For SigLIP2, we apply its attention-pooling head to each patch alone; for C-RADIOv4, we apply the summary head of its \texttt{siglip2-g} adaptor to each patch. We selected these routes on 300 labelled training images. \cref{sec:routes} in the appendix lists all options and their scores.
 
 \paragraph{Unified segmentation and detection head.}
 We use a Mask2Former decoder~\cite{mask2former} with 100 queries, where one shared query set serves both tasks: each query $q$ predicts a class, a mask $M_q$ and a box $b_q$. We keep its default pixel decoder and nine decoder layers, in which each query attends only to the pixels that its mask from the previous layer marks as foreground, and add the box prediction to every query. The adapter and the head are trained from scratch with random initialization, so only the encoders bring pretrained weights. Queries are matched to targets with the cost
@@ -35,21 +35,21 @@ $\mathrm{box}(M_q)$ trims 1\% of the mask mass on each side so stray pixels cann
 \paragraph{Open-vocabulary classifiers.}
 In open-vocabulary runs, the linear class head is replaced by cosine similarity between projected query embeddings and frozen class text embeddings $t_c$~\cite{xdecoder}:
 \begin{equation}
-p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau\right).
+p(c\mid q) = \mathrm{softmax}_c\!\left(\cos(W e_q, t_c)/\tau_q\right),
 \end{equation}
+where the temperature $\tau_q$ is learned with the head, starting from $1/\tau_q = 1/0.07$ as in CLIP~\cite{clip} and capped at 100.
 We also evaluate a training-free classifier~\cite{fcclip} that averages the text-aligned features $F$ from above inside each predicted mask $M_q$:
 \begin{equation}
 p_{oov}(c\mid q) = \mathrm{softmax}_c\!\left(\cos(\mathrm{pool}(F, M_q), t_c)/\tau\right).
 \end{equation}
-Each patch counts by the share of it that the mask covers, so that small masks are not lost, and we set $1/\tau$ to 100. We combine both classifiers with the geometric mean of FC-CLIP and its published weights for the pooled one, 0.4 for classes seen in training and 0.8 for hidden classes, without tuning them.
+Each patch counts by the share of it that the mask covers, so that small masks are not lost, and we set $1/\tau$ to 100, the value of CLIP and FC-CLIP. We combine both classifiers with the geometric mean of FC-CLIP and its published weights for the pooled one, 0.4 for classes seen in training and 0.8 for hidden classes, without tuning them.
 
 \paragraph{Multi-task evaluation.}
 To measure multi-task transfer, we train each task alone with the same head and compute~\cite{mtlsurvey}
 \begin{equation}
 \Delta_{MT} = \frac{100}{T}\sum_{t=1}^{T}\frac{M_t^{MT}-M_t^{ST}}{M_t^{ST}}.
 \end{equation}
-Here $T=2$, $M_t$ is mIoU for segmentation and box AP for detection, and $MT$ and $ST$ denote the joint and the single-task model. $\Delta_{MT}$ is thus the average relative change, in percent, that joint training causes in each task. A value of 0 means that joint training neither helps nor hurts on average, a positive value means that the tasks help each other, and a negative value means that sharing one head costs accuracy. It cannot fall below $-100$, when a task drops to zero, and has no fixed upper bound. Because the changes are relative, a 10\% gain in one task and a 10\% loss in the other cancel out to 0.
-The segmentation-only model drops the box loss and box matching cost. The detection-only model supervises only \emph{thing} targets while retaining the mask loss required by masked attention; ``detection only'' therefore means no \emph{stuff} supervision, not no masks.
+Here $T=2$, $M_t$ is mIoU for segmentation and box AP for detection, and $MT$ and $ST$ denote the joint and the single-task model. $\Delta_{MT}$ is thus the average relative change, in percent, that joint training causes in each task. A value of 0 means that joint training neither helps nor hurts on average, a positive value means that the tasks help each other, and a negative value means that sharing one head costs accuracy. The segmentation-only model drops the box loss and box matching cost. The detection-only model supervises only \emph{thing} targets while retaining the mask loss required by masked attention; ``detection only'' therefore means no \emph{stuff} supervision, not no masks.
 
 \paragraph{Adapting the encoder.}
 Besides frozen encoders, we test two ways to train them. Full fine-tuning updates every layer that computes the patch features, with a layer-wise learning-rate decay~\cite{beit,eomt}. LoRA~\cite{lora} keeps the encoder weights fixed and adds a trainable low-rank update to the query, key, value and output projections of all 27 attention blocks:
@@ -63,7 +63,7 @@ with rank $r{=}8$ and $\alpha{=}16$. $B$ starts at zero, so training starts from
 The layers that map patches into the text space and the text encoder stay frozen in all cases.
 
 \paragraph{Adversarial attacks.}
-An attacker adds a small perturbation $\delta$ to the image $x\in[0,1]$ to make the model wrong. We attack the quantity that we evaluate: the semantic map $S(x)=\sum_q p(c\mid q)\,\sigma(M_q)$ that gives the mIoU, with the cross-entropy $\mathcal{L}$ against the ground truth $y$. FGSM~\cite{fgsm} takes a single step, $\delta=\epsilon\,\mathrm{sign}\,\nabla_x\mathcal{L}$. PGD~\cite{pgd} takes several smaller steps of size $a$ from a random start and clips after each one:
+An attacker adds a small perturbation $\delta$ to the image $x\in[0,1]$ to make the model wrong. The attack targets the same semantic map from which we compute the mIoU, $S(x)=\sum_q p(c\mid q)\,\sigma(M_q)$, and uses the loss $\mathcal{L} = -\log S_y(x+\delta)$ for the ground-truth class $y$, averaged over the labelled pixels. Because $S$ is not normalized over classes, this lowers the score of the true class rather than raising a particular wrong class. FGSM~\cite{fgsm} takes a single step, $\delta=\epsilon\,\mathrm{sign}\,\nabla_x\mathcal{L}$. PGD~\cite{pgd} takes several smaller steps of size $a$ from a random start and clips after each one:
 \begin{equation}
 \delta \leftarrow \mathrm{clip}_{[-\epsilon,\epsilon]}\!\left(\delta + a\,\mathrm{sign}\,\nabla_\delta \mathcal{L}\big(S(x+\delta), y\big)\right).
 \end{equation}

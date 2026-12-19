@@ -3,6 +3,7 @@
 \input{figstyle}
 
 % Every number comes from results/ through scripts/paper_numbers.py. Missing results print as \res.
+\newcommand{\best}[1]{{\bfseries\boldmath #1}}  % best value of a comparison: scripts/bold_best.py
 \newcommand{\res}{\textcolor{gray}{--.-}}
 \input{numbers}
 \newcommand{\num}[1]{\ifcsname n:#1\endcsname\csname n:#1\endcsname\else\res\fi}

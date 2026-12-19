@@ -65,7 +65,7 @@ if __name__ == "__main__":
         print("   ", {c: round(out[name]["IoU"][c], 1) for c in ("motorcycle", "train", "traffic light", "terrain")},
               {c: round(out[name]["AP_class"][c], 1) for c in ("motorcycle", "train")}, flush=True)
     if limit is None:
-        if cfg.get("lora_rank", 0) > 0:
+        if cfg.get("init_from"):  # LoRA runs and their frozen control continue E5: results/E6_E8lora_..., E6_E8frozen_...
             out_path = Path(f"results/E6_{run}.json")
         else:
             prefix = "E6ft" if cfg.get("finetune") else "E6"

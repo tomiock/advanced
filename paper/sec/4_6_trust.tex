@@ -13,23 +13,27 @@
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
 Attack & $\epsilon$ & SigLIP2 & C-RADIOv4 & SigLIP2 & C-RADIOv4 \\
 \midrule
-none & -- & \num{trust/robust/siglip2/clean/0/mIoU} & \num{trust/robust/cradiov4/clean/0/mIoU} & -- & -- \\
-noise & 4 & \num{trust/robust/siglip2/noise/4/mIoU} & \num{trust/robust/cradiov4/noise/4/mIoU} & -- & -- \\
+none & -- & \num{trust/robust/siglip2/clean/0/mIoU} & \best{\num{trust/robust/cradiov4/clean/0/mIoU}} & -- & -- \\
+noise & 4 & \num{trust/robust/siglip2/noise/4/mIoU} & \best{\num{trust/robust/cradiov4/noise/4/mIoU}} & -- & -- \\
 \midrule
-FGSM & 1 & \num{trust/robust/siglip2/fgsm/1/mIoU} & \num{trust/robust/cradiov4/fgsm/1/mIoU} & \num{trust/transfer/siglip2/fgsm/1/mIoU} & \num{trust/transfer/cradiov4/fgsm/1/mIoU} \\
-     & 2 & \num{trust/robust/siglip2/fgsm/2/mIoU} & \num{trust/robust/cradiov4/fgsm/2/mIoU} & \num{trust/transfer/siglip2/fgsm/2/mIoU} & \num{trust/transfer/cradiov4/fgsm/2/mIoU} \\
-     & 4 & \num{trust/robust/siglip2/fgsm/4/mIoU} & \num{trust/robust/cradiov4/fgsm/4/mIoU} & \num{trust/transfer/siglip2/fgsm/4/mIoU} & \num{trust/transfer/cradiov4/fgsm/4/mIoU} \\
-PGD  & 1 & \num{trust/robust/siglip2/pgd/1/mIoU} & \num{trust/robust/cradiov4/pgd/1/mIoU} & \num{trust/transfer/siglip2/pgd/1/mIoU} & \num{trust/transfer/cradiov4/pgd/1/mIoU} \\
-     & 2 & \num{trust/robust/siglip2/pgd/2/mIoU} & \num{trust/robust/cradiov4/pgd/2/mIoU} & \num{trust/transfer/siglip2/pgd/2/mIoU} & \num{trust/transfer/cradiov4/pgd/2/mIoU} \\
-     & 4 & \num{trust/robust/siglip2/pgd/4/mIoU} & \num{trust/robust/cradiov4/pgd/4/mIoU} & \num{trust/transfer/siglip2/pgd/4/mIoU} & \num{trust/transfer/cradiov4/pgd/4/mIoU} \\
+FGSM & 1 & \num{trust/robust/siglip2/fgsm/1/mIoU} & \best{\num{trust/robust/cradiov4/fgsm/1/mIoU}} & \num{trust/transfer/siglip2/fgsm/1/mIoU} & \best{\num{trust/transfer/cradiov4/fgsm/1/mIoU}} \\
+     & 2 & \num{trust/robust/siglip2/fgsm/2/mIoU} & \best{\num{trust/robust/cradiov4/fgsm/2/mIoU}} & \num{trust/transfer/siglip2/fgsm/2/mIoU} & \best{\num{trust/transfer/cradiov4/fgsm/2/mIoU}} \\
+     & 4 & \num{trust/robust/siglip2/fgsm/4/mIoU} & \best{\num{trust/robust/cradiov4/fgsm/4/mIoU}} & \num{trust/transfer/siglip2/fgsm/4/mIoU} & \best{\num{trust/transfer/cradiov4/fgsm/4/mIoU}} \\
+PGD  & 1 & \num{trust/robust/siglip2/pgd/1/mIoU} & \best{\num{trust/robust/cradiov4/pgd/1/mIoU}} & \num{trust/transfer/siglip2/pgd/1/mIoU} & \best{\num{trust/transfer/cradiov4/pgd/1/mIoU}} \\
+     & 2 & \best{\num{trust/robust/siglip2/pgd/2/mIoU}} & \best{\num{trust/robust/cradiov4/pgd/2/mIoU}} & \num{trust/transfer/siglip2/pgd/2/mIoU} & \best{\num{trust/transfer/cradiov4/pgd/2/mIoU}} \\
+     & 4 & \best{\num{trust/robust/siglip2/pgd/4/mIoU}} & \num{trust/robust/cradiov4/pgd/4/mIoU} & \num{trust/transfer/siglip2/pgd/4/mIoU} & \best{\num{trust/transfer/cradiov4/pgd/4/mIoU}} \\
 \midrule
-one patch & -- & \num{trust/robust/siglip2/patch/255/mIoU} & \num{trust/robust/cradiov4/patch/255/mIoU} & \num{trust/transfer/siglip2/patch/255/mIoU} & \num{trust/transfer/cradiov4/patch/255/mIoU} \\
+one patch & -- & \num{trust/robust/siglip2/patch/255/mIoU} & \best{\num{trust/robust/cradiov4/patch/255/mIoU}} & \num{trust/transfer/siglip2/patch/255/mIoU} & \best{\num{trust/transfer/cradiov4/patch/255/mIoU}} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \input{figs/trust_patch}
 
+\paragraph{Answer.}
+Mostly no (\cref{tab:attack}). Against strong perturbations spread over the whole image, the agglomerative encoder is as fragile as the contrastive one, and its own perturbations transfer to SigLIP2 better than the reverse. Against an attack on a single patch, however, it is clearly more robust. Both encoders rest their predictions on the object.
+
+\paragraph{Setup.}
 We attack the joint closed-vocabulary models of \cref{sec:joint} on every fifth validation image (100 images), with $\epsilon$ of 1, 2 and 4 grey levels out of 255, and use random noise of the same size as a baseline. PGD takes 10 steps of $\epsilon/4$. We compute the gradients in full precision, because in bfloat16 the gradients of SigLIP2 were too noisy to be useful. We fixed these settings before the first result. To compare the encoders, we compute the share of the clean mIoU that each one keeps and draw 95\% intervals by resampling the images. We call a difference clear when its interval excludes zero.
 
 \paragraph{Neither encoder is robust.}
@@ -43,6 +47,3 @@ An attacker can also change only a few pixels, but as much as they like. One $16
 
 \paragraph{The predictions rest on the object.}
 We ask what the open-vocabulary models of \cref{sec:hidden} use to find motorcycle, the hidden class that they never saw labelled. On the \num{trust/occlusion/E5_siglip2/images} validation images with a motorcycle, we paint grey either the motorcycles with a margin of 16 pixels, or everything else. We then measure which share of the motorcycle pixels is still labelled motorcycle. Without the motorcycle, neither model ever predicts one there (\num{trust/occlusion/E5_siglip2/no_object/recall}\% for both). With only the motorcycle left, the share rises from \num{trust/occlusion/E5_siglip2/full/recall}\% to \num{trust/occlusion/E5_siglip2/object_only/recall}\% for SigLIP2 and from \num{trust/occlusion/E5_cradiov4/full/recall}\% to \num{trust/occlusion/E5_cradiov4/object_only/recall}\% for C-RADIOv4, and both intervals lie above zero. Both encoders thus rest their prediction on the motorcycle itself, and the rest of the scene distracts rather than helps. We did not test whether the two encoders differ in this. We first tried Grad-CAM~\cite{gradcam} on the encoder tokens, but its maps were spread over the whole image, and for one model they changed little when we shuffled the weights of the head, so we do not use them.
-
-\paragraph{Answer.}
-Mostly no. Against strong perturbations spread over the whole image, the agglomerative encoder is as fragile as the contrastive one, and its own perturbations transfer to SigLIP2 better than the reverse. Against an attack on a single patch, however, it is clearly more robust. Both encoders rest their predictions on the object.

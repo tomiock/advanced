@@ -134,7 +134,6 @@ if __name__ == "__main__":
     # image panels
     both = np.array([[230, 230, 230], [54, 125, 189], [230, 159, 0], [60, 60, 60], [255, 255, 255]], np.uint8)
     pca = {e: pca_rgb(torch.stack([stat[e]["features"][i] for i in SHOWN]).cuda()) for e in ENCODERS}
-    reference = []
     for n, i in enumerate(SHOWN):
         ids, gt = data[i][1], semantic(data[i][1]).numpy()
         panel(f"e1-photo-{i}", data[i][0].permute(1, 2, 0).numpy(), photo=True)
@@ -146,17 +145,10 @@ if __name__ == "__main__":
             s, c = (pred[e] == gt for e in ENCODERS)
             code = np.where(s & c, 0, np.where(s, 1, np.where(c, 2, 3)))
             panel(f"e1-who-{short}-{i}", both[np.where(gt == IGNORE, 4, code)])
-        # similarity of every patch to one patch on the largest car
-        cars = ids[(ids >= 26000) & (ids < 27000)]
-        y, x = (ids == cars.mode().values).nonzero().float().median(0).values.long().tolist()
-        reference.append(f"{i}/{x / 2048:.4f}/{y / 1024:.4f}")
-        for e in ENCODERS:
-            f = F.normalize(stat[e]["features"][i] - stat[e]["features"][i].mean((1, 2), keepdim=True), dim=0)
-            panel(f"e1-sim-{e}-{i}", heat(torch.einsum("chw,c->hw", f, f[:, y // 32, x // 32]).numpy()))
+        for e in ENCODERS:  # patch similarity: scripts/e1_similarity.py
             panel(f"e1-pca-{e}-{i}", pca[e][n])
             for w in WORDS:
                 panel(f"e1-text-{e}-{i}-{w.replace(' ', '')}", heat(stat[e]["cosine"][i][CLASSES.index(w)].numpy()))
-    (DATA / "e1-reference.tex").write_text(r"\def\simreference{" + ",".join(reference) + "}%\n")
 
     # numbers quoted in the paper
     facts = {h: {e: {"border_1px": 100 * (stat[e][h]["dist"][0, 0] / stat[e][h]["dist"][0, 1]).item(),
